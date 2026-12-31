@@ -1,10 +1,7 @@
 {
- "version": "1.1.0",
- "sha256": "dc66f65e1ce0a9d316df5be73d5d47f9fc54c351c214dabfe5f7a867ef4713a1",
+ "version": "1.2.0",
+ "sha256": "7ba6400852082ea0745544335ce416445fb4e27de58ef617d8267b11bbe44703",
  "news": [
-  "The game can be installed, and it can look for updates.",
-  "You can go back to an earlier day.",
-  "A problem card for when something is wrong.",
-  "A button for the full screen on the start page."
+  "New music: every tune is now played by real instruments, with new parts."
  ]
 }

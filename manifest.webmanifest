@@ -1,0 +1,17 @@
+{
+  "name": "On the Trail of the Magpie",
+  "short_name": "The Magpie",
+  "description": "A calm detective game about true history.",
+  "lang": "en-CA",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#122038",
+  "theme_color": "#1b3155",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

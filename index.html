@@ -2,7 +2,7 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On the Trail of the Magpie</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -327,6 +327,32 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 
 /* the four small buttons of the start page: tiles with the sign above the words */
 .menu-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.1rem, 1fr)); gap: .5rem; } .menu-row .btn { font-size: .86rem; padding: .5em .3em .45em; line-height: 1.15; } .menu-row .btn[data-i]::before { display: block; width: 1.75em; height: 1.75em; margin: 0 auto .3em; background: #1d3a66; } .menu-row .btn:hover::before { background: var(--red); }
+/* ---------- the Night Shift ---------- */
+.luggage { background: #f6ead0; border-left: 10px solid var(--wine); font-size: 1.15rem; } .luggage .in-top { font: 600 1.1rem var(--head); letter-spacing: .12em; color: var(--wine); border-bottom: 2px solid var(--ink); padding-bottom: .3em; }
+.torn-page { padding-top: 2.4rem; font-size: 1.15rem; clip-path: polygon(0 1.2rem, 9% .5rem, 18% 1.3rem, 29% .3rem, 41% 1.2rem, 52% .4rem, 63% 1.3rem, 75% .5rem, 87% 1.2rem, 100% .6rem, 100% 100%, 0 100%); } .torn-page .in-top { color: #7a6a4a; font-style: italic; }
+.btn.gold { background: linear-gradient(#f6d489, #dda23a); color: var(--ink); } .s-ending .caption.low { bottom: 3vh; width: min(62rem, 62%); max-width: none; }
+.s-wall { background: radial-gradient(ellipse at 50% 20%, #3a2428, #15101a 75%); display: flex; flex-direction: column; }
+.wall-page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .8rem; padding: .9rem 1.6rem 1.2rem; width: min(1500px, 100%); margin: 0 auto; }
+.wall-head { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; color: #fbf2de; } .wall-head .place-h { color: #fbe3a8; margin: 0; } .wall-head p { margin: 0; max-width: none; } .wall-head .btn { flex: none; }
+.wall { flex: 1; min-height: 20rem; display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 1fr; gap: 6px; padding: 10px; background: #120c10; border-radius: 6px; box-shadow: inset 0 0 40px #000; }
+.box { position: relative; display: grid; align-content: center; justify-items: center; gap: .35rem; border: 0; border-radius: 4px; min-width: 0; min-height: 3.6rem; padding: 4px; background: linear-gradient(#4a2f26, #33201d); box-shadow: inset 0 2px 0 rgba(255, 213, 154, .12), inset 0 -4px 0 rgba(0, 0, 0, .3); }
+.box b { background: #a3946e; color: #2b1a14; font: 700 .86rem/1 Georgia, serif; padding: .2em .5em; border-radius: 2px; border: 2px solid #6b4d20; } .box i { width: 2.2rem; height: .5rem; border-radius: 0 0 1rem 1rem; background: #8a682c; }
+.lit-box { cursor: pointer; overflow: visible; background: linear-gradient(#ffe9b0, #e6a84a); box-shadow: 0 0 22px 4px rgba(255, 207, 122, .6), inset 0 0 0 3px #fff3cf; padding: 5px; z-index: 1; } .lit-box:hover, .lit-box:focus-visible { background: #fff6dc; z-index: 2; } .lit-box b { background: #fff3d2; color: var(--wine); position: absolute; bottom: 3px; }
+.glass { position: absolute; inset: 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: 3px; overflow: hidden; } .glass .pic { height: 100%; min-width: 0; } .glass .pic svg { width: 100%; height: 100%; display: block; }
+.lit-box.just { animation: lamp-on 2.6s ease-out both; } @keyframes lamp-on { 0% { opacity: .25; transform: scale(.94); } 12% { opacity: .9; } 20% { opacity: .35; } 34% { opacity: 1; transform: scale(1.1); } 70% { transform: scale(1.1); } 100% { opacity: 1; transform: none; } } [data-motion=still] .lit-box.just { animation: none; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+@media (max-width: 1000px) { .wall { grid-template-columns: repeat(6, 1fr); flex: none; } .wall-page { overflow: visible; } .wall-head { flex-wrap: wrap; } .three { grid-template-columns: 1fr; } }
+.rooms .tab { background: #33201d; color: #fbf2de; } .rooms .tab.on { background: linear-gradient(#f6d489, #dda23a); color: var(--ink); }
+.glass.of4 { grid-template-columns: repeat(4, 1fr); } .glass.of5 { grid-template-columns: repeat(5, 1fr); } .three.of4 { grid-template-columns: repeat(4, 1fr); } .three.of5 { grid-template-columns: repeat(5, 1fr); gap: .6rem; }
+.glyph.drawn { display: block; line-height: 0; } .glyph.drawn svg { width: 1.5em; height: 1.5em; display: block; } .cell .glyph.drawn { font-size: 1.9rem; } .key-btn .glyph.drawn { font-size: 1.35rem; }
+.wheel-stamp { background: linear-gradient(#2c3d6b, #1b2747); border-radius: 12px; padding: 1.2rem 1.4rem 1.6rem; text-align: center; box-shadow: 0 8px 18px rgba(0, 0, 0, .5), inset 0 3px 0 rgba(255, 255, 255, .12); width: min(100%, 22rem); margin: 0 auto; } .wheel-top { color: #f2cb7a; font: 600 1.05rem var(--head); letter-spacing: .2em; margin: 0 0 .7rem; } .wheel-year { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; } .wheel-year span { background: linear-gradient(#d9c79c, #fdf3dc 30% 70%, #d9c79c); border-radius: 6px; font: 700 2.8rem/1.5 Georgia, serif; color: var(--ink); }
+.rank-now { display: flex; align-items: center; gap: .8rem; margin-left: auto; } .rank-now .pic { width: 5.4rem; flex: none; } .rank-now .pic svg { width: 100%; display: block; } .rank-now b { display: block; color: #fbe3a8; font: 600 1.15rem var(--head); } .rank-now small { display: block; margin: .1rem 0 .4rem; } .rank-now .btn { padding-top: .25em; padding-bottom: .3em; }
+.ranks { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin: 1rem 0; } .rank { display: grid; justify-items: center; align-content: start; gap: .3rem; padding: .6rem .5rem; border-radius: 8px; text-align: center; min-width: 0; } .rank .pic { width: 100%; max-width: 7.5rem; } .rank .pic svg { width: 100%; display: block; } .rank b { display: block; line-height: 1.2; } .rank small { display: block; margin-top: .2rem; } .rank.none { opacity: .75; border: 2px dashed rgba(26, 32, 48, .4); }
+.badge-pic .pic svg { width: 100%; display: block; } .rank-name { font: 600 1.5rem var(--head); margin: 0 0 .2rem; } .rank-letter { background: #fdf8ec; border-left: 5px solid #1f7a84; padding: .8rem 1rem; margin-top: .8rem; font-family: Georgia, serif; } .rank-letter p { margin: 0 0 .7em; } .rank-letter .sig { text-align: right; font-style: italic; margin: 0; }
+@media (max-width: 1000px) { .ranks { grid-template-columns: repeat(3, 1fr); } .three.of4, .three.of5 { grid-template-columns: 1fr 1fr; } .rank-now { margin: 0; } }
+.key:has(.glyph.drawn) { grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr)); } .key-btn:has(.glyph.drawn) { grid-auto-flow: column; justify-content: center; align-items: center; gap: .3em; padding: .2em; }
+.choice + .choice { margin-top: 1rem; } .rank-now .btn { white-space: nowrap; } .rank-now { text-align: left; }
+@media (min-width: 1001px) { .wall-head > :first-child { flex: 1; } .rank-now small { white-space: nowrap; } } .wide .ranks + .foot { margin-top: 0; } @media (max-height: 800px) { .rank .pic { max-width: 5.2rem; } .ranks { gap: .6rem; margin: .5rem 0; } .rank { padding: .3rem .4rem .45rem; gap: .1rem; } }
 </style>
 </head>
 <body>
@@ -340,7 +366,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 (function () {
   'use strict';
   var MG = window.MG = window.MG || {}, KEY = 'magpie.save.v1', BAK = KEY + '.bak', DAYS = KEY + '.days', UNDO = KEY + '.undo', KEEP = 7, kept = '';
-  MG.version = '1.3.0';
+  MG.version = '1.4.0';
   MG.cases = [];
   MG.addCase = function (c) { MG.cases.push(c); };
   MG.silent = /[?&]silent\b/.test(location.search); // tests
@@ -380,13 +406,14 @@ p { margin: 0 0 .7em; max-width: 62ch; }
     try { var d = JSON.parse(text); return d && typeof d === 'object' && !Array.isArray(d) && d.v === 1 ? d : null; } catch (e) { return null; }
   }
   function clean(d) {
-    var o = { v: 1, agent: '', settings: settings(d && d.settings), cases: {}, cards: {}, museum: {}, allCards: {}, drawer: {}, final: null, now: '' };
+    var o = { v: 1, agent: '', settings: settings(d && d.settings), cases: {}, cards: {}, museum: {}, allCards: {}, drawer: {}, final: null, night: null, now: '' };
     if (d && typeof obj(d.settings).pins !== 'boolean') o.settings.pins = true; d = obj(d); // a save from before 0.7.0: the numbers it knows stay on the picture
     o.agent = typeof d.agent === 'string' ? d.agent.trim().slice(0, 24) : ''; if (d.allCards === true) o.allCards[MG.cases[0].id] = true; // version 0.1 had one case
     MG.cases.forEach(function (c) { var x = obj(d.cases)[c.id]; if (x) o.cases[c.id] = caseState(x, c); if (obj(d.museum)[c.id]) o.museum[c.id] = true; if (obj(d.allCards)[c.id]) o.allCards[c.id] = true; if (d.now === c.id) o.now = c.id; });
     o.cards = marks(d.cards, function (k) { return MG.cardList && MG.cardList().some(function (q) { return q.key === k; }); });
     o.drawer = marks(d.drawer, function (k) { return MG.drawerList && MG.drawerList().some(function (q) { return q.key === k; }); });
     o.final = MG.last.clean(d.final); if (d.now === 'final' && MG.last.isOpen(o)) o.now = 'final';
+    o.night = MG.shift.clean(d.night); if (o.night.now && obj(d.cases).night) o.cases.night = caseState(obj(d.cases).night, MG.shift.kase(o.night.now)); if (d.now === 'night' && MG.shift.isOpen(o)) o.now = 'night';
     return o;
   }
 
@@ -402,6 +429,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
   }
   function keepUndo(why) { try { if (played(MG.save.data)) localStorage.setItem(UNDO, JSON.stringify({ why: why, t: Date.now(), s: MG.save.data })); } catch (e) { /* then without */ } }
 
+  MG.clean = clean; // for tools/play.mjs
   MG.save = {
     data: null, ok: true,
     load: function () {
@@ -1236,31 +1264,75 @@ window.MG.samples = {
 })();
 </script>
 <script>
-// Reading aloud with the voices that are already on the computer. Voices that would send the text over the internet are left out.
+// Reading aloud. First with the recorded voice (tools/voice: every text of the game, kept beside the game or inside it), and where there is
+// no recording, or when the player chose so, with the voices that are already on the computer. Voices that would send the text over the internet are left out.
 (function () {
   'use strict';
-  var MG = window.MG, synth = window.speechSynthesis, now = null, onChange = null;
+  var MG = window.MG, synth = window.speechSynthesis, now = null, onChange = null, REC = null, packs = {}, WIN = '@computer';
   var SAY = [[/Craigellachie/gi, 'Cray gellakee'], [/Secwépemc/g, 'Seck wep muck'], [/Grosse Île/g, 'Gross eel'], [/\ba\.m\./g, 'A M'], [/\bp\.m\./g, 'P M'], [/Montréal/g, 'Montreal'], [/Québec/g, 'Quebec'], [/Haida Gwaii/g, 'High-da Gwhy'], [/["“”]/g, ''], [/…|\.\.\./g, '. ']];
   function voices() { try { return synth ? synth.getVoices().filter(function (v) { return v.localService && /^en/i.test(v.lang); }) : []; } catch (e) { return []; } }
   function best() { var v = voices(), pick = MG.save.data.settings.voice, order = ['en-CA', 'en-GB', 'en-US']; return v.filter(function (x) { return x.name === pick; })[0] || v.slice().sort(function (a, b) { function k(x) { var i = order.indexOf(x.lang.replace('_', '-')); return i < 0 ? 9 : i; } return k(a) - k(b); })[0] || null; }
-  function done() { if (!now) return; now = null; MG.sound.duck(false); if (onChange) onChange(false); onChange = null; }
+
+  // ---------- the recordings: one clip for each text, found by the words themselves ----------
+  function norm(t) { return String(t).toLowerCase().replace(/["“”]/g, '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim(); }
+  function key(t) { var a = 0xdeadbeef, b = 0x41c6ce57, i, c; t = norm(t); for (i = 0; i < t.length; i++) { c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
+  function split(t, at) { return t.split(at).map(function (x) { return x.trim(); }).filter(Boolean); }
+  // One line as clips: whole, or sentence by sentence, or (amounts of money and the like) in even smaller pieces. null: there is no recording for all of it
+  function clips(t, deep) {
+    var c = REC.clips[key(t)], all = [], i, one, parts; if (c) return [c];
+    parts = split(t, deep ? /(?<=:)\s+| (?=and \d+ shilling)|(?<=^You need|^That is) |(?<=The clock shows|It must show) | (?=more\.$|too much)/ : /(?<=[.!?])\s+/); if (parts.length < 2) { if (deep) return /^(\d|and )/.test(t) && !/[.]$/.test(t) ? clips(t + '.', true) : null; return clips(t, true); }
+    for (i = 0; i < parts.length; i++) { one = clips(parts[i], deep); if (!one) return null; all = all.concat(one); }
+    return all;
+  }
+  function bytes(n) { // the clips of one pack, kept after the first time
+    var p = REC.packs[n]; if (packs[n]) return packs[n];
+    packs[n] = window.MG_INSIDE ? whole().then(function () { var s = atob(document.getElementById('voice-' + p.name).textContent.trim()), a = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; }) : MG.web && MG.web.on ? MG.web.pack(p) : Promise.reject(Error('no recordings here'));
+    packs[n].catch(function () { packs[n] = null; }); return packs[n];
+  }
+  function whole() { return new Promise(function (ok) { if (document.readyState !== 'loading') ok(); else document.addEventListener('DOMContentLoaded', function () { ok(); }); }); } // in the single file the recordings stand behind the game
+  function recorded() { return !!REC && !!(window.MG_INSIDE || MG.web && MG.web.on); }
+  function mine() { var v = MG.save.data.settings.voice; return recorded() && (!v || v !== WIN && !voices().some(function (x) { return x.name === v; })); }
+
+  function done() { if (!now) return; var me = now; now = null; if (me.sound) { me.sound.onended = me.sound.onerror = null; me.sound.pause(); } if (me.url) URL.revokeObjectURL(me.url); clearTimeout(me.wait); MG.sound.duck(false); if (onChange) onChange(false); onChange = null; }
+  function fill(t) { return t.replace('{agent}', MG.save.data.agent || 'detective'); }
+  function speak(text, me, end) { // the voice of the computer
+    var v = best(); if (!v) { end(); return; } text = fill(text); SAY.forEach(function (q) { text = text.replace(q[0], q[1]); });
+    var bits = text.split(/\n|(?<=[.!?:])\s+/).map(function (x) { return x.trim(); }).filter(Boolean); if (!bits.length) { end(); return; }
+    me.talks = true; bits.forEach(function (b, i) { var u = new SpeechSynthesisUtterance(b); u.voice = v; u.lang = v.lang; u.rate = MG.save.data.settings.speed; if (i === bits.length - 1) u.onend = u.onerror = function () { me.talks = false; if (now === me) end(); }; synth.speak(u); });
+  }
+  function play(lines, me) { // line after line; what was never recorded is said by the computer
+    var todo = []; lines.forEach(function (t) { var c = clips(t); if (!c) { todo.push({ say: t }); return; } c.forEach(function (x, i) { todo.push({ clip: x, rest: i === c.length - 1 ? 420 : 120 }); }); });
+    function next() {
+      if (now !== me) return; var q = todo.shift(); if (!q) { done(); return; } if (q.say) { speak(q.say, me, next); return; }
+      bytes(q.clip[0]).then(function (b) {
+        if (now !== me) return; if (me.url) URL.revokeObjectURL(me.url); me.url = URL.createObjectURL(new Blob([b.slice(q.clip[1], q.clip[1] + q.clip[2])], { type: 'audio/ogg' }));
+        var a = me.sound = me.sound || new Audio(); a.onended = function () { me.wait = setTimeout(next, todo.length ? q.rest : 0); }; a.onerror = function () { if (now === me) next(); };
+        a.volume = Math.min(1, 0.5 + 0.6 * MG.save.data.settings.volume); a.src = me.url; a.playbackRate = a.defaultPlaybackRate = MG.save.data.settings.speed / 0.95; a.play().catch(function () { if (now === me) done(); }); MG.voice.last = { clip: q.clip, by: 'recording' };
+      }, function () { if (now !== me) return; if (!voices().length) { done(); return; } todo.length = 0; speak(lines.join('\n'), me, function () { done(); }); }); // not on this computer yet, and no internet
+    }
+    next();
+  }
   MG.voice = {
-    can: function () { return voices().length > 0; }, voices: voices,
+    can: function () { return recorded() || voices().length > 0; }, voices: voices, recorded: recorded, mine: mine, norm: norm, key: key, COMPUTER: WIN,
+    have: function (t) { return !!REC && !!clips(t); },
+    index: function (x) { REC = { packs: x.packs, clips: {} }; x.packs.forEach(function (p, n) { var at = 0, w = p.clips.split(' '), i; for (i = 0; i < w.length; i += 2) { REC.clips[w[i]] = [n, at, +w[i + 1]]; at += +w[i + 1]; } p.clips = ''; }); if (!x.packs.length) REC = null; }, packs: function () { return REC ? REC.packs : []; },
     talking: function () { return !!now; },
-    stop: function () { if (synth && now) { try { synth.cancel(); } catch (e) { /* it was already quiet */ } } done(); },
+    stop: function () { var me = now; if (synth && me && me.talks) { try { synth.cancel(); } catch (e) { /* it was already quiet */ } } done(); },
     // change(true) when it starts, change(false) when it ends or is stopped
     read: function (parts, change) {
-      MG.voice.stop(); var v = best(); if (!v) return false;
-      var text = parts.filter(Boolean).join('\n'), me = {}; SAY.forEach(function (q) { text = text.replace(q[0], q[1]); });
-      var bits = text.split(/\n|(?<=[.!?:])\s+/).map(function (x) { return x.trim(); }).filter(Boolean); if (!bits.length) return false;
+      MG.voice.stop(); var rec = mine(), lines = parts.filter(Boolean).join('\n').split('\n').map(function (x) { return x.trim(); }).filter(Boolean), me = { talks: false }; if (!lines.length || !rec && !best()) return false;
       now = me; onChange = change; MG.sound.duck(true); if (change) change(true);
-      bits.forEach(function (b, i) { var u = new SpeechSynthesisUtterance(b); u.voice = v; u.lang = v.lang; u.rate = MG.save.data.settings.speed; if (i === bits.length - 1) u.onend = u.onerror = function () { if (now === me) done(); }; synth.speak(u); });
+      if (rec) play(lines, me); else speak(lines.join('\n'), me, done);
       return true;
     }
   };
   if (synth && synth.addEventListener) synth.addEventListener('voiceschanged', function () { if (MG.voicesReady) MG.voicesReady(); });
   addEventListener('pagehide', function () { MG.voice.stop(); });
 })();
+</script>
+<script>
+// Made by tools/voice/pack.py: where each clip of the recorded voice is. Empty: nothing is recorded yet, and the voice of the computer reads.
+window.MG.voice.index({ packs: [] });
 </script>
 <script>
 // Made by tools/make-map.py from Natural Earth 1:50m land (public domain). Do not edit by hand.
@@ -4846,11 +4918,12 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
   P.badge1159 = badge;
 
   // ---------- drawer 1159, open ----------
-  S.fbox = function () {
+  S.fbox = function () { return P.openDrawer(1159, 1146, null); };
+  P.openDrawer = function (number, first, inside) { // inside: what is in it; nothing = the badge
     var s = r(0, 0, 1600, 900, '#1a1518'), i, j, R = h.rng(6), W = 352, H = 168, X0 = -92;
     for (j = 0; j < 6; j++) for (i = 0; i < 5; i++) { // the other drawers, bigger than you ever saw them
       if (j > 1 && i < 2) continue; // here is number 1159 itself
-      var x = X0 + i * W, y = -8 + j * H, d = Math.min(1, Math.sqrt(Math.pow(x + W / 2 - 410, 2) + Math.pow((y + H / 2 - 250) * 1.3, 2)) / 900), col = ['#a86a3a', '#8b5732', '#6b432c', '#4c3229', '#352529'][Math.min(4, Math.floor(d * 5.2))], no = 1146 + j * 6 + i;
+      var x = X0 + i * W, y = -8 + j * H, d = Math.min(1, Math.sqrt(Math.pow(x + W / 2 - 410, 2) + Math.pow((y + H / 2 - 250) * 1.3, 2)) / 900), col = ['#a86a3a', '#8b5732', '#6b432c', '#4c3229', '#352529'][Math.min(4, Math.floor(d * 5.2))], no = first + j * 6 + i;
       s += r(x + 7, y + 7, W - 14, H - 14, col) + r(x + 7, y + 7, W - 14, 6, '#ffd59a', 'opacity="' + (0.5 * (1 - d)).toFixed(2) + '"') + p('M' + (x + W - 7) + ',' + (y + 7) + ' v' + (H - 14) + ' h-' + (W - 14) + ' v-7 h' + (W - 24) + ' v-' + (H - 21) + 'Z', '#1c1210', 'opacity="0.35"') + l('M' + (x + 26) + ',' + (y + 34 + R() * 20) + ' q80,' + n(R() * 14 - 7) + ' 300,0 M' + (x + 24) + ',' + (y + 122 + R() * 14) + ' q120,' + n(R() * 14 - 7) + ' 296,0', '#2b1a14', 2, 'opacity="0.3"');
       s += r(x + W / 2 - 62, y + 42, 124, 52, '#8a6428', 'rx="4"') + r(x + W / 2 - 55, y + 48, 110, 40, d < 0.75 ? '#e9d9ae' : '#8f8468', 'rx="2"') + '<text x="' + (x + W / 2) + '" y="' + (y + 79) + '" font-family="Georgia, serif" font-size="31" font-weight="700" text-anchor="middle" fill="#3d2417">' + no + '</text>' + p('M' + (x + W / 2 - 40) + ',' + (y + 108) + ' h80 q-4,26 -40,26 q-36,0 -40,-26Z', d < 0.6 ? '#d39a3e' : '#7d5c2c') + p('M' + (x + W / 2 - 40) + ',' + (y + 108) + ' h80 l-3,7 h-74Z', '#f6d58a', 'opacity="' + (0.8 * (1 - d)).toFixed(2) + '"');
     }
@@ -4864,9 +4937,9 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
     s += p('M150,440 C250,424 560,424 672,440 C700,500 716,590 722,640 C560,662 260,662 98,640 C104,590 122,500 150,440Z M410,436 C300,436 250,480 250,540 C250,606 310,646 410,646 C510,646 570,606 570,540 C570,480 520,436 410,436Z', '#d9c4b4', 'opacity="0.17" fill-rule="evenodd"');
     for (i = 0; i < 70; i++) { var u = R(), v = R(), y2 = 430 + v * 220, w2 = 270 + v * 46; s += c(n(410 + (u - 0.5) * 2 * w2), n(y2), n(0.9 + R() * 1.8), '#f0dfcc', 'opacity="' + (0.2 + R() * 0.35).toFixed(2) + '"'); }
     s += l('M136,352 Q168,392 206,352 M136,352 Q150,410 132,430 M136,352 L186,398 M150,374 Q170,378 178,362 M142,396 Q172,400 196,366', '#d8cfd0', 1.6, 'opacity="0.55"'); // a spider has lived here
-    s += e(424, 566, 118, 88, '#2a0a14', 'opacity="0.55"') + g(badge(0, 0, 116), 'translate(410,540) scale(1,0.84) rotate(-7)') + glint(338, 470, 1.5) + glint(486, 604, 0.8);
+    s += inside ? inside() : e(424, 566, 118, 88, '#2a0a14', 'opacity="0.55"') + g(badge(0, 0, 116), 'translate(410,540) scale(1,0.84) rotate(-7)') + glint(338, 470, 1.5) + glint(486, 604, 0.8);
     // its front, close to us
-    s += p('M22,660 L798,660 L812,692 L8,692Z', '#e2a660') + p('M400,660 L798,660 L812,692 L400,692Z', '#c98b4c') + p('M8,692 L812,692 L806,910 L14,910Z', '#a86a3a') + p('M520,692 L812,692 L806,910 L440,910Z', '#8b5530') + l('M40,722 q200,12 730,-4 M34,868 q260,-14 740,2', '#5e3820', 2.5, 'opacity="0.5"') + r(290, 716, 240, 86, '#8a6428', 'rx="7"') + r(302, 727, 216, 64, '#fff3d2', 'rx="4"') + '<text x="410" y="777" font-family="Georgia, serif" font-size="52" font-weight="700" text-anchor="middle" fill="#7c2538">1159</text>' + p('M340,822 h140 q-6,44 -70,44 q-64,0 -70,-44Z', '#e0a743') + p('M340,822 h140 l-5,12 h-130Z', '#ffe3a0');
+    s += p('M22,660 L798,660 L812,692 L8,692Z', '#e2a660') + p('M400,660 L798,660 L812,692 L400,692Z', '#c98b4c') + p('M8,692 L812,692 L806,910 L14,910Z', '#a86a3a') + p('M520,692 L812,692 L806,910 L440,910Z', '#8b5530') + l('M40,722 q200,12 730,-4 M34,868 q260,-14 740,2', '#5e3820', 2.5, 'opacity="0.5"') + r(290, 716, 240, 86, '#8a6428', 'rx="7"') + r(302, 727, 216, 64, '#fff3d2', 'rx="4"') + '<text x="410" y="777" font-family="Georgia, serif" font-size="52" font-weight="700" text-anchor="middle" fill="#7c2538">' + number + '</text>' + p('M340,822 h140 q-6,44 -70,44 q-64,0 -70,-44Z', '#e0a743') + p('M340,822 h140 l-5,12 h-130Z', '#ffe3a0');
     // the lamp above, its light, dust in the air
     s += p('M330,96 L490,96 L760,690 L60,690Z', '#ffe2a0', 'opacity="0.1"') + h.glow(410, 110, 260, '#ffe2a8', 0.6) + g(p('M-92,0 C-80,-52 -28,-56 -18,-76 L18,-76 C28,-56 80,-52 92,0Z', '#2f8f68') + p('M8,-76 L18,-76 C28,-56 80,-52 92,0 L28,0 C28,-36 12,-56 8,-76Z', '#1c6a4c') + e(0, 2, 88, 13, '#fff4cf') + c(0, 9, 19, '#fffbe8') + l('M0,-76 L0,-140', '#5d5a50', 5), 'translate(410,96)');
     for (i = 0; i < 18; i++) s += c(n(180 + R() * 470), n(150 + R() * 360), n(1.2 + R() * 1.8), '#ffe9b8', 'class="twinkle" style="animation-delay:-' + n(R() * 6) + 's" opacity="0.6"');
@@ -4884,6 +4957,8 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
     return p(box(x - 12, y - 12, w + 24, H + 24, 16), '#c9913a') + p(box(x - 6, y - 6, w + 12, H + 12, 12), '#4d1722') + clip(box(x, y, w, H, 8), r(x, y, w, H, '#f7d284') + h.glow(x + w / 2, y + 50, w * 0.9, '#fff6d2', 0.9) + r(x, y + 150, w, 80, '#c98f4e', 'opacity="0.6"') + (inner || '') + p('M' + x + ',' + y + ' h' + w * 0.24 + ' C' + (x + w * 0.2) + ',' + (y + 90) + ' ' + (x + w * 0.06) + ',' + (y + 150) + ' ' + (x + w * 0.1) + ',' + (y + H) + ' H' + x + 'Z', '#a63a35') + p('M' + (x + w) + ',' + y + ' h' + -w * 0.24 + ' C' + (x + w * 0.8) + ',' + (y + 90) + ' ' + (x + w * 0.94) + ',' + (y + 150) + ' ' + (x + w * 0.9) + ',' + (y + H) + ' H' + (x + w) + 'Z', '#8a2c30') + r(x, y, w, 16, '#7c2538')) + l('M' + (x + 14) + ',' + (y + 90) + ' l40,-64 M' + (x + 14) + ',' + (y + 128) + ' l20,-32', '#fff', 4, 'opacity="0.35"');
   }
   function trunk(x, y, w, hh, col, dark, tag) { return r(x, y - hh, w, hh, col, 'rx="5"') + p('M' + (x + w * 0.62) + ',' + (y - hh) + ' H' + (x + w - 5) + ' q5,0 5,5 V' + (y - 5) + ' q0,5 -5,5 H' + (x + w * 0.5) + 'Z', dark) + r(x + w * 0.16, y - hh, 9, hh, '#d9b06a') + r(x + w * 0.8, y - hh, 9, hh, '#b98c48') + r(x + w / 2 - 17, y - hh - 8, 34, 8, 'none', 'stroke="#d9b06a" stroke-width="5" rx="4"') + (tag || ''); }
+  P.coachSide = coachSide; P.pane = pane; P.trunk = trunk;
+  P.lamp = function (x) { return r(-10, 0, 1620, 76, '#1c2742') + r(-10, 76, 1620, 6, '#2f3f66') + l('M' + x + ',80 V126', '#0c1526', 6) + h.glow(x, 160, 260, '#ffe2a0', 0.6) + p('M' + (x - 34) + ',146 C' + (x - 28) + ',122 ' + (x + 28) + ',122 ' + (x + 34) + ',146Z', '#1f7a5a') + e(x, 147, 32, 6, '#fff4cf') + c(x, 152, 9, '#fffbe8'); };
   S.fplat = function () {
     var s = s_.sky([['#0b1530'], ['#1b3560', 0.6], ['#3d4a7c', 1]], 1600, 420) + s_.stars(90, 1600, 200, 12) + c(1290, 116, 50, C.cream) + c(1310, 104, 46, '#142a50') + s_.cloud(1010, 120, 1, '#33406e'), i, R = h.rng(3);
     s += r(0, 420, 1600, 480, '#0c1526') + coachSide(-20, 486) + coachSide(644, 1640) + r(486, 236, 158, 520, '#7c2538') + p('M480,236 L480,214 C500,190 630,190 650,214 L650,236Z', '#2a2f48') + r(480, 230, 170, 12, C.gold);
@@ -6283,6 +6358,255 @@ window.MG.last = {
 };
 </script>
 <script>
+// The Night Shift: what the endless trails are made of. Words only; js/shift.js puts a trail together.
+// A moment is one of the true postcard stories of the four cases (from), with what a trail needs as well:
+//   name   the word on the glass picture
+//   code   one or two words for a telegram      where, when   two clues each; each one is enough, and none says the name or the year
+//   square where the square of a broken picture begins (0 to 300)      air   which sounds      who   [left, top, width, height, name] of invented people in the picture, who can be asked
+// Every fact here is in SOURCES.md, "The Night Shift". Real people are never asked and get no words.
+window.MG.shiftWords = {
+  moments: {
+    greenwich: { from: 'silver-spike:greenwich', name: 'THE BALL', air: 'ott1953', square: 130, who: [655, 325, 130, 220, 'Two people on the hill'], code: ['RIVER', 'THAMES'],
+      where: ['A hill beside the River Thames. The sailors look up at a roof there, and then they set their clocks.', 'Today this place is at zero degrees. It is neither east nor west.'],
+      when: ['Victoria became queen in 1837. This was four years before that.', 'Canada became a country in 1867. This was 34 years before that.'] },
+    stjohns: { from: 'silver-spike:stjohns', name: 'THE KITE', air: 'rey1971', square: 90, code: ['SIGNAL', 'HILL'],
+      where: ['A harbour on the Atlantic Ocean. The hill above it is called Signal Hill.', 'The capital of an island that joined Canada in 1949.'],
+      when: ['Queen Victoria died in January. This was in December of the same year.', 'Newfoundland joined Canada in 1949. This was 48 years before that.'] },
+    promontory: { from: 'silver-spike:promontory', name: 'THE GOLDEN SPIKE', air: 'craig1885', square: 210, code: ['SALT', 'LAKE'],
+      where: ['A lonely place in Utah. Two railways met there, and two engines stood nose to nose.', 'North of the Great Salt Lake, where the first railway across the United States was finished.'],
+      when: ['Canada became a country in 1867. This was two years later.', 'The Last Spike at Craigellachie was in 1885. This was 16 years before that.'] },
+    dawson: { from: 'silver-spike:dawson', name: 'THE LOST FILMS', air: 'daw1904', square: 230, who: [385, 185, 120, 200, 'A builder with a shovel'], code: ['YUKON'],
+      where: ['A gold rush town in the Yukon.', 'The end of the line for silent movies, far in the north of Canada.'],
+      when: ['The Summer Games were in Montréal in 1976. This was two years later.', 'This was the year of the first World Heritage List. It was nine years after the first people walked on the moon.'] },
+    yokohama: { from: 'silver-spike:yokohama', name: 'THE WHITE SHIP', air: 'hk1882', square: 280, who: [145, 435, 80, 120, 'A man in a small boat'], code: ['FUJI'],
+      where: ['A big harbour in Japan, near Tokyo.', 'A harbour in Japan. On some clear days you can see Mount Fuji. A white ship leaves from there for Vancouver.'],
+      when: ['The railway to the Pacific was finished in 1885. Its white ships came six years later.', 'Marconi flew his kite in 1901. This was ten years before that.'] },
+    suva: { from: 'silver-spike:suva', name: 'THE CABLE', air: 'bun1876', square: 150, who: [430, 365, 120, 210, 'A man beside the cable'], code: ['FIJI'],
+      where: ['The capital of Fiji, in the South Pacific.', 'A warm place with palm trees. The telegraph cable from Vancouver Island comes here, and goes on to Australia.'],
+      when: ['Marconi flew his kite in 1901. This was one year later.', 'Canada\'s beaver stamp is from 1851. This was 51 years later.'] },
+    london: { from: 'hockey:london:1851', name: 'THE GLASS PALACE', air: 'lon1892', square: 150, who: [145, 320, 290, 265, 'Visitors in the park'], code: ['HYDE', 'PARK'],
+      where: ['A very big city on the River Thames. The park in the middle is called Hyde Park.', 'The capital of Britain. Canada sent a birchbark canoe and a fire engine to a great show there.'],
+      when: ['Canada became a country in 1867. This was 16 years before that.', 'Victoria became queen in 1837. This was 14 years later.'] },
+    montreal: { from: 'hockey:montreal:1967', name: 'THE WORLD\'S FAIR', air: 'ott1953', square: 260, who: [60, 385, 150, 210, 'Two visitors'], code: ['EXPO'],
+      where: ['A big city on an island in the St. Lawrence River, in Québec.', 'In this city there are houses that look like toy blocks. People still live in them.'],
+      when: ['Canada became a country in 1867. This was its birthday, 100 years later.', 'The Summer Games came to the same city in 1976. This was nine years before that.'] },
+    washington: { from: 'silver-spike:washington:1912', name: 'THE CHERRY TREES', air: 'ott1953', square: 200, code: ['POTOMAC'],
+      where: ['The capital of the United States.', 'A capital city on the Potomac River. In spring, trees from Tokyo turn it pink.'],
+      when: ['Canada became a country in 1867. This was 45 years later.', 'Marconi flew his kite in 1901. This was 11 years later.'] },
+    bergen: { from: 'norse:bergen', name: 'THE NEW OLD SHIP', air: 'rey1971', square: 120, code: ['NORWAY'],
+      where: ['A harbour on the west coast of Norway.', 'A harbour in Norway. A ship without an engine leaves from there for America.'],
+      when: ['The Last Spike at Craigellachie was in 1885. This was eight years later.', 'Lord Stanley gave Canada a silver cup in 1892. This was one year later.'] },
+    reykjavik: { from: 'norse:reykjavik:1972', name: 'THE EMPTY CHAIR', air: 'was1884', square: 250, code: ['ICELAND'],
+      where: ['The most northern capital city of any country in the world.', 'The capital of Iceland. Its name means "smoky bay", but the smoke is steam.'],
+      when: ['The first people walked on the moon in 1969. This was three years later.', 'This was the year when Canada won a hockey game in Moscow, with 34 seconds left. It was five years after Canada\'s 100th birthday.'] },
+    haarlem: { from: 'tulip:haarlem:1839', name: 'THE EAGLE', air: 'craig1885', square: 210, who: [35, 365, 150, 230, 'Two people beside the rails'], code: ['AMSTERDAM'],
+      where: ['A Dutch city, half an hour by steam train from Amsterdam.', 'A city in the Netherlands. Its church has a huge organ, and Mozart played it when he was ten.'],
+      when: ['Victoria became queen in 1837. This was two years later.', 'The golden spike in Utah was in 1869. This was 30 years before that.'] },
+    istanbul: { from: 'tulip:istanbul:1973', land: 'Turkey', name: 'THE BRIDGE', air: 'hk1882', square: 150, code: ['BOSPHORUS'],
+      where: ['A city on two continents. One half is in Europe, and the other half is in Asia.', 'The water that divides this city is called the Bosphorus.'],
+      when: ['The Republic of Turkey began in 1923. This was 50 years later.', 'The first people walked on the moon in 1969. This was four years later.'] },
+    srinagar: { from: 'tulip:srinagar', name: 'THE STRIPED GARDEN', air: 'ist1728', square: 150, code: ['DAL', 'LAKE'],
+      where: ['A city beside Dal Lake, below the Himalayas.', 'A city in Kashmir. The tulips began in the mountains of Asia, went to Europe, and came back here.'],
+      when: ['Canada was 100 years old in 1967. This was 40 years later.', 'Women played hockey at the Olympic Games for the first time in 1998. This was nine years later.'] },
+    victoria: { from: 'tulip:victoria', name: 'THE BELLS', air: 'ott1953', square: 250, who: [190, 395, 160, 205, 'Two people below the tower'], code: ['QUEEN'],
+      where: ['The capital of British Columbia. It is on Vancouver Island.', 'A Canadian city on an island in the Pacific. It has the name of a queen.'],
+      when: ['Canada became a country in 1867. This was its birthday, 100 years later.', 'The Second World War ended in 1945. This was 22 years later.'] },
+    dublin: { from: 'norse:dublin:1759', name: 'THE LONG CONTRACT', air: 'was1884', square: 210, code: ['LIFFEY'],
+      where: ['A city on the River Liffey. Its name means "black pool".', 'The capital of Ireland.'],
+      when: ['A contract for 9,000 years ends in 10759. This was the year when it began.', 'Mozart played the organ in Haarlem in 1766. This was seven years before that.'] },
+    nagano: { from: 'hockey:nagano', name: 'THE SILVER MEDAL', air: 'mon1875', square: 150, code: ['JAPAN'],
+      where: ['A city in Japan. The Olympic Winter Games came there.', 'The Japanese city where women played hockey at the Olympic Games for the first time.'],
+      when: ['In 2002, Canada\'s women won the gold medal in hockey. This was the Games before that, four years earlier.', 'Canada was 100 years old in 1967. This was 31 years later.'] },
+    chicago: { from: 'hockey:chicago', name: 'THE EMPTY CASE', air: 'was1884', square: 200, code: ['ILLINOIS'],
+      where: ['A very big American city on Lake Michigan.', 'The biggest city in Illinois. It once had a World\'s Fair, with a Norse ship.'],
+      when: ['The first people walked on the moon in 1969. This was seven years before that.', 'Canada was 100 years old in 1967. This was five years before that.'] },
+    ottawa: { from: 'hockey:ottawa:1832', name: 'THE CANAL', air: 'sco1814', square: 150, who: [715, 320, 120, 260, 'A worker beside the canal'], code: ['BYTOWN'],
+      where: ['A rough town called Bytown. Today it is a capital city.', 'A town where a canal to Kingston begins. Today it is the capital of Canada.'],
+      when: ['Canada became a country in 1867. This was 35 years before that.', 'Victoria became queen in 1837. This was five years before that.'] },
+    hollandmi: { from: 'tulip:hollandmi', name: 'THE TULIP STREETS', air: 'ott1953', square: 150, code: ['MICHIGAN'],
+      where: ['A town in Michigan. It has the name of a country with many tulips.', 'An American town that Dutch families started in 1847.'],
+      when: ['The cherry trees came to Washington in 1912. This was 17 years later.', 'The town planted its bulbs in the fall of 1928. The flowers opened in the next spring.'] },
+    paris: { from: 'silver-spike:paris', name: 'THE SLOW CLOCK', air: 'ape1945', square: 210, code: ['SEINE'],
+      where: ['The capital of France.', 'A city on the River Seine. It had its own line for measuring the world, and it did not want to give it up.'],
+      when: ['Marconi flew his kite in 1901. This was ten years later.', 'Canada became a country in 1867. This was 44 years later.'] },
+    toronto: { from: 'silver-spike:toronto', name: 'THE BEAVER STAMP', air: 'was1884', square: 150, code: ['ONTARIO'],
+      where: ['A Canadian city on Lake Ontario.', 'The biggest city in Canada. It is beside one of the Great Lakes.'],
+      when: ['Canada became a country in 1867. This was 16 years before that.', 'Victoria became queen in 1837. This was 14 years later.'] },
+    westward: { from: 'silver-spike:montreal', name: 'THE TRAIN TO THE PACIFIC', air: 'craig1885', square: 250, who: [30, 395, 255, 195, 'Travellers on the platform'], code: ['QUEBEC'],
+      where: ['A big city on an island in the St. Lawrence River.', 'A city in Québec. The first passenger train to the Pacific began there.'],
+      when: ['The Last Spike at Craigellachie was in 1885. This was in the next year.', 'Canada became a country in 1867. This was 19 years later.'] },
+    bank: { from: 'hockey:toronto', name: 'THE SILVER BOWL', air: 'ott1953', square: 150, who: [265, 372, 160, 220, 'A family at the door'], code: ['ONTARIO'],
+      where: ['A Canadian city on Lake Ontario.', 'The city where the Hockey Hall of Fame is.'],
+      when: ['Canada was 100 years old in 1967. This was 26 years later.', 'Women played hockey at the Olympic Games for the first time in 1998. This was five years before that.'] },
+    moscow: { from: 'hockey:moscow', name: 'THE LAST GOAL', air: 'ant1920', square: 200, code: ['RUSSIA'],
+      where: ['The capital of Russia.', 'Today it is the capital of the biggest country in the world.'],
+      when: ['The first people walked on the moon in 1969. This was three years later.', 'Canada was 100 years old in 1967. This was five years later.'] },
+    kenora: { from: 'hockey:kenora', name: 'THE SMALL TOWN', air: 'daw1904', square: 150, code: ['RAT', 'PORTAGE'],
+      where: ['A small town in Ontario. Its old name was Rat Portage.', 'No smaller town has ever won the Stanley Cup.'],
+      when: ['Marconi flew his kite in 1901. This was six years later.', 'Canada became a country in 1867. This was 40 years later.'] },
+    windsor: { from: 'hockey:windsor', name: 'THE FROZEN POND', air: 'mon1875', square: 150, who: [195, 272, 120, 210, 'A boy on the ice'], code: ['NOVA', 'SCOTIA'],
+      where: ['A small town in Nova Scotia. It says that hockey was born there.', 'Schoolboys played hurley on a pond in this Canadian town.'],
+      when: ['Victoria became queen in 1837. This was 27 years before that.', 'Canada became a country in 1867. This was 57 years before that.'] },
+    frostfair: { from: 'hockey:london:1814', name: 'THE FROZEN RIVER', air: 'ott1943', square: 280, who: [48, 398, 148, 200, 'Two visitors on the ice'], code: ['THAMES'],
+      where: ['A very big city on the River Thames. In this winter, people can walk on the river.', 'The capital of Britain. It once had a fair on the ice.'],
+      when: ['Victoria became queen in 1837. This was 23 years before that.', 'Canada became a country in 1867. This was 53 years before that.'] },
+    skater: { from: 'hockey:london:1908', name: 'THE FIRST SKATERS', air: 'ant1920', square: 150, code: ['THAMES'],
+      where: ['A very big city on the River Thames.', 'The capital of Britain. The Olympic Games came there, and there was ice at the Summer Games.'],
+      when: ['Marconi flew his kite in 1901. This was seven years later.', 'Canada became a country in 1867. This was 41 years later.'] },
+    redstar: { from: 'hockey:antwerp:1905', name: 'THE RED STAR', air: 'rey1971', square: 150, who: [30, 318, 350, 275, 'A family with suitcases'], code: ['BELGIUM'],
+      where: ['A big port in Belgium.', 'The ships of the Red Star Line left from this city for North America.'],
+      when: ['Marconi flew his kite in 1901. This was four years later.', 'Canada became a country in 1867. This was 38 years later.'] },
+    painter: { from: 'hockey:antwerp:1616', name: 'THE PAINTER\'S HOUSE', air: 'haa1637', square: 150, who: [152, 305, 108, 285, 'A young helper'], code: ['BELGIUM'],
+      where: ['A big port in Belgium.', 'The city where the painter Rubens lived and worked.'],
+      when: ['Québec City began in 1608. This was eight years later.', 'Columbus crossed the Atlantic in 1492. This was 124 years later.'] },
+    canoe: { from: 'silver-spike:washington:1991', name: 'THE BRONZE CANOE', air: 'ott1953', square: 150, who: [40, 390, 98, 205, 'A visitor'], code: ['POTOMAC'],
+      where: ['The capital of the United States.', 'A capital city on the Potomac River. In front of one of its big buildings there is a canoe made of bronze.'],
+      when: ['Canada was 100 years old in 1967. This was 24 years later.', 'Women played hockey at the Olympic Games for the first time in 1998. This was seven years before that.'] },
+    york: { from: 'norse:york', name: 'THE SMELLY MUSEUM', air: 'dub997', square: 150, who: [452, 360, 180, 238, 'Two visitors'], code: ['JORVIK'],
+      where: ['An old city in England. The Norse called it Jórvík.', 'A city in England. Put the word "New" in front of its name, and you are in America.'],
+      when: ['The Summer Games were in Montréal in 1976. This was eight years later.', 'The first people walked on the moon in 1969. This was 15 years later.'] },
+    falsemap: { from: 'norse:newhaven', name: 'THE FALSE MAP', air: 'was1884', square: 60, code: ['YALE'],
+      where: ['An American city between New York and Boston.', 'The city of Yale University.'],
+      when: ['Canada was 100 years old in 1967. This was two years before that.', 'The first people walked on the moon in 1969. This was four years before that.'] },
+    kensington: { from: 'norse:kensington', name: 'THE STONE', air: 'lam1968', square: 200, code: ['MINNESOTA'],
+      where: ['A small place in Minnesota.', 'Farm country in the middle of North America. Some people believe that the Norse came this far.'],
+      when: ['The Last Spike at Craigellachie was in 1885. This was 13 years later.', 'Marconi flew his kite in 1901. This was three years before that.'] },
+    thursday: { from: 'norse:dublin:1904', name: 'THE LONG WALK', air: 'lon1892', square: 300, code: ['LIFFEY'],
+      where: ['A city on the River Liffey. Its name means "black pool".', 'The capital of Ireland.'],
+      when: ['Marconi flew his kite in 1901. This was three years later.', 'Canada became a country in 1867. This was 37 years later.'] },
+    dayoff: { from: 'norse:reykjavik:1975', name: 'THE DAY OFF', air: 'ape1945', square: 100, code: ['ICELAND'],
+      where: ['The most northern capital city of any country in the world.', 'The capital of Iceland. Its name means "smoky bay".'],
+      when: ['The first people walked on the moon in 1969. This was six years later.', 'The Summer Games were in Montréal in 1976. This was in the year before that.'] },
+    aletta: { from: 'norse:groningen:1871', name: 'THE OPEN DOOR', air: 'was1884', square: 300, who: [30, 395, 280, 175, 'Two students'], code: ['STUDENTS'],
+      where: ['The biggest city in the north of the Netherlands.', 'A Dutch university city, far from Amsterdam.'],
+      when: ['Canada became a country in 1867. This was four years later.', 'The Last Spike at Craigellachie was in 1885. This was 14 years before that.'] },
+    organ: { from: 'tulip:haarlem:1766', name: 'THE BOY AT THE ORGAN', air: 'was1884', square: 150, who: [150, 375, 98, 222, 'A lady beside the organ'], code: ['AMSTERDAM'],
+      where: ['A Dutch city, close to Amsterdam.', 'A city in the Netherlands. Its church has one of the most famous organs in Europe.'],
+      when: ['The United States began in 1776. This was ten years before that.', 'Victoria became queen in 1837. This was 71 years before that.'] },
+    vienna: { from: 'tulip:vienna', name: 'THE EMPEROR\'S GARDEN', air: 'ist1728', square: 200, code: ['DANUBE'],
+      where: ['The capital of Austria.', 'A city on the Danube. An emperor had a garden there.'],
+      when: ['Columbus crossed the Atlantic in 1492. This was 81 years later.', 'Québec City began in 1608. This was 35 years before that.'] },
+    flagtulip: { from: 'tulip:ottawa:2017', name: 'THE FLAG TULIP', air: 'ott1953', square: 250, code: ['CAPITAL'],
+      where: ['The capital of Canada.', 'A capital city with close to a million tulips each spring.'],
+      when: ['Canada was 100 years old in 1967. This was 50 years later.', 'Women played hockey at the Olympic Games for the first time in 1998. This was 19 years later.'] },
+    hats: { from: 'tulip:apeldoorn:2000', name: 'THE TWO HATS', air: 'ape1945', square: 140, who: [198, 385, 172, 212, 'Two guests'], code: ['PALACE'],
+      where: ['A Dutch town with a palace in the woods.', 'A town in the Netherlands. Its palace is called Het Loo.'],
+      when: ['The Second World War ended in 1945. This was 55 years later.', 'Women played hockey at the Olympic Games for the first time in 1998. This was two years later.'] },
+    flood: { from: 'silver-spike:craigsc:1829', name: 'THE IRON BRIDGE', air: 'sco1814', square: 150, code: ['SPEY'],
+      where: ['A village in Scotland, on the River Spey.', 'A Scottish village. The place of the Last Spike in Canada has the same name.'],
+      when: ['Victoria became queen in 1837. This was eight years before that.', 'Canada became a country in 1867. This was 38 years before that.'] },
+    icelander: { from: 'norse:lam:2000', name: 'THE ICELANDER', air: 'rey1971', square: 200, code: ['VINLAND'],
+      where: ['The north end of Newfoundland.', 'A quiet bay in Newfoundland. The Norse built houses there about a thousand years ago.'],
+      when: ['Women played hockey at the Olympic Games for the first time in 1998. This was two years later.', 'The first people walked on the moon in 1969. This was 31 years later.'] },
+    question: { from: 'norse:lam:1960', name: 'THE LINES IN THE GRASS', air: 'lam1968', square: 200, code: ['VINLAND'],
+      where: ['The north end of Newfoundland.', 'A field in Newfoundland with strange lines in the grass. The houses of the Norse were there.'],
+      when: ['The Second World War ended in 1945. This was 15 years later.', 'The first people walked on the moon in 1969. This was nine years before that.'] },
+    hvalsey: { from: 'norse:hvalsey', name: 'THE LAST WEDDING', air: 'lam1968', square: 150, who: [530, 362, 255, 165, 'The wedding guests'], code: ['GREENLAND'],
+      where: ['A stone church in Greenland.', 'The biggest island in the world. The Norse lived there for more than 400 years.'],
+      when: ['Columbus crossed the Atlantic in 1492. This was 84 years before that.', 'Québec City began in 1608. This was 200 years before that.'] },
+    lasttrain: { from: 'silver-spike:bundoran:1957', name: 'THE LAST TRAIN', air: 'bun1876', square: 150, who: [195, 278, 125, 232, 'The man at the station'], code: ['SEASIDE'],
+      where: ['A small seaside town in the northwest of Ireland.', 'Sandford Fleming missed a train in this Irish town.'],
+      when: ['The Second World War ended in 1945. This was 12 years later.', 'Canada was 100 years old in 1967. This was ten years before that.'] },
+    brides: { from: 'tulip:halifax', name: 'THE BRIDES', air: 'hk1882', square: 200, who: [360, 362, 232, 235, 'Two people on the pier'], code: ['PIER'],
+      where: ['The capital of Nova Scotia.', 'A Canadian harbour on the Atlantic. Ships full of new Canadians came to its Pier 21.'],
+      when: ['The Second World War ended in 1945. This was in the next year.', 'Canada was 100 years old in 1967. This was 21 years before that.'] },
+    books: { from: 'norse:copenhagen', name: 'THE SAVED BOOKS', air: 'haa1637', square: 120, code: ['DENMARK'],
+      where: ['The capital of Denmark.', 'A harbour city in Denmark. A professor from Iceland lived there with his books.'],
+      when: ['The United States began in 1776. This was 48 years before that.', 'Victoria became queen in 1837. This was 109 years before that.'] },
+    loggers: { from: 'tulip:ottawa:1858', name: 'THE NEW CAPITAL', air: 'sco1814', square: 100, who: [285, 358, 95, 192, 'A logger on the river'], code: ['CAPITAL'],
+      where: ['The capital of Canada. In this year it is still a small, rough town.', 'A town of loggers. A queen has chosen it, and many people are shocked.'],
+      when: ['Canada became a country in 1867. This was nine years before that.', 'Victoria became queen in 1837. This was 21 years later.'] }
+  },
+
+  // Moments that get no silly things painted into them
+  serious: ['books', 'flood', 'brides', 'redstar', 'ottawa'],
+  // The tickets: each has a line that counts from one of these years. Odette's list tells the years, except in Expert
+  anchors: [[1492, 'Columbus crosses the Atlantic'], [1608, 'Québec City begins'], [1776, 'the United States begins'], [1837, 'Victoria becomes queen'], [1867, 'Canada becomes a country'], [1901, 'the first radio signal crosses the Atlantic'], [1945, 'the Second World War ends'], [1969, 'the first people walk on the moon'], [1989, 'the Berlin Wall falls']],
+  before: ['Columbus will cross the Atlantic', 'Québec City will begin', 'the United States will begin', 'Victoria will be queen', 'Canada will become a country', 'a radio signal will cross the Atlantic', 'the Second World War will end', 'people will walk on the moon', 'the Berlin Wall will fall'],
+  after: ['Columbus crossed the Atlantic', 'Québec City began', 'The United States began', 'Victoria became queen', 'Canada became a country', 'The first radio signal crossed the Atlantic', 'The Second World War ended', 'The first people walked on the moon', 'The Berlin Wall fell'],
+
+  // ---------- the helper of the night. talk: what the conductor saw. bag: what is in the forgotten bag ----------
+  traits: {
+    drink: { t: 'Drinks', v: {
+      tea: { talk: 'I came with the coffee. The passenger said: "Tea, please, or I shall get off."', bag: 'There is a small tin in the bag. It is full of tea.' },
+      coffee: { talk: 'That passenger drank nine cups of coffee. Nine! I counted.', bag: 'There is a paper bag of coffee beans in the bag. It smells wonderful.' },
+      cocoa: { talk: 'The passenger asked for hot cocoa, and for a second spoon.', bag: 'There is a tin of cocoa in the bag, and a very small spoon.' } } },
+    music: { t: 'Plays', v: {
+      fiddle: { talk: 'Somebody played the fiddle all night. It was good, but it was all night.', bag: 'There is a set of new strings for a fiddle in the bag.' },
+      accordion: { talk: 'The passenger played the accordion in the corridor. Nobody could pass.', bag: 'There is a book in the bag: "The Accordion for People with Neighbours".' },
+      flute: { talk: 'I heard a flute behind the door. I thought that it was the heater.', bag: 'There is a long thin box in the bag. It is a box for a flute.' } } },
+    sweet: { t: 'Eats', v: {
+      peppermints: { talk: 'The passenger gave me a peppermint instead of a ticket.', bag: 'There are eleven peppermints in the bag, and one empty paper.' },
+      chocolate: { talk: 'There was chocolate on the ticket. And on the seat. And on the window.', bag: 'There is half a bar of chocolate in the bag. Somebody wrote on it: "Mine".' },
+      'sunflower seeds': { talk: 'I swept up sunflower seeds from one end of the train to the other.', bag: 'The bottom of the bag is full of sunflower seeds.' } } },
+    fear: { t: 'Afraid of', v: {
+      cats: { talk: 'We have a small cat on this train. The passenger stood on the table until I took it away.', bag: 'There is a sign in the bag. It says: "NO CATS, PLEASE".' },
+      bees: { talk: 'One bee came in at the window, and the passenger went out at the door.', bag: 'There is a hat with a net in the bag, against bees.' },
+      mornings: { talk: 'The passenger asked me twice if this train goes to the morning. I said no. Everybody was happy.', bag: 'There is a black cloth in the bag. The label says: "For the window, before it gets light".' } } },
+    ride: { t: 'Rides', v: {
+      'a bicycle': { talk: 'The passenger wanted to take a bicycle to bed. I said that it was against the rules.', bag: 'There is a bicycle bell in the bag. It is very loud.' },
+      'a horse': { talk: 'The passenger asked where the horse could sleep.', bag: 'There is a horseshoe in the bag, and an apple for later.' },
+      'a sled': { talk: 'The passenger left a sled in my corridor. I have a blue leg now.', bag: 'There is a tin of wax in the bag. It is for a sled.' } } },
+    sneeze: { t: 'Sneezes at', v: {
+      dogs: { talk: 'A lady came in with a little dog. The passenger sneezed until the next stop.', bag: 'There is a note from a doctor in the bag: "Keep away from dogs".' },
+      feathers: { talk: 'I took the pillow away, because the passenger sneezed at the feathers.', bag: 'There is a pillow in the bag. The label says: "No feathers inside".' },
+      pepper: { talk: 'The soup had pepper in it. I have never heard a sneeze like that.', bag: 'There is a menu in the bag. Every soup with pepper is crossed out.' } } },
+    lose: { t: 'Always loses', v: {
+      mittens: { talk: 'I have a box for lost mittens. They all belong to one person.', bag: 'There are five mittens in the bag. No two are the same.' },
+      umbrellas: { talk: 'The passenger left an umbrella here. And yesterday, and the day before.', bag: 'There is a list in the bag: "Umbrellas that I have lost". It has three pages.' },
+      tickets: { talk: 'No ticket. It was in the other coat, or in the other hat, or in the sea.', bag: 'There is a book in the bag: "How to Find Your Ticket". Somebody forgot a ticket in it.' } } },
+    hum: { t: 'Hums', v: {
+      opera: { talk: 'The passenger hummed an opera. All four hours of it, and the break too.', bag: 'There is a ticket for the opera in the bag. There is a song written on the back.' },
+      marches: { talk: 'Somebody was humming a march. I walked up and down in step. I could not help it.', bag: 'There is a small drum stick in the bag, and a book of marches.' },
+      waltzes: { talk: 'The passenger hummed waltzes. My feet went one, two, three all night.', bag: 'There is a card in the bag: "Waltzes that I can hum". There are 40.' } } },
+    hand: { t: 'Writes with', v: {
+      'the left hand': { talk: 'The passenger signed my book with the left hand, and the ink was still wet. I am still washing my sleeve.', bag: 'There is a pen in the bag. The box says: "For the left hand".' },
+      'the right hand': { talk: 'The passenger held the cup in the left hand, and wrote with the right one. At the same time. In a curve.', bag: 'There is one glove in the bag, for the right hand. All the fingers have ink on them.' },
+      'both hands': { talk: 'The passenger wrote two letters at once, one with each hand. They were not the same letter.', bag: 'There are two pens in the bag, tied together with a string.' } } },
+    seat: { t: 'Likes to sit', v: {
+      'at the window': { talk: 'The passenger sat at the window and said hello to every cow. It was dark. There were no cows.', bag: 'There is a cloth in the bag. It says: "For cleaning train windows".' },
+      'near the door': { talk: 'The passenger wanted the seat near the door. "You never know," the passenger said. I never do.', bag: 'There is a seat plan in the bag. The seat near the door has a red ring.' },
+      'in the kitchen car': { talk: 'I found the passenger in the kitchen car again. The soup was smaller than before.', bag: 'There is a spoon from our kitchen car in the bag. So that is where it was.' } } },
+    smell: { t: 'Smells of', v: {
+      cinnamon: { talk: 'The whole corridor smelled of cinnamon. I was hungry until midnight, and here it is always midnight.', bag: 'The bag smells of cinnamon.' },
+      roses: { talk: 'I knew before I opened the door. It smelled of roses.', bag: 'The bag smells of roses.' },
+      'fresh paint': { talk: 'I asked who had painted the train. Nobody had. It was the passenger.', bag: 'The bag smells of fresh paint.' } } }
+  },
+
+  helpers: [
+    { id: 'lola', name: 'Lola Loon', line: 'A singer. Her laugh can be heard across three lakes.', found: [['She is standing beside the last carriage, and she is singing to the glass pictures.', '"They are a very good audience," says Lola Loon. "Nobody coughs."'], ['She has put the pictures on the seats, one on each, and she has bought tickets for them.', '"They never go out," says Lola Loon. "I know how that feels."'], ['You hear her laugh before you see her. So does everybody else on the train.', '"I was only borrowing them," says Lola Loon. "Like a song."']] },
+    { id: 'gander', name: 'Captain Gander', line: 'A pilot. He is loud, proud, and usually lost.', found: [['He is looking at the train from the wrong side.', '"I was not hiding!" says Captain Gander. "I could not find the exit. That is a different thing."'], ['He is sitting in the last carriage with a map. The map is upside down.', '"These pictures are excellent landmarks," says Captain Gander. "I know exactly where I was."'], ['He salutes. Then he sees which way the train is going, and salutes the other way.', '"I was taking them home," says Captain Gander. "I have been taking them home since Tuesday."']] },
+    { id: 'puffin', name: 'Dr. Puffin', line: 'A professor of everything. He forgets where he put his boat.', found: [['He is holding one of the glass pictures against the lamp, and he is smiling.', '"I took them for a lecture," says Dr. Puffin. "Then I forgot the lecture. Is it tonight?"'], ['He is looking everywhere for his glasses. They are on his head, and the pictures are under his arm.', '"How kind of you to look for me," says Dr. Puffin. "Was I lost?"'], ['He has written a label for every picture. All the labels say: "Important".', '"I am almost sure why I took them," says Dr. Puffin. "It will come back to me. So will the boat."']] },
+    { id: 'mallard', name: 'Duke Mallard', line: 'He says he is a duke. Nobody has checked.', found: [['He bows, and the box under his arm makes a sound like glass.', '"A duke must have pictures on his walls," says Duke Mallard. "I have the pictures now. I am still looking for the walls."'], ['He is sitting on a suitcase as if it were a throne. The suitcase has started to open.', '"One does not steal," says Duke Mallard. "One collects."'], ['He hands you the box with a small bow, and then a bill for carrying it.', '"I shall tell people that it was my idea to give them back," says Duke Mallard.']] },
+    { id: 'blanche', name: 'Blanche Snowe', line: 'She works at night and never makes a sound.', found: [['She was behind you the whole time.', 'Blanche Snowe gives you the box. Then she does something that you have never seen before. She nods.'], ['There are only footprints in the snow beside the train. Then one of the shadows gives you a box.', 'Blanche Snowe has wrapped each picture in a clean white cloth.'], ['The lamp goes out for one second. When it is on again, the box is in your hands.', 'Blanche Snowe puts one finger to her lips. The pictures are sleeping.']] },
+    { id: 'deedee', name: 'Dee Dee Chickadee', line: 'An acrobat. Small, quick, and never cold.', found: [['She jumps down from the roof of the train and lands without a sound.', '"I wanted to see them from above," says Dee Dee Chickadee. "They are good from above too."'], ['She is standing on one hand on top of a suitcase. In the other hand she has the box.', '"Do not clap," says Dee Dee Chickadee. "Well. Clap a little."'], ['She is under the train, on the train, and then beside you.', '"I was going to put them back," says Dee Dee Chickadee. "I just like the way in through the window."']] }
+  ],
+
+  // The first trail is the same for everybody; it was chosen and played by hand
+  opening: { n: 1210, l: 1, m: ['stjohns', 'istanbul', 'london'], o: ['bergen', 'ottawa', 'haarlem', 'suva', 'reykjavik'], y: [[2007, 1851, 1833], [1962, 1902, 1833]], c: [['promontory', 'dublin', 'srinagar'], []], k: ['tickets', 'wire', 'glass'], w: 'deedee', t: ['music', 'fear', 'sneeze', 'drink'], s: 9315, f: 1 },
+  // Ranks: from how many pictures on, the name, and the letter that the Magpie puts on your desk. cards.length of them make a story of its own
+  ranks: [
+    [3, 'Lamp Lighter', ['Your first light, darling. I saw it from the street.', 'Do you know how long that drawer was dark? I do. I used to walk past it every morning, with my cup of tea and my good intentions.']],
+    [9, 'Ticket Reader', ['You have started to hum on the stairs. Everybody does, on the Night Shift. I did too.', 'It is a good sign. It means that the room is not empty for you any more.']],
+    [18, 'Drawer Keeper', ['When I was new, I asked why nobody opened the drawers. They told me: "So that nothing gets lost."', 'Think about it, darling. I thought about it for eleven years.']],
+    [30, 'Night Porter', ['The helpers talk about you. They used to take a picture and hide it. Now they take it and wait.', 'Nobody likes to be looked for more than they do. Well. Perhaps one other person.']],
+    [45, 'Signal Reader', ['Today I sat in a café and read a newspaper from 1908. The waiter asked if I had another one. I said: "Not with me."', 'I am telling you this because you are the only one who will not ask what I mean.']],
+    [63, 'Map Keeper', ['There is a red line on the small map in the train, near the door. Have you noticed? It is not a railway.', 'It is the way that I walked on my last evening at the Bureau. I drew it with a lipstick. It was the only red that I had.']],
+    [84, 'Night Inspector', ['The Chief has bought a box of lamps. A big box. Nobody has asked who will pay for it.', 'I have left a small envelope under the blue cup. Do not say where it comes from. The Chief will know. The Chief always knows.']],
+    [108, 'Keeper of the 11:59', ['Odette asked me once why her train never comes to midnight. I told her the truth.', 'At midnight the day is over, and people go home. At 11:59 there is always one more minute for somebody who was forgotten.']],
+    [135, 'Deputy Chief, at Night', ['You have my old desk now, darling. The second drawer on the left sticks. Lift it a little, and then pull.', 'There may be a peppermint in there. I would not eat it. It is older than some of the cases.']],
+    [165, 'Head of the Night Shift', ['I stood outside tonight and counted the lights. Then I lost count, and it was the best thing that has happened to me all year.', 'Everybody says that a magpie likes things that shine. It is not true, darling. We like whoever turned on the light.']]
+  ],
+  first: { who: 'chief', name: 'The Night Shift', text: ['Good evening, {agent}. Every case on my desk is solved. But the room under the Bureau has thousands of drawers, and most of them are dark.', 'Many drawers hold glass pictures for a magic lantern. Each picture shows one true moment. At night, the helpers take them out. They want somebody to come and look.'],
+    more: ['A magic lantern was an early projector. The light of a lamp went through a picture on glass, and the picture appeared on the wall, as big as a door.', 'People used magic lanterns from the 1600s on. In the 1800s, teachers and travellers showed glass pictures when they gave talks.'] },
+  cards: [['They took the pictures, darling,', 'and not one lamp.', 'Shall we?'], ['A picture on glass is asleep.', 'Light wakes it up.', 'So do you, darling.'], ['I did not take them.', 'I only left the drawer open.', 'It was very dark in there.'], ['Somebody borrowed some pictures.', 'I know who, darling.', 'I shall not say.'],
+    ['You again, darling?', 'Good. The drawers have', 'been asking for you.'], ['I looked at them first.', 'I always look first.', 'It is called good taste.'], ['The train is on time.', 'It is always on time.', 'It is always 11:59.'], ['Bring a warm coat, darling.', 'History has no heating.', 'I have checked.'],
+    ['A hint from me:', 'look out of the door.', 'That is the whole hint.'], ['Some people count sheep.', 'We count drawers.', 'Good night, darling.'], ['I was asleep, darling.', 'Then I heard a drawer.', 'Now we are both awake.'], ['Be nice to the helper.', 'It is hard to return a thing', 'that you love.']],
+  door: ['The train stops. Odette, the conductor, opens the door.', 'A small bell rings. The door opens, and light falls on the carpet.', 'The train stops so softly that the tea does not move. Then the door opens.', 'Odette looks at her watch. It is 11:59. "On time," she says, and opens the door.', 'The brakes sigh. Cold air comes in, and then a place.', 'The carriage is quiet. Odette lifts the lamp and pulls the door open.', 'Steam goes past the window. When it is gone, somebody else\'s year is outside.', '"Mind the step," says Odette. "It is a long way down to this one."'],
+  end: ['"They were only waiting for somebody," says Chief Marchand.', 'Chief Marchand looks at the wall for a long time. "I have worked here for 30 years," says the Chief, "and I have never seen these."', '"Leave the lamp on," says Chief Marchand. "I will explain the bill to somebody."', 'There is a black feather on the floor. It was not there before.', 'Somebody claps in the dark, very softly. When you turn round, nobody is there.', 'Chief Marchand sits down on the floor, like a child at the movies. "Again," says the Chief.', '"I signed the paper for that drawer," says Chief Marchand. "I never asked what was in it."', 'The dust in the light looks like snow. Chief Marchand does not say a word about cleaning.', 'Chief Marchand has brought two cups of tea. One of them is for you.', 'The blue cup is standing on the drawers again. Chief Marchand sees it, and smiles.']
+};
+</script>
+<script>
 // What the map looks like: ice, forests, deserts, mountains, waves and a few ships. All of it is painted between the coastlines of js/map-data.js.
 // Where things are is real (mountain chains, deserts, big forests); how many trees stand there is not.
 (function () {
@@ -6415,14 +6739,25 @@ window.MG.last = {
   // ---------- code: signs on a paper, and the key beside it ----------
   // puzzle: { kind: 'code', key: 'morse', lines: ['TELEGRAM', ...], words: ['STAND', ...], read: 2 = the player reads the first two words }
   var MORSE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..' };
-  var KEYS = { morse: { signs: MORSE, sound: true,
+  // Flag signals: the two arms, seen from the front. 0 = down, then with the clock: 2 = out to the left, 4 = up, 6 = out to the right
+  var ARMS = { A: '10', B: '20', C: '30', D: '40', E: '50', F: '60', G: '70', H: '12', I: '13', J: '46', K: '14', L: '15', M: '16', N: '17', O: '23', P: '24', Q: '25', R: '26', S: '27', T: '34', U: '35', V: '47', W: '56', X: '57', Y: '36', Z: '67' }, WAY = ['down', 'low on the left', 'out to the left', 'high on the left', 'up', 'high on the right', 'out to the right', 'low on the right'];
+  // The old secret signs: two nets of nine, without and with a dot, and two crosses of four
+  var PENS = {}; 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (c, i) { PENS[c] = i < 9 ? 'n' + i : i < 18 ? 'd' + (i - 9) : i < 22 ? 'x' + (i - 18) : 'y' + (i - 22); });
+  function signBox(el, inner) { var d = el('span', 'glyph drawn'); d.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true">' + inner + '</svg>'; d.setAttribute('aria-hidden', 'true'); return d; }
+  var KEYS = { semaphore: { signs: ARMS,
+    draw: function (el, s) { var out = '<circle cx="20" cy="12.500" r="3.600" fill="#1a2030"/><path d="M20,16 V27 M20,27 L16,37 M20,27 L24,37" stroke="#1a2030" stroke-width="3" fill="none" stroke-linecap="round"/>'; s.split('').forEach(function (k) { var a = k * 45; out += '<g transform="rotate(' + a + ' 20 19)"><path d="M20,19 V35" stroke="#1a2030" stroke-width="2.200"/><path d="M20,27.500 h8 v8 h-8Z" fill="#c5432e"/><path d="M20,35.500 h8 v-8Z" fill="#f2c443"/></g>'; }); return signBox(el, out); },
+    say: function (s) { return 'one flag ' + WAY[s[0]] + ', one flag ' + WAY[s[1]]; } },
+    pigpen: { signs: PENS,
+    draw: function (el, s) { var k = +s[1], x = k % 3, y = Math.floor(k / 3), d, dot = s[0] === 'd' || s[0] === 'y', at = [20, 20]; if (s[0] === 'n' || s[0] === 'd') d = (y < 2 ? 'M6,33 H34 ' : '') + (y > 0 ? 'M6,7 H34 ' : '') + (x < 2 ? 'M34,7 V33 ' : '') + (x > 0 ? 'M6,7 V33' : ''); else { d = ['M6,9 L20,32 L34,9', 'M9,6 L32,20 L9,34', 'M31,6 L8,20 L31,34', 'M6,31 L20,8 L34,31'][k]; at = [[20, 14], [15, 20], [25, 20], [20, 26]][k]; } return signBox(el, '<path d="' + d + '" stroke="#1a2030" stroke-width="3.400" fill="none" stroke-linecap="square"/>' + (dot ? '<circle cx="' + at[0] + '" cy="' + at[1] + '" r="3.400" fill="#1a2030"/>' : '')); },
+    say: function (s) { var k = +s[1], dot = s[0] === 'd' || s[0] === 'y' ? ', with a dot' : ', without a dot'; if (s[0] === 'x' || s[0] === 'y') return 'an arrow that points ' + ['down', 'to the right', 'to the left', 'up'][k] + dot; var x = k % 3, y = Math.floor(k / 3); return 'lines ' + [y > 0 ? 'above' : '', y < 2 ? 'below' : '', x > 0 ? 'on the left' : '', x < 2 ? 'on the right' : ''].filter(Boolean).join(', ') + dot; } },
+    morse: { signs: MORSE, sound: true,
     draw: function (el, s) { var d = el('span', 'morse', s.split('').map(function (c) { return el('i', c === '-' ? 'long' : ''); })); d.setAttribute('aria-hidden', 'true'); return d; },
     say: function (s) { return s.split('').map(function (c) { return c === '-' ? 'long' : 'short'; }).join(', '); } },
     ottoman: { what: 'number', signs: { 1: '١', 2: '٢', 3: '٣', 4: '٤', 5: '٥', 6: '٦', 7: '٧', 8: '٨', 9: '٩', 0: '٠' },
       draw: function (el, s) { var d = el('span', 'glyph', s); d.setAttribute('aria-hidden', 'true'); return d; },
       say: function (s) { return { '٠': 'a small dot', '١': 'one straight line', '٢': 'a line with one hook', '٣': 'a line with two hooks', '٤': 'a 3 that looks to the left', '٥': 'a circle', '٦': 'a sign like our 7', '٧': 'a V', '٨': 'a V that stands on its head', '٩': 'a sign like our 9' }[s]; } } };
   KIND.code = function (p, api) {
-    var el = api.el, K = KEYS[p.key], known = {}, need = {}, cells = [], keys = {}, sel = null, hinted = '', paper = el('div', 'doc telegram tape' + (p.paper ? ' price-list' : '')), key = el('div', 'key'), tape = el('div', 'tape-words'), right = el('div', ''), tapeRove, listen = null, what = K.what || 'letter', paperName = p.paper || 'telegram';
+    var el = api.el, K = KEYS[p.key], known = {}, need = {}, cells = [], keys = {}, sel = null, hinted = '', paper = el('div', 'doc telegram tape' + (p.labels ? ' price-list' : '')), key = el('div', 'key'), tape = el('div', 'tape-words'), right = el('div', ''), tapeRove, listen = null, what = K.what || 'letter', paperName = p.paper || 'telegram';
     p.words.slice(0, p.read).join('').split('').forEach(function (c) { need[c] = 1; });
     api.work.split('').forEach(function (c) { if (K.signs[c]) known[c] = 1; });
     p.lines.forEach(function (t, i) { paper.appendChild(el('p', i ? '' : 'tg-top', t)); });
@@ -6472,7 +6807,7 @@ window.MG.last = {
       },
       solve: function () { Object.keys(need).forEach(function (c) { known[c] = 1; }); sel = null; paint(); end(); },
       show: function () { cells.forEach(function (q) { known[q.c] = 1; }); paint(); }, // the whole message, at the very end
-      words: function () { return p.lines.concat(p.key === 'morse' ? 'The message is in Morse code. It has ' + p.words.length + ' words.' : p.labels.map(function (t, n) { return t + ': ' + p.words[n].length + ' signs.'; })); },
+      words: function () { return p.lines.concat(!p.labels ? 'The message is in ' + (p.code || 'Morse code') + '. It has ' + p.words.length + (p.words.length === 1 ? ' word.' : ' words.') : p.labels.map(function (t, n) { return t + ': ' + p.words[n].length + ' signs.'; })); },
       next: function () { return keys[sel.c]; }, wrong: function () { return keys[Object.keys(keys).filter(function (c) { return c !== sel.c; })[0]]; }, got: function () { return Object.keys(known).length; }
     };
   };
@@ -6512,6 +6847,8 @@ window.MG.last = {
   // ---------- count: add and take away until the amount is right ----------
   // { kind: 'count', view: 'clock', 'coins' or 'rings', goal, near, from, add: [[words, amount], ...], low, high: what to say, hints: [..] }
   var VIEW = {
+    year: { more: function (d, v) { var m = Math.abs(d); return 'The stamp shows ' + v + '. Go ' + m + (m === 1 ? ' year ' : ' years ') + (d < 0 ? 'back.' : 'ahead.'); }, say: String,
+      draw: function (v, p, el) { var d = el('div', 'wheel-stamp', [el('p', 'wheel-top', 'THE 11:59'), el('div', 'wheel-year', String(v).split('').map(function (c) { return el('span', '', c); }))]); return d; } },
     clock: { more: function (d, v) { var m = Math.abs(d); return 'The clock shows ' + VIEW.clock.say(v) + '. It must show ' + VIEW.clock.say(v + d) + '. Go ' + m + (m === 1 ? ' minute ' : ' minutes ') + (d < 0 ? 'back.' : 'ahead.'); }, say: function (v) { return Math.floor(v / 60) + ':' + ('0' + v % 60).slice(-2); },
       draw: function (v, p, el) { function face(t, name) { var i, s = '<circle cx="100" cy="100" r="96" fill="#6b4022"/><circle cx="100" cy="100" r="84" fill="#fdf8ec"/>'; for (i = 0; i < 60; i++) s += '<path d="M100,' + (i % 5 ? 21 : 20) + ' L100,' + (i % 5 ? 25 : 31) + '" stroke="#1a2030" stroke-width="' + (i % 5 ? 1.4 : 4) + '" transform="rotate(' + i * 6 + ' 100 100)"/>'; for (i = 1; i < 13; i++) s += '<text x="' + (100 + 57 * Math.sin(i * Math.PI / 6)).toFixed(1) + '" y="' + (106 - 57 * Math.cos(i * Math.PI / 6)).toFixed(1) + '" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="17" fill="#1a2030">' + i + '</text>'; s += '<path d="M100,100 L100,56" stroke="#1a2030" stroke-width="7" stroke-linecap="round" transform="rotate(' + t / 2 + ' 100 100)"/><path d="M100,100 L100,30" stroke="#b83a27" stroke-width="4" stroke-linecap="round" transform="rotate(' + t * 6 + ' 100 100)"/><circle cx="100" cy="100" r="6" fill="#1a2030"/>'; var d = el('figure', 'clock'); d.innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true">' + s + '</svg>'; d.appendChild(el('figcaption', '', name + ': ' + VIEW.clock.say(t))); return d; } return el('div', 'clocks', [face(p.fixed[1], p.fixed[0]), face(v, p.name)]); } },
     rings: { more: function (d) { var m = Math.abs(d); return 'Go ' + m + (m === 1 ? ' ring ' : ' rings ') + (d < 0 ? 'back.' : 'ahead.'); }, say: function (v) { return 'the ring of the year ' + v; },
@@ -6540,7 +6877,7 @@ window.MG.last = {
     return { left: left, right: row, hint: function () { var d = p.goal - sum(); api.reply(Math.abs(d) <= (p.near || 0) ? 'That is right. Now click "' + p.check + '".' : n < p.hints.length ? p.hints[n++] : V.more(d, sum()), true); },
       solve: function () { list = p.answer.slice(); paint(); end(); },
       next: function () { var d = p.goal - sum(); if (!d) return check; var i, best = 0; for (i = 0; i < adds.length; i++) if (p.add[i][1] / d > 0 && Math.abs(p.add[i][1]) <= Math.abs(d) && (p.add[best][1] / d < 0 || Math.abs(p.add[best][1]) > Math.abs(d) || Math.abs(p.add[i][1]) > Math.abs(p.add[best][1]))) best = i; return adds[best]; }, wrong: function () { return check; }, got: sum,
-      words: function () { return p.view === 'coins' ? [p.price + '.', 'On the counter: ' + V.say(sum()) + '.'] : [p.fixed[0] + ': ' + V.say(p.fixed[1]) + '.', p.name + ': ' + V.say(sum()) + '.']; } };
+      words: function () { return p.view === 'year' ? ['The stamp shows ' + sum() + '.'] : p.view === 'coins' ? [p.price + '.', 'On the counter: ' + V.say(sum()) + '.'] : [p.fixed[0] + ': ' + V.say(p.fixed[1]) + '.', p.name + ': ' + V.say(sum()) + '.']; } };
   };
 
   // ---------- compare: two pictures, or two papers with lines; click what is different ----------
@@ -6633,7 +6970,7 @@ window.MG.last = {
 
   // ---------- the frame around every puzzle: question, how to do it, reply, hints ----------
   MG.puzzle = {
-    kinds: KIND, now: null,
+    kinds: KIND, now: null, keys: KEYS, view: VIEW,
     open: function (p, o) { // o: { el, btn, root, hints, sound, work, keep, done }
       var el = o.el, reply = el('p', 'reply'), over = false, box, help = [], part;
       reply.setAttribute('aria-live', 'polite');
@@ -6768,6 +7105,343 @@ window.MG.last = {
 })();
 </script>
 <script>
+// The Night Shift: trails without end. One trail is a small case, put together from the moments in cases/night-shift.js, in exactly the shape of a case file.
+// So the map, the clues, the puzzles, the suspects and the notebook of js/game.js work as they are.
+// In the save: data.night = { now: recipe or null, lit: [{ n: drawer, m: three moments, w: helper }] }. A recipe names every choice by its name, so an old trail stays the same when new moments are added.
+// Recipe: { n: drawer, l: 0 relaxed, 1 classic, 2 expert, m: [3 to 5 moments], o: [5 other places], y: for each way [3 wrong years], c: for each way [the moments on the tickets, or none], k: for each stop its puzzle, w: helper, t: [4 traits], s: seed, f: 1 = the very first }
+(function () {
+  'use strict';
+  var MG = window.MG, W = MG.shiftWords, M = W.moments, IDS = Object.keys(M), ROOM = 60, FIRST = 1201, cache = {};
+  function dice(seed) { var s = (seed % 2147483646) + 1, r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; r(); r(); return r; }
+  function mix(l, R) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+  function card(id) { return MG.cardList().filter(function (c) { return c.key === M[id].from; })[0]; }
+  function year(id) { return cardOf(id).year; }
+  function cardOf(id) { return cache[id] || (cache[id] = card(id)); }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function list(l) { return l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]; }
+
+  // ---------- where the names stand on the map, so that no two are on top of each other ----------
+  var SIDES = { r: [1, 0], l: [-1, 0], rt: [1, -1], rb: [1, 1], t: [0, -1], b: [0, 1] };
+  function labels(ids, closeUp) { // { place: side }, or null when there is no room for all
+    MG.map.use(closeUp); var D = MG.mapData, k = D.w / 100, v = D.h / 100, I = D[closeUp], box = [452, 316, 452 + 268, 316 + 268 * I.h / I.w], any = false;
+    var at = ids.map(function (id) { var p = cardOf(id).place, a = MG.map.at(p), L = Math.max(p.name.length * 1.02, (M[id].land || p.land).length * 0.82) + 1.8; any = any || a.close; return { id: id, x: a.x * k, y: a.y * v, close: a.close, w: L * k, h: 52 }; });
+    if (any && at.some(function (a) { return !a.close && a.x > box[0] - 30 && a.x < box[2] + 30 && a.y > box[1] - 30 && a.y < box[3] + 30; })) return null;
+    if (at.some(function (a, i) { return at.some(function (b, j) { return j > i && Math.abs(a.x - b.x) < 30 && Math.abs(a.y - b.y) < 30; }); })) return null;
+    function rect(a, s) { var q = SIDES[s]; return q[0] > 0 ? [a.x + 14, a.y - (q[1] < 0 ? a.h - 6 : q[1] > 0 ? 6 : a.h / 2), a.w, a.h] : q[0] < 0 ? [a.x - 14 - a.w, a.y - a.h / 2, a.w, a.h] : [a.x - a.w / 2, q[1] < 0 ? a.y - 14 - a.h : a.y + 14, a.w, a.h]; }
+    function hit(a, b) { return a[0] < b[0] + b[2] + 4 && b[0] < a[0] + a[2] + 4 && a[1] < b[1] + b[3] + 4 && b[1] < a[1] + a[3] + 4; }
+    var out = {}, done = [], tries = 0;
+    function put(i) {
+      if (i === at.length) return true; if (tries++ > 4000) return false;
+      return Object.keys(SIDES).some(function (s) {
+        var q = rect(at[i], s); if (q[0] < 4 || q[1] < 4 || q[0] + q[2] > D.w - 4 || q[1] + q[3] > D.h - 26) return false;
+        if (done.some(function (d) { return hit(d, q); }) || at.some(function (b, j) { return j !== i && hit([b.x - 13, b.y - 13, 26, 26], q); })) return false;
+        done.push(q); out[at[i].id] = s; if (put(i + 1)) return true; done.pop(); return false;
+      });
+    }
+    return put(0) ? out : null;
+  }
+  function layout(ids) { var a = labels(ids, 'inset'); if (a) return { closeUp: 'inset', side: a }; a = labels(ids, 'low'); return a ? { closeUp: 'low', side: a } : null; }
+
+  // ---------- a new trail ----------
+  function far(a, b) { var p = cardOf(a).place, q = cardOf(b).place; return p.name !== q.name && Math.abs(p.lon - q.lon) + Math.abs(p.lat - q.lat) > 3; }
+  function apart(l, gap) { return l.every(function (a, i) { return l.every(function (b, j) { return j <= i || Math.abs(a - b) >= gap; }); }); }
+  function drawer(night, R) { // the next number: any dark drawer of the room that is not full yet
+    var room = Math.floor(night.lit.length / ROOM), used = {}, free = [], i; night.lit.forEach(function (q) { used[q.n] = 1; });
+    for (i = 0; i < ROOM; i++) if (!used[FIRST + room * ROOM + i]) free.push(FIRST + room * ROOM + i); return free[Math.floor(R() * free.length)];
+  }
+  // The puzzles. One way needs a place and a year: one of the two is behind a puzzle, and they take turns. The last stop has the last picture.
+  var PLACE = ['wire', 'flags', 'note'], YEAR = ['tickets', 'wheel', 'lists'], LAST = ['glass', 'pair', 'labels'];
+  function between(y, all) { return [Math.max.apply(null, [0].concat(all.filter(function (v) { return v < y; }))), Math.min.apply(null, [3000].concat(all.filter(function (v) { return v > y; })))]; }
+  function recipe(data, seed, len, level) {
+    var R = dice(seed), night = data.night, seen = {}, last = night.lit.slice(-1)[0], round, gap = level === 2 ? 5 : 9;
+    IDS.forEach(function (id) { seen[id] = 0; }); night.lit.forEach(function (q) { q.m.forEach(function (id) { if (id in seen) seen[id]++; }); });
+    // moments that were seen least come first; then those whose postcard is not in the museum yet
+    function order() { return mix(IDS, R).sort(function (a, b) { return seen[a] - seen[b] || (data.cards[M[a].from] ? 1 : 0) - (data.cards[M[b].from] ? 1 : 0); }); }
+    function one(l, not) { var f = l.filter(function (x) { return x !== not; }); return f[Math.floor(R() * f.length)]; }
+    for (round = 0; round < 600; round++) {
+      var l = order(), m = [], w = [], k = [], c = [], y, ok = true; if (round > 300) l = mix(IDS, R);
+      l.slice(round % 5 > 2 ? round % 5 - 2 : 0).forEach(function (id) { if (m.length < len && m.every(function (x) { return far(x, id); }) && apart(m.map(year).concat(year(id)), gap) && !(last && last.m.indexOf(id) >= 0)) m.push(id); });
+      if (m.length < len) continue; m = mix(m, R);
+      for (var turn = 0, fit = false; turn < 14 && !fit; turn++) { // other places beside them: with names that all have room on the map
+        w = []; mix(IDS, R).forEach(function (id) { if (w.length < 5 && m.indexOf(id) < 0 && m.concat(w).every(function (x) { return far(x, id); })) w.push(id); }); fit = w.length === 5 && !!layout(m.concat(w));
+      }
+      if (!fit) continue;
+      m.forEach(function (id, i) { k.push(i === len - 1 ? one(W.serious.indexOf(id) < 0 ? LAST : LAST.filter(function (x) { return x !== 'pair'; }), last && last.k) : (i + seed) % 2 ? one(PLACE, k[i - 2]) : one(YEAR, k[i - 2])); });
+      // the tickets: other moments, never two within twelve years; the year that is asked lies between two of them, or at one end
+      y = m.slice(1).map(function (id, i) {
+        var right = year(id), others = [], out = [], q;
+        if (k[i] === 'tickets') { mix(IDS, R).forEach(function (x) { if (others.length < 2 + level && m.indexOf(x) < 0 && apart(others.map(year).concat(year(x), right), 12)) others.push(x); }); if (others.length < 2 + level) ok = false; q = between(right, others.map(year)); if (q[0] === 0 && q[1] === 3000) ok = false; }
+        c.push(others); mix(IDS, R).map(year).forEach(function (v) { if (out.length < 3 && apart(out.concat(v, right), gap) && !(q && v > q[0] && v < q[1])) out.push(v); }); if (out.length < 3) ok = false; return out;
+      });
+      if (!ok) continue;
+      return { n: drawer(night, R), l: level, m: m, o: w, y: y, c: c, k: k, w: W.helpers[Math.floor(R() * W.helpers.length)].id, t: mix(Object.keys(W.traits), R).slice(0, 4), s: seed };
+    }
+    return null;
+  }
+
+  var WORD = ['no', 'one', 'two', 'three', 'four', 'five'];
+  function counted(y) { // what the world is like in that year: counted from the nearest year on Odette's list
+    var A = W.anchors, i = 0; A.forEach(function (a, k) { if (a[0] !== y && Math.abs(a[0] - y) < Math.abs(A[i][0] - y) || A[i][0] === y) i = k; });
+    var d = y - A[i][0], n = Math.abs(d); return { i: i, t: d > 0 ? W.after[i] + ' ' + n + (n === 1 ? ' year ago.' : ' years ago.') : n === 1 ? 'Next year, ' + W.before[i] + '.' : 'In ' + n + ' years, ' + W.before[i] + '.' };
+  }
+  function tangle(n, R) { var a = [], i, b; for (i = 0; i < n; i++) a.push(i); for (i = 0; i < 99; i++) { b = mix(a, R); if (b.every(function (x, k) { return x !== k; })) return b; } return a.slice(1).concat(0); } // no piece lies right
+
+  // ---------- from the recipe to a case ----------
+  function make(q) {
+    var R = dice(q.s + 77), N = q.m.length, L = layout(q.m.concat(q.o)), places = {}, flip = q.s % 2, hard = q.l, names = q.m.map(function (id) { return M[id].name; }), culprit = W.helpers.filter(function (h) { return h.id === q.w; })[0], traits = {}, truth = {};
+    if (!L) return null;
+    q.m.concat(q.o).forEach(function (id, i) { var p = cardOf(id).place; places[id] = { name: p.name, land: M[id].land || p.land, lon: p.lon, lat: p.lat, side: L.side[id], tag: p.tag, card: i >= N ? Object.assign({ year: year(id) }, cardOf(id).card) : null, from: M[id].from }; });
+    function pick(l) { return l[Math.floor(R() * l.length)]; }
+    function full(id) { return places[id].name + ', ' + places[id].land; }
+
+    // Four helpers differ from the thief in exactly one thing, each in another one. So all four clues are needed, and only one helper is left.
+    q.t.forEach(function (t) { traits[t] = W.traits[t].t; truth[t] = pick(Object.keys(W.traits[t].v)); });
+    function other(t) { return pick(Object.keys(W.traits[t].v).filter(function (v) { return v !== truth[t]; })); }
+    var odd = mix(q.t.concat(''), R), n = 0, suspects = W.helpers.map(function (h) { var x = Object.assign({}, truth); if (h.id !== q.w) { var t = odd[n++]; if (t) x[t] = other(t); else q.t.slice(0, 2 + Math.floor(R() * 2)).forEach(function (k) { x[k] = other(k); }); } return { id: h.id, name: h.name, line: h.line, traits: x }; });
+
+    function view(i, id) { // what you see from the door: the true story
+      var c = cardOf(id).card, last = i === N - 1;
+      return { id: 'view', kind: 'View', label: 'What you see from the door', title: c.title, art: last ? c.art : 'night-slide:' + id, front: ['case', 'bag', 'quill', 'odette'], spot: flip ? [6, 8] : [94, 8], text: c.text.slice(1).concat(c.more.slice(0, 1)), more: c.more.slice(1), quiet: c.quiet,
+        about: last ? 'This is the moment on the last glass picture. But where is the picture?' : 'This glass picture was hanging at the door. Now you have picture ' + (i + 1) + ' of ' + N + '.', note: M[id].name + ': ' + c.title + '. ' + full(id) + ', ' + year(id) + '.', tag: 'story' };
+    }
+    function conductor(i, t) { return { id: 'odette', kind: 'Person', label: 'The conductor', title: 'Odette, the conductor', who: 'odette', spot: flip ? [75, 41] : [25, 41], trait: t, text: ['"A passenger sat here before you. ' + pick(['It was a strange night.', 'I remember it very well.', 'I do not like to talk about passengers. But listen.']) + '"', '"' + W.traits[t].v[truth[t]].talk.replace(/"/g, '\'') + '"'], about: 'This clue is about the HELPER with the pictures.', note: 'HELPER: ' + W.traits[t].t.toLowerCase() + ' ' + (t === 'music' ? 'the ' : '') + truth[t] + '.', tag: 'thief', more: null }; }
+    function bag(t) { return { id: 'bag', kind: 'Thing', label: 'A forgotten bag', title: 'A forgotten bag', art: 'night-bag', spot: flip ? [14, 82] : [86, 82], trait: t, text: ['Somebody left the train in a hurry and forgot this bag.', W.traits[t].v[truth[t]].bag], about: 'This clue is about the HELPER with the pictures.', note: 'HELPER: ' + W.traits[t].t.toLowerCase() + ' ' + (t === 'music' ? 'the ' : '') + truth[t] + '.', tag: 'thief', more: null }; }
+    var PAPER = { wire: { kind: 'Telegram', label: 'A telegram', title: 'A telegram in Morse code', key: 'morse', code: 'Morse code', lines: ['TELEGRAM', 'To: the next station', 'From: a passenger of the 11:59'], text: 'The helper sent a telegram to the next station, in Morse code.', back: 'On the back of the telegram' },
+      flags: { kind: 'Paper', label: 'A page with flag signals', title: 'A message in flag signals', key: 'semaphore', code: 'flag signals', lines: ['FLAG SIGNALS', 'Seen from the last carriage'], text: 'The helper stood on the roof with two flags, and waved to the next station. Odette drew what she saw. Sailors used to send messages like this, from ship to ship.', back: 'Under the drawings' },
+      note: { kind: 'Paper', label: 'A secret note', title: 'A note in secret signs', key: 'pigpen', code: 'secret signs', lines: ['A NOTE', 'Found between two seats'], text: 'These signs are old. Secret clubs used them about 300 years ago. Each sign is the piece of a drawing that stands around its letter.', back: 'On the other side of the note' } };
+    function message(what, id, w) { var c = M[id].code, A = PAPER[what]; return { id: what, kind: A.kind, label: A.label, title: A.title, doc: 'telegram', spot: flip ? [87, 60] : [13, 60], head: ['To: the next station', c.join(' ')], tag: 'place',
+      puzzle: { kind: 'code', key: A.key, lines: A.lines, words: c, read: c.length, paper: what === 'wire' ? '' : what === 'flags' ? 'page' : 'note', code: A.code, text: [A.text], q: c.length > 1 ? 'Read the two words.' : 'Read the word.', how: 'One sign has a gold frame. Find the same sign in the key, and click its letter. You can also type the letter on your keyboard.', said: 'The message says: ' + c.join(' ') + '.' },
+      text: [A.back + ', somebody wrote: "' + w.replace(/"/g, '\'') + '"'], about: 'This clue tells you the PLACE.', note: 'PLACE: ' + c.join(' ') + '. ' + w, more: null }; }
+    function asked(from, w) { var p = M[from].who; return p ? { id: 'people', kind: 'People', label: p[4], title: p[4], art: 'night-look:' + from, spot: seat(p), tag: 'place', text: ['"Yes, a stranger looked out of your train. We asked: Where are you going?"', 'They remember the answer: "' + w.replace(/"/g, '\'') + '"'], about: 'This clue tells you the PLACE.', note: 'PLACE: ' + w, more: null }
+      : { id: 'case', kind: 'Thing', label: 'A suitcase with a label', title: 'A suitcase with a label', doc: 'luggage', spot: flip ? [14, 82] : [86, 82], head: ['11:59 · NIGHT TRAIN', w], tag: 'place', text: ['The rain washed the name of the place off this label. But the helper always writes one more line, for when the name is gone.'], about: 'This clue tells you the PLACE.', note: 'PLACE: ' + w, more: null }; }
+    function seat(p) { var x = (p[0] + p[2] / 2) / 900 * 71.25 + (flip ? 0 : 28.75), y = Math.max(6, p[1] / 600 * 84.4 - 3); return [x, y]; }
+    function calendar(w) { return { id: 'page', kind: 'Paper', label: 'A page from a calendar', title: 'A page from a calendar', doc: 'torn-page', spot: flip ? [86, 22] : [14, 22], head: ['The year is torn off.', w], tag: 'year', text: ['The helper pinned this page to the wall. The year is torn off, but there is a line under it.'], about: 'This clue tells you the YEAR.', note: 'YEAR: ' + w, more: null }; }
+    function paper(what, label, title, p, text, note, head) { return { id: what, kind: 'Paper', label: label, title: title, doc: 'luggage', spot: flip ? [87, 60] : [13, 60], head: head, tag: 'year', puzzle: p, text: text, about: 'This clue tells you the YEAR.', note: 'YEAR: ' + note, more: null }; }
+    function tickets(i, id, w) {
+      var all = q.c[i].concat(id).sort(function (a, b) { return year(a) - year(b); }), n = all.length, j = all.indexOf(id), number = WORD[n], list_ = [],
+        when = (j === 0 ? 'before ' + year(all[1]) : j === n - 1 ? 'after ' + year(all[n - 2]) : 'after ' + year(all[j - 1]) + ' and before ' + year(all[j + 1])) + '.';
+      function t(x) { return x === id ? 'The helper\'s ticket' : cap(M[x].name.toLowerCase().replace(/eagle/, 'Eagle').replace(/world's fair/, 'World\'s Fair').replace(/pacific/, 'Pacific').replace(/icelander/, 'Icelander')) + ', ' + cardOf(x).place.name; }
+      all.forEach(function (x) { var a = counted(year(x)).i; if (list_.indexOf(a) < 0) list_.push(a); }); list_ = list_.sort(function (a, b) { return a - b; }).map(function (a) { return W.anchors[a][0] + ', ' + W.anchors[a][1]; });
+      return paper('tickets', cap(number) + ' old tickets', cap(number) + ' old tickets', { kind: 'order', name: 'The tickets', mix: tangle(n, R), text: ['Somebody dropped ' + number + ' old tickets, and the years are gone. But each ticket has a line about its year.'].concat(hard === 2 ? [] : ['Odette has a list: ' + list_.join('; ') + '.']), q: 'Put the tickets in order, the oldest first.', how: 'Click the oldest ticket. Then click the next one, until all are in order.',
+        cards: all.map(function (x, k) { return { t: t(x), s: counted(year(x)).t, no: k ? 'One of the other tickets is older. Look for this line: "' + counted(year(all[k - 1])).t + '"' : '' }; }), said: 'All are in order: ' + list(all.map(function (x) { return x === id ? 'the helper\'s ticket' : String(year(x)); })) + '.' },
+        ['On the back of the helper\'s ticket it says: "' + w.replace(/"/g, '\'') + '"'], when + ' ' + w, [cap(number).toUpperCase() + ' OLD TICKETS'].concat(all.map(function (x) { return t(x) + ': ' + (x === id ? '?' : year(x)); })));
+    }
+    function wheel(id, w) {
+      var y = year(id), from = Math.floor(y / 100) * 100 + (y % 100 < 50 ? 50 : 0); return paper('wheel', 'A stamp with wheels', 'The date stamp', { kind: 'count', view: 'year', from: from, goal: y, min: 1000, max: 2099, answer: [y - from], text: ['Odette stamps the year on every ticket. The helper turned the wheels of her stamp, and left a line beside it:', w], q: 'Which year does the line mean? Turn the wheels.', how: 'Click the buttons until the stamp shows the right year. Then click "Stamp it".',
+        add: [['− 100', -100], ['− 10', -10], ['− 1', -1], ['+ 1', 1], ['+ 10', 10], ['+ 100', 100]], now: 'The stamp shows ', stop: 'The wheels do not go further.', check: 'Stamp it', low: 'That is too early. The line beside the stamp means a later year.', high: 'That is too late. The line beside the stamp means an earlier year.', hints: ['Take the year in the line. "Later" means: count up. "Before that" means: count down.'], said: 'The stamp says ' + y + '.' },
+        ['You stamp a ticket, to be sure. The ink is still wet, and the year is clear.'], y + '. ' + w, ['The stamp of the 11:59', String(y)]);
+    }
+    function lists(id, w) {
+      var things = mix(['Trunks', 'Hat boxes', 'Umbrellas', 'Bird cages', 'Violins', 'Large cheeses', 'Bicycles', 'Sleds', 'Pots with plants', 'Bags of mail'], R).slice(0, 5 + hard), wrong = mix(things.map(function (x, i) { return i; }), R).slice(0, 2 + hard), rows = things.map(function (t, i) { var v = 2 + Math.floor(R() * 17); return [t, String(v), String(wrong.indexOf(i) < 0 ? v : v + (R() < 0.5 && v > 4 ? -1 : 1) * (1 + Math.floor(R() * 2)))]; });
+      return paper('lists', 'Two luggage lists', 'Two luggage lists', { kind: 'compare', rows: rows, names: ['Odette\'s list', 'The list on the wall'], text: ['There are two lists of the luggage on this train. Odette wrote the first one. The helper copied it, and hung the copy on the wall. But the helper was thinking about something else.'], q: 'Find the ' + WORD[wrong.length] + ' lines that are different.', how: 'Look at the two lists. Click a line that is not the same on both.', said: 'You found all ' + WORD[wrong.length] + ' wrong lines.' },
+        ['Under the wrong list, the helper wrote what the helper was really thinking about: "' + w.replace(/"/g, '\'') + '"'], w, ['Under the list', w]);
+    }
+    function broken(id) {
+      var g = [[2, 2], [3, 3], [4, 3]][hard], n = g[0] * g[1], bits = [], r; for (r = 0; r < n; r++) bits.push('piece ' + (r % g[0] + 1) + ' of row ' + (Math.floor(r / g[0]) + 1));
+      return { id: 'glass', kind: 'Glass', label: 'Broken glass', title: 'The last glass picture', art: 'night-slide:' + id, spot: flip ? [87, 60] : [13, 60], tag: 'story',
+      puzzle: { kind: 'torn', page: 'night-' + id, cols: g[0], rows: g[1], mix: tangle(n, R), bits: bits, text: ['Here is the last glass picture. It fell down, and it is in ' + { 4: 'four', 9: 'nine', 12: 'twelve' }[n] + ' pieces.'], q: 'Put the picture together.', how: 'Click a piece. Then click the piece that it should change places with.', said: 'The picture is whole again: ' + M[id].name + '.' },
+      text: ['You hold it against the lamp. Not one crack can be seen. On this train, strange things are normal.'], about: 'Now you have all ' + WORD[N] + ' glass pictures. Only the name of the helper is missing.', note: M[id].name + ': the last picture was broken. You put it together.', more: null }; }
+    function pair(id) {
+      var n = 3 + hard, seed = q.s % 9973, spots = MG.art.tricks(seed, n); return { id: 'pair', kind: 'Glass', label: 'Two glass pictures', title: 'The last glass picture', art: 'night-slide:' + id, spot: flip ? [87, 60] : [13, 60], tag: 'story',
+      puzzle: { kind: 'compare', art: [MG.shift.card(id).card.art, 'night-trick:' + id + ':' + seed + ':' + n], crop: '0 60 900 440', names: ['Picture 1', 'Picture 2'], spots: spots, text: ['There are two pictures of this moment. Only one of them is true. In the other one, the helper painted a few things that were never there.'], q: 'Find the ' + WORD[n] + ' things that are only in one picture.', how: 'Click the things that are different. You can click in both pictures.', said: 'Picture 1 is the true one: ' + M[id].name + '.' },
+      text: ['You take the true picture. The other one stays with Odette. "I like it," she says. "It is wrong, but it is cheerful."'], about: 'Now you have all ' + WORD[N] + ' glass pictures. Only the name of the helper is missing.', note: M[id].name + ': there was a false picture too. You took the true one.', more: null }; }
+    function labels_(id) {
+      var l = q.m.concat(q.o).slice(0, 3 + hard), no = 'Look for this clue: '; return { id: 'labels', kind: 'Glass', label: 'Loose labels', title: 'The last glass picture', art: 'night-slide:' + id, spot: flip ? [87, 60] : [13, 60], tag: 'story',
+      puzzle: { kind: 'pairs', names: ['The pictures', 'The places'], order: tangle(l.length, R), then: ['Now click the place where this happened.', 'Now click the picture from this place.'], cards: l.map(function (x) { return { a: M[x].name, b: full(x) + ', ' + year(x), yes: 'This is ' + places[x].name + '.', no: M[x].name + ': ' + M[x].where[0] }; }), text: ['Here is the last glass picture, in a box with some others. All the labels have fallen off.'], q: 'Which picture belongs to which place?', how: 'Click a picture on the left. Then click its place on the right.', said: 'All the labels are back where they belong.' },
+      text: ['You take the last picture for your drawer. Odette puts the other ones away, in the right order.'], about: 'Now you have all ' + WORD[N] + ' glass pictures. Only the name of the helper is missing.', note: M[id].name + ': it was in a box without labels. You found it.', more: null }; }
+    function quill(id) { var c = cardOf(id).card; return { id: 'quill', kind: 'Card', label: 'A black feather', title: 'A card with a black feather', doc: 'magpie', head: c.quip ? [].concat(c.quip) : ['I was here too, darling.'], spot: flip ? [30, 88] : [70, 88], tag: 'story', text: ['Somebody put this card beside the door. There is a black feather on it.', 'Odette did not see anybody. "But it smells of good soap," she says.'], about: 'This is not a clue about the helper. But somebody else was here before you.', note: 'The Magpie was at this stop too.', more: null }; }
+
+    var stops = q.m.map(function (id, i) {
+      var c = cardOf(id).card, nx = q.m[i + 1], what = q.k[i], place = PLACE.indexOf(what) >= 0, w, v, items, teller = N === 3 || i % 2 === 0, s = { place: id, year: year(id), date: String(year(id)), art: ['night-stop', id, i, flip, what, i === N - 1 ? 'bag' : place ? '' : M[id].who ? 'who' : 'case', q.s % 3, nx && !teller ? 1 : 0].join(':'), air: M[id].air, intro: [W.door[(q.s + i * 3) % W.door.length], c.text[0]], more: null };
+      if (nx) {
+        w = M[nx].where[(q.s + i) % 2]; v = M[nx].when[(q.s + i + 1) % 2];
+        var P = place ? message(what, nx, w) : asked(id, w), Y = place ? calendar(v) : what === 'tickets' ? tickets(i, nx, v) : what === 'wheel' ? wheel(nx, v) : lists(nx, v), ys = {};
+        items = [view(i, id), P, Y, teller ? conductor(i, q.t[i % 2 || N === 3 ? i : i / 2]) : quill(id)];
+        q.y[i].forEach(function (y) { ys[y] = { only: 'You are in the right place, but it is ' + y + '. ' + (y < year(nx) ? 'You are too early.' : 'You are too late.') + ' Choose another year.' }; });
+        s.next = { near: q.o.filter(function (x, n) { return n !== (i + q.s) % 5; }), years: ys, hints: ['Read two clues again: "' + P.label + '" for the place, and "' + Y.label + '" for the year.', 'The place: ' + M[nx].where[(q.s + i + 1) % 2] + ' The year: ' + M[nx].when[(q.s + i) % 2], 'The answer is ' + places[nx].name + ', ' + year(nx) + '.'] };
+      } else { s.last = true; items = [view(i, id), what === 'glass' ? broken(id) : what === 'pair' ? pair(id) : labels_(id), bag(q.t[3]), conductor(i, q.t[2])]; }
+      s.items = items; return s;
+    });
+    var brief = [{ art: 'night-box:' + q.n + ':' + N, title: 'Drawer ' + q.n, text: ['Tonight, drawer ' + q.n + ' is open, and it is empty. ' + cap(WORD[N]) + ' glass pictures are missing: ' + list(names) + '.', 'One of the helpers has them. Your first stop is ' + full(q.m[0]) + ', in ' + year(q.m[0]) + '.'] }, { who: 'magpie', name: 'A card from the Magpie', card: W.cards[q.s % W.cards.length], text: ['The Magpie is not working tonight. She says so herself.', 'At each stop, look out of the door, and listen to the conductor. Then find the helper who has the pictures.'] }];
+    return { id: 'night', night: true, number: q.n, title: 'Drawer ' + q.n, tune: ['rails', 'waltz', 'saga', 'ice'][q.s % 4], blurb: cap(WORD[N]) + ' glass pictures are missing: ' + list(names) + '.', riddle: cap(list(names)), closeUp: L.closeUp, short: brief, briefing: q.f ? [W.first].concat(brief) : brief, traits: traits, suspects: suspects, culprit: q.w, places: places, stops: stops, names: names,
+      ending: [{ art: 'night-catch:' + q.w + ':' + q.m.join(), title: culprit.name + ' has the pictures', text: culprit.found[q.s % culprit.found.length] }, { art: 'night-light:' + q.m.join(), title: 'A light in drawer ' + q.n, text: ['You put the ' + WORD[N] + ' pictures into an old magic lantern, and light the lamp. ' + list(names) + ' are as big as the wall.', W.end[q.s % W.end.length], 'Then the pictures go back into their drawer, with a light behind them. Now everybody can see them.'] }],
+      museum: { art: 'night-box:' + q.n, take: 'Show me the wall of drawers' } };
+  }
+
+  // ---------- the save ----------
+  function known(id) { return typeof id === 'string' && M.hasOwnProperty(id) && !!cardOf(id); }
+  function all(l, n, ok) { return Array.isArray(l) && (n < 0 || l.length === n) && l.every(function (x, i) { return ok(x) && l.indexOf(x) === i; }); }
+  function num(x) { return typeof x === 'number' && isFinite(x) && x >= 0 && x % 1 === 0; }
+  function good(q) { // a recipe from a save: anything wrong, and the trail is left out. Nothing else is lost
+    var n = q && Array.isArray(q.m) ? q.m.length : 0; function each(l, ok) { return Array.isArray(l) && l.length === n - 1 && l.every(ok); }
+    return n > 2 && n < 6 && num(q.n) && num(q.s) && num(q.l) && q.l < 3 && all(q.m, n, known) && all(q.o, 5, known) && q.o.every(function (x) { return q.m.indexOf(x) < 0; })
+      && Array.isArray(q.k) && q.k.length === n && q.k.every(function (k, i) { return i === n - 1 ? LAST.indexOf(k) >= 0 : PLACE.indexOf(k) >= 0 || YEAR.indexOf(k) >= 0; })
+      && each(q.c, function (c, i) { return all(c, q.k[i] === 'tickets' ? 2 + q.l : 0, known) && c.indexOf(q.m[i + 1]) < 0; }) && each(q.y, function (y, i) { return all(y, 3, num) && y.indexOf(year(q.m[i + 1])) < 0; })
+      && W.helpers.some(function (h) { return h.id === q.w; }) && all(q.t, 4, function (t) { return W.traits.hasOwnProperty(t); });
+  }
+  var kept = '', keptCase = null;
+  MG.shift = {
+    ROOM: ROOM, FIRST: FIRST, ids: IDS,
+    LENGTHS: [3, 4, 5], fresh: function () { return { now: null, lit: [], len: 3, rank: 0 }; },
+    isOpen: function (d) { return !!(d.final && d.final.done) || !!window.MG_TRY || d.night.lit.length > 0 || !!d.night.now; }, // after the last case. MG_TRY: a file for trying it out
+    clean: function (x) {
+      var o = MG.shift.fresh(); x = x && typeof x === 'object' ? x : {};
+      if (Array.isArray(x.lit)) o.lit = x.lit.filter(function (q) { return q && num(q.n) && Array.isArray(q.m) && q.m.length > 2 && q.m.length < 6 && q.m.every(known) && W.helpers.some(function (h) { return h.id === q.w; }); }).map(function (q) { return { n: q.n, m: q.m.slice(), w: q.w, k: LAST.indexOf(q.k) < 0 ? '' : q.k }; }).filter(function (q, i, l) { return l.findIndex(function (z) { return z.n === q.n; }) === i; });
+      if (MG.shift.LENGTHS.indexOf(x.len) >= 0) o.len = x.len; o.rank = num(x.rank) ? Math.min(x.rank, MG.shift.rank(o.lit).n) : 0;
+      if (good(x.now)) { var q = x.now; q = { n: q.n, l: q.l, m: q.m, o: q.o, y: q.y, c: q.c, k: q.k, w: q.w, t: q.t, s: q.s, f: q.f ? 1 : 0 }; if (MG.shift.kase(q)) o.now = q; }
+      return o;
+    },
+    kase: function (q) { var k = JSON.stringify(q); if (k !== kept) { keptCase = make(q); kept = k; } return keptCase; },
+    next: function (data, seed, level) { // opens a drawer: the recipe of a new trail
+      var q = null, i, s = seed == null ? Math.floor(Math.random() * 1e9) : seed; if (!data.night.lit.length && seed == null) return JSON.parse(JSON.stringify(W.opening));
+      for (i = 0; i < 40 && !q; i++) { q = recipe(data, s + i * 2, data.night.len, level == null ? 1 : level); if (q && !make(q)) q = null; }
+      return q;
+    },
+    done: function (data) { var q = data.night.now; if (!q) return; data.night.lit.push({ n: q.n, m: q.m.slice(), w: q.w, k: q.k[q.k.length - 1] }); data.night.now = null; },
+    card: function (id) { var c = cardOf(id), p = c.place; return { key: c.key, card: c.card, year: c.year, name: M[id].name, place: M[id].land ? Object.assign({}, p, { land: M[id].land }) : p }; },
+    // how many pictures are back, and which rank that is: { pics, n: 0 to 10, name, next: pictures to the next one }
+    rank: function (lit) { var p = lit.reduce(function (a, q) { return a + q.m.length; }, 0), n = W.ranks.filter(function (r) { return r[0] <= p; }).length; return { pics: p, n: n, name: n ? W.ranks[n - 1][1] : 'New on the Night Shift', next: n < W.ranks.length ? W.ranks[n][0] - p : 0 }; },
+    stories: function (data) { var s = {}; data.night.lit.forEach(function (q) { q.m.forEach(function (id) { s[id] = 1; }); }); return Object.keys(s).length; }
+  };
+  Object.keys(M).forEach(function (id) { if (M[id].air && !MG.air.stops[M[id].air]) throw new Error('no sound for ' + id); });
+})();
+</script>
+<script>
+// Pictures of the Night Shift. They are put together while you play, so their names carry what belongs in them:
+//   night-stop:<moment>:<stop>:<flip>:<on the shelf>:<on the floor>:<colour>   the open door of the night train, with the moment outside
+//   night-slide:<moment>   the glass picture      night-look:<moment>   the invented people of the moment, close      night-box:<number>   the open, empty drawer
+//   night-catch:<helper>:<moments>   the helper beside the train      night-light:<moments>   the magic lantern and its three pictures      night-bag
+(function () {
+  'use strict';
+  var A = window.MG.art, C = A.C, h = A.h, s_ = A.s, p = h.p, r = h.r, c = h.c, e = h.e, l = h.l, g = h.g, S = A.scenes, K = A.cards, P = A.parts, INK = '#0b0e18', W = window.MG.shiftWords, M = W.moments, ids = 0;
+  function n(v) { return Math.round(v * 10) / 10; }
+  function art(id) { var k = M[id].from, q = window.MG.cardList().filter(function (x) { return x.key === k; })[0]; return q.card.art; }
+  function shot(id, x, y, w, hh, box) { return '<svg x="' + n(x) + '" y="' + n(y) + '" width="' + n(w) + '" height="' + n(hh) + '" viewBox="' + (box || '0 0 900 600') + '" preserveAspectRatio="xMidYMid slice">' + K[art(id)]() + '</svg>'; }
+  function sign(x, y, w, hh, t, col, at) { return '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '"' + A.sign(t, col).slice(4).replace('<svg', '').replace('aria-hidden', 'preserveAspectRatio="' + (at || 'xMidYMid') + ' meet" aria-hidden'); }
+
+  A.people.odette = { bg: '#3a2444', bg2: '#5a3a62', fig: { woman: 1, wear: 'bodice', coat: '#22315a', skirt: '#22315a', shirt: '#f3efe6', hat: 'peak', hatCol: '#22315a', do: 'bun', hair: '#b4552c', brow: '#8a3f20', bow: C.gold, lips: '#b04a44', ear: C.gold, jaw: 'round', smile: 0.8, skin: 'a' } };
+
+  // ---------- a glass picture: a black paper edge, the picture, a label ----------
+  function slide(id, x, y, w, turn, dark) { // w: the width of the glass; its height is 0.8 w
+    var k = w / 500, s = r(-250, -200, 500, 400, '#0d1018', 'rx="10"') + r(-246, -196, 492, 392, '#1b2130', 'rx="8"');
+    s += (dark ? r(-210, -172, 420, 280, '#2a3350', 'rx="14"') : shot(id, -210, -172, 420, 280)) + r(-210, -172, 420, 280, 'none', 'stroke="#05070d" stroke-width="5" rx="6"') + r(-210, 122, 420, 54, '#f3e7c6', 'rx="3"') + sign(-198, 130, 396, 38, M[id].name, '#5a1c2c');
+    s += p('M-246,-196 H-120 L-246,-20Z', '#fff', 'opacity="0.1"') + p('M60,-196 H110 L-130,196 H-180Z', '#fff', 'opacity="0.06"') + r(-250, -200, 500, 400, 'none', 'rx="10" stroke="#9fb4cc" stroke-width="3" opacity="0.55"');
+    return g(s, 'translate(' + x + ',' + y + ') rotate(' + (turn || 0) + ') scale(' + n(k * 100) / 100 + ')');
+  }
+  function frameOfWood(x, y, w, hh) { return r(x - 14, y - 14, w + 28, hh + 28, '#3b2118', 'rx="6"'); }
+
+  // ---------- the open door ----------
+  var COL = [['#6d2233', '#4d1525', '#8d3346'], ['#1f5358', '#143a40', '#2f7076'], ['#33436f', '#212d50', '#485b8f']];
+  function wall(q) { // the corridor at the left, drawn from 0 to 470; for the other side it is turned round
+    var s = '', w = h.grad([[q[2]], [q[0], 0.35], [q[1]]]), x;
+    s += w[0] + r(-10, -10, 480, 780, w[1]) + p('M-10,-10 H470 V46 C300,70 120,70 -10,52Z', '#e9d5a8') + l('M-10,54 C120,72 300,72 470,48', '#c9913a', 6);
+    for (x = 22; x < 440; x += 212) s += r(x, 92, 190, 330, 'none', 'rx="8" stroke="' + q[2] + '" stroke-width="5"') + r(x + 8, 100, 174, 314, q[1], 'rx="5" opacity="0.35"');
+    s += r(-10, 446, 480, 10, '#d9a548') + r(-10, 456, 480, 4, '#7d5313') + r(-10, 460, 480, 310, '#5b3423'); for (x = 12; x < 460; x += 46) s += r(x, 466, 3, 290, '#3f2218') + r(x + 3, 466, 2, 290, '#7a4a31'); // panels of wood
+    return s + r(-10, 742, 480, 22, '#3a1e16') + r(-10, 740, 480, 4, '#8a5a3a') + g(l('M0,0 V-26', '#c9913a', 7) + p('M-30,-26 H30 L20,-74 H-20Z', '#fbe3a8') + p('M6,-26 H30 L20,-74 H4Z', '#eec678') + r(-32, -30, 64, 7, '#c9913a') + c(0, 4, 9, '#c9913a'), 'translate(234,176)') + h.glow(234, 130, 260, '#ffe2a0', 0.55);
+  }
+  function jamb() { // the edge of the door, and its handle
+    return p('M442,-10 H486 V772 H442Z', '#c9913a') + p('M442,-10 H452 V772 H442Z', '#f2cb7a') + p('M474,-10 H486 V772 H474Z', '#7d5313') + r(456, 372, 14, 190, '#fff1c8', 'rx="7" opacity="0.9"') + r(464, 372, 6, 190, '#a8741c', 'rx="3"') + c(463, 372, 12, '#e6ab3c') + c(463, 562, 12, '#e6ab3c');
+  }
+  function shelf(x) { return r(x - 118, 566, 236, 16, '#8a5a3a', 'rx="3"') + r(x - 118, 566, 236, 5, '#c08a58') + p('M' + (x - 88) + ',582 h16 v20 q0,22 -22,26Z', '#c9913a') + p('M' + (x + 72) + ',582 h16 l6,46 q-22,-4 -22,-26Z', '#a8741c'); }
+  var ON = { // what lies on the shelf or stands on the floor; x, y is the middle of its foot
+    wire: function () { return e(0, 1, 92, 7, INK, 'opacity="0.4"') + g(r(-74, -100, 148, 96, '#f0dfae', 'rx="2"') + r(-74, -100, 148, 20, '#d9b96a') + [0, 1, 2].map(function (i) { return [[-58, 8], [-40, 24], [-8, 8], [8, 8], [26, 24]].slice(i % 2).map(function (q) { return r(q[0], -64 + i * 20, q[1], 7, '#3a2a20', 'rx="3"'); }).join(''); }).join(''), 'rotate(-4)') + p('M30,-4 l26,-30 l10,8 l-24,30Z', '#c5432e'); },
+    flags: function () { return e(0, 1, 92, 7, INK, 'opacity="0.4"') + g(r(-66, -104, 120, 100, '#f6ead0', 'rx="2"') + [[-44, 1, 5], [-6, 2, 4], [32, 7, 3]].map(function (q) { return g(c(0, -14, 4, INK) + l('M0,-10 V8 M0,8 L-4,18 M0,8 L4,18', INK, 3) + [q[1], q[2]].map(function (a) { return '<g transform="rotate(' + a * 45 + ' 0 -6)">' + l('M0,-6 V14', INK, 2.5) + r(0, 4, 10, 10, C.red) + '</g>'; }).join(''), 'translate(' + q[0] + ',-52)'); }).join('') + r(-50, -22, 88, 4, '#8a7a5a'), 'rotate(-3)') + l('M52,-2 L82,-92', '#8a5a3a', 5) + p('M82,-92 l-34,-6 l-6,30 l33,8Z', C.red) + p('M82,-92 l-34,-6 l33,38Z', '#f2c443'); },
+    note: function () { return e(0, 1, 92, 7, INK, 'opacity="0.4"') + g(r(-72, -96, 138, 90, '#efe2bd', 'rx="2"') + p('M-3,-96 V-6', '#000', 'stroke="#c9b27c" stroke-width="2"') + [[-54, -78, 'M0,20 H20 V0'], [-26, -78, 'M0,0 V20 H20 V0'], [8, -78, 'M0,0 H20 V20 H0Z'], [36, -78, 'M0,0 L10,20 L20,0'], [-54, -42, 'M20,0 H0 V20'], [-26, -42, 'M0,0 L20,10 L0,20'], [8, -42, 'M0,0 H20 V20']].map(function (q) { return l(q[2], '#3a2a20', 3.5, 'transform="translate(' + q[0] + ',' + q[1] + ')"'); }).join('') + c(-44, -32, 2.6, '#3a2a20') + c(18, -68, 2.6, '#3a2a20'), 'rotate(4)') + e(62, -6, 16, 6, '#7c2538') + e(62, -9, 16, 6, '#a83248'); },
+    wheel: function () { return e(0, 2, 92, 8, INK, 'opacity="0.4"') + r(-80, -12, 160, 12, '#3a2417', 'rx="4"') + r(-66, -70, 132, 60, '#22315a', 'rx="8"') + r(-66, -70, 132, 9, '#3a4c80', 'rx="4"') + [0, 1, 2, 3].map(function (i) { return r(-56 + i * 29, -54, 25, 34, '#fdf3dc', 'rx="3"') + '<text x="' + (-43.5 + i * 29) + '" y="-28" font-family="Georgia, serif" font-size="25" font-weight="700" text-anchor="middle" fill="#1a2030">' + '1??7'[i] + '</text>'; }).join('') + r(-8, -98, 16, 30, '#c9913a') + r(-26, -112, 52, 20, '#8a3a2a', 'rx="9"') + r(-26, -112, 52, 8, '#b8553c', 'rx="4"'); },
+    lists: function () { return e(0, 1, 96, 7, INK, 'opacity="0.4"') + [[-38, -7, '#f6ead0'], [36, 6, '#e2ecd8']].map(function (q) { return g(r(-36, -106, 72, 102, q[2], 'rx="2"') + r(-26, -96, 52, 9, '#7c2538') + [0, 1, 2, 3, 4].map(function (i) { return r(-26, -78 + i * 14, 32, 5, '#8a7a5a') + r(14, -78 + i * 14, 12, 5, i === 2 && q[0] > 0 ? C.red : '#3a2a20'); }).join(''), 'translate(' + q[0] + ',-2) rotate(' + q[1] + ')'); }).join(''); },
+    pair: function () { return e(0, 2, 100, 8, INK, 'opacity="0.4"') + [[-44, -7], [42, 6]].map(function (q) { return g(r(-44, -84, 88, 80, '#0d1018', 'rx="3"') + r(-36, -76, 72, 48, '#5f9bb8') + p('M-36,-28 V-44 Q-10,-62 10,-44 T36,-46 V-28Z', '#6d8f5a') + c(18, -62, 7, '#fbe3a8') + r(-36, -22, 72, 11, '#f3e7c6') + (q[0] > 0 ? c(-14, -60, 7, C.red) + l('M-14,-53 V-42', '#fff', 1.5) : ''), 'translate(' + q[0] + ',-2) rotate(' + q[1] + ')'); }).join(''); },
+    labels: function () { return e(0, 2, 104, 8, INK, 'opacity="0.4"') + p('M-90,0 L-98,-56 H98 L90,0Z', '#8a5a3a') + p('M-98,-56 H98 L96,-44 H-96Z', '#c08a58') + [-66, -24, 18, 60].map(function (x, i) { return g(r(-18, -98 + i % 2 * 8, 36, 44 - i % 2 * 8, '#0d1018', 'rx="2"') + r(-13, -92 + i % 2 * 8, 26, 26, ['#5f9bb8', '#e0a25a', '#8a5a82', '#6d8f5a'][i]), 'translate(' + x + ',0) rotate(' + (i * 4 - 6) + ')'); }).join('') + [[-50, -20, -8], [4, -14, 5], [52, -22, -4]].map(function (q) { return g(r(-22, -7, 44, 14, '#f3e7c6', 'rx="1"') + r(-15, -2, 30, 4, '#7c2538'), 'translate(' + q[0] + ',' + q[1] + ') rotate(' + q[2] + ')'); }).join(''); },
+    quill: function () { return e(6, 2, 62, 7, INK, 'opacity="0.4"') + p('M-58,-2 L-44,-58 L52,-50 L40,4Z', '#1a2442', 'stroke="#c9913a" stroke-width="3"') + l('M-32,-42 L26,-37 M-36,-28 L18,-23', '#f2cb7a', 3) + p('M-6,-6 C10,-52 46,-88 78,-96 C80,-62 50,-22 2,-2Z', '#10162a') + p('M78,-96 C62,-66 36,-32 2,-2 C34,-18 70,-54 78,-96Z', '#1f7a84') + l('M-14,4 C18,-30 48,-62 76,-94', '#e8eef4', 2); },
+    tickets: function () { return e(0, 1, 92, 7, INK, 'opacity="0.4"') + [['#e7c56c', -34, -40], ['#9fc4b8', -12, -12], ['#e6a58a', 10, 14], ['#f3e7c6', 32, 40]].map(function (q) { return g(r(-26, -96, 52, 92, q[0], 'rx="4"') + r(-18, -84, 36, 6, '#5a3b25', 'opacity="0.7"') + r(-18, -70, 28, 4, '#5a3b25', 'opacity="0.5"') + r(-18, -60, 32, 4, '#5a3b25', 'opacity="0.5"') + c(0, -20, 5, '#3a2417'), 'translate(' + q[2] + ',-2) rotate(' + q[1] * 0.55 + ')'); }).join(''); },
+    glass: function () { return e(0, 2, 100, 8, INK, 'opacity="0.4"') + r(-96, -10, 192, 10, '#c9913a', 'rx="4"') + [['M-70,-12 L-84,-74 L-30,-64 L-24,-12Z', '#22315a'], ['M-20,-12 L-26,-88 L22,-96 L16,-12Z', '#2f5d86'], ['M22,-12 L30,-76 L70,-58 L74,-12Z', '#b86a72'], ['M-46,-12 L-36,-40 L0,-34 L4,-12Z', '#e6ab3c'], ['M36,-12 L44,-36 L86,-26 L80,-12Z', '#1f7a84']].map(function (q) { return p(q[0], q[1], 'stroke="#dbe9f4" stroke-width="2.5"'); }).join('') + l('M-74,-60 L-50,-20 M-10,-80 L4,-40 M40,-60 L52,-30', '#fff', 3, 'opacity="0.5"'); },
+    case: function () { return e(0, 2, 150, 12, INK, 'opacity="0.45"') + P.trunk(-136, 0, 272, 150, '#a5683a', '#7c4a28') + g(r(-62, -40, 124, 78, '#f6ead0', 'rx="4"') + c(-48, 0, 5, '#7c4a28') + r(-34, -24, 84, 8, '#7c2538') + r(-34, -6, 84, 5, '#8a7a5a') + r(-34, 6, 70, 5, '#8a7a5a') + r(-34, 18, 78, 5, '#8a7a5a') + p('M-62,-2 q-26,-18 -30,-52', 'none', 'stroke="#5a3b25" stroke-width="4"'), 'translate(8,-66) rotate(7)'); },
+    bag: function (big) { return e(0, 3, 130, 12, INK, 'opacity="0.45"') + p('M-116,0 C-136,-60 -112,-118 -84,-128 H84 C112,-118 136,-60 116,0Z', '#7c2538') + p('M20,0 C40,-60 40,-100 30,-128 H84 C112,-118 136,-60 116,0Z', '#5a1828') + [-72, -24, 24, 72].map(function (x, i) { return p('M' + x + ',-98 l18,26 l-18,26 l-18,-26Z', i % 2 ? '#e6ab3c' : '#1f7a84') + p('M' + x + ',-44 l14,18 l-14,18 l-14,-18Z', i % 2 ? '#1f7a84' : '#e6ab3c'); }).join('') + r(-92, -140, 184, 18, '#c9913a', 'rx="8"') + r(-12, -148, 24, 22, '#f2cb7a', 'rx="4"') + l('M-46,-138 C-44,-196 44,-196 46,-138', '#3a1e16', 11) + (big ? '' : ''); }
+  };
+  function page(x, y) { return g(r(-70, -84, 140, 176, '#1a120e', 'opacity="0.3" transform="translate(5,7)"') + p('M-70,-52 L-52,-60 L-38,-50 L-20,-62 L-2,-52 L16,-62 L34,-50 L52,-60 L70,-50 V92 H-70Z', '#fbf4e4') + r(-56, -32, 112, 12, C.red) + [0, 1, 2, 3].map(function (j) { return [0, 1, 2, 3, 4].map(function (i) { return r(-54 + i * 22.5, -8 + j * 18, 16, 11, '#d9cba6'); }).join(''); }).join('') + l('M-52,76 q22,-10 44,0 t54,-2', '#5a1c2c', 4) + c(0, -44, 7, '#e6ab3c'), 'translate(' + x + ',' + y + ') rotate(-3)'); }
+
+  function stop(q) {
+    var id = q[1], i = +q[2], flip = +q[3], on = q[4], floor = q[5], col = COL[+q[6] || 0], who = M[id].who, V = flip ? 0 : 460, s = '', X = function (x) { return flip ? 1600 - x : x; }, seen = shot(id, V, 0, 1140, 760), k = 1140 / 900;
+    function turn(t) { return flip ? g(t, 'translate(1600,0) scale(-1,1)') : t; }
+    s += r(0, 0, 1600, 900, '#1a1010') + h.hot('view', seen, 'M' + X(486) + ',17 L' + X(1584) + ',17 L' + X(1584) + ',752 L' + X(486) + ',752Z');
+    if (floor === 'who') { var a = V + who[0] * k, b = who[1] * k, w = who[2] * k, t = who[3] * k; s += h.hot('people', seen, 'M' + [[a, b], [a + w, b], [a + w, b + t], [a, b + t]].map(function (z) { return n(z[0]) + ',' + n(z[1]); }).join(' L') + 'Z'); }
+    // the floor: carpet, a brass edge, light from outside, and steam at the step
+    var f = h.grad([['#8a5a3a'], ['#4a2a1c', 1]]);
+    s += f[0] + r(0, 760, 1600, 140, f[1]) + l('M0,800 H1600 M0,846 H1600 M300,760 L180,900 M640,760 L600,900 M980,760 L1010,900 M1320,760 L1430,900', '#3a1e16', 3, 'opacity="0.5"') + turn(p('M0,792 H1600 V880 H0Z', col[0]) + p('M0,800 H1600 V806 H0Z M0,864 H1600 V870 H0Z', C.gold) + Array.from({ length: 21 }, function (_, j) { return p('M' + (20 + j * 78) + ',836 l20,-16 l20,16 l-20,16Z', j % 2 ? col[2] : '#e6ab3c', 'opacity="0.7"'); }).join(''));
+    s += r(0, 752, 1600, 12, '#e6ab3c') + r(0, 762, 1600, 5, '#7d5313') + p('M' + X(500) + ',764 L' + X(1590) + ',764 L' + X(1480) + ',900 L' + X(330) + ',900Z', '#fff0c4', 'opacity="0.16"');
+    s += h.veil(V, 640, 1140, 122, '#e8eef4', [[0, 0], [0.34, 1]]) + [[620, 742, 40], [700, 752, 30], [1180, 748, 36], [1500, 744, 44]].map(function (z) { return '<g class="puff" opacity="0.3">' + c(X(z[0]), z[1], z[2], '#eef3f7') + c(X(z[0] + 46), z[1] + 8, z[2] * 0.7, '#eef3f7') + '</g>'; }).join('');
+    s += r(V, -4, 1140, 16, '#c9913a') + r(V, 12, 1140, 5, '#7d5313') + turn(wall(col) + jamb() + r(1584, -4, 20, 768, '#8a5c1c')) + turn(h.veil(486, 16, 46, 740, '#1a1010', [[0.0, 0], [0.0, 1]]));
+    // the clock of the train always shows the same time
+    s += c(X(348), 146, 44, '#c9913a') + c(X(348), 146, 37, '#fdf3dc') + l('M' + X(348) + ',146 L' + (X(348) - 3) + ',114 M' + X(348) + ',146 L' + (X(348) - 2) + ',124', INK, 4.5) + [0, 3, 6, 9].map(function (z) { return c(n(X(348) + Math.sin(z * Math.PI / 6) * 31), n(146 - Math.cos(z * Math.PI / 6) * 31), 2.6, INK); }).join('') + c(X(348), 146, 4, C.red);
+    // the three glass pictures at the door: the ones you have are bright
+    s += shelf(X(146)) + h.hot(on, g(ON[on](), 'translate(' + X(146) + ',566)'));
+    if (/wire|flags|note/.test(on)) s += h.hot('page', page(X(112), 312));
+    else s += g(r(-62, -84, 124, 168, '#3a1e16', 'rx="5"') + r(-54, -76, 108, 152, '#d9e4e0') + p('M-54,20 C-20,0 10,34 54,6 V76 H-54Z', '#8fb07a') + l('M-44,60 C-20,10 0,40 20,-10 S40,-50 48,-64', C.red, 4, 'stroke-dasharray="2 8"') + c(-44, 60, 5, C.red) + c(48, -64, 5, C.red), 'translate(' + X(112) + ',312)');
+    s += e(X(352), 880, 92, 11, INK, 'opacity="0.5"') + h.hot('odette', A.person(X(352), 876, 2.5, Object.assign({}, A.people.odette.fig, { turn: flip ? 'l' : 'r', cut: 'gore', hem: 8, shadow: false, a: i === 1 ? 'hip' : 'down', b: i === 2 ? [30, -140, 'open'] : [26, -112, 'grip'], over: i === 2 ? null : function (z) { return g(r(-7, -20, 14, 19, '#f3e7c6', 'rx="1"') + r(-4, -16, 8, 2, '#7c2538') + r(-4, -11, 8, 1.5, '#8a7a5a'), 'translate(' + n(z.b[0] * z.m) + ',' + n(z.b[1]) + ')'); } })));
+    if (floor === 'case' || floor === 'bag') s += h.hot(floor, g(ON[floor](), 'translate(' + X(1380) + ',874)'));
+    if (+q[7]) s += h.hot('quill', g(ON.quill(), 'translate(' + X(1120) + ',872)'));
+    return s;
+  }
+
+  // ---------- small pictures, 900 x 600 ----------
+  function slideCard(id) { return r(0, 0, 900, 600, '#2b1a14') + h.glow(450, 290, 620, '#ffdf9a', 0.75) + slide(id, 450, 300, 660, -1.5) + h.veil(0, 0, 900, 600, '#1a0f0c', [[0.25, 0], [0, 0.3], [0, 0.7], [0.35, 1]]); }
+  function bagCard() { var w = h.grad([['#8d3346'], ['#4d1525']]); return w[0] + r(0, 0, 900, 600, w[1]) + r(0, 400, 900, 200, '#4a2a1c') + r(0, 392, 900, 10, '#c9913a') + h.glow(450, 220, 480, '#ffe2a0', 0.55) + h.glow(450, 520, 380, '#ffcf8a', 0.35, 70) + g(ON.bag(1), 'translate(450,520) scale(2.3)'); }
+  function look(id) { var q = M[id].who, w = Math.max(q[2] * 1.9, q[3] * 1.5), x = Math.max(0, Math.min(900 - w, q[0] + q[2] / 2 - w / 2)), hh = w / 1.5, y = Math.max(0, Math.min(600 - hh, q[1] + q[3] / 2 - hh / 2)); return shot(id, 0, 0, 900, 600, [x, y, w, hh].map(n).join(' ')); }
+
+  // ---------- the false picture: small things that were never there. The same seed gives the same things; js/shift.js asks for the places ----------
+  var ODD = [['a red balloon', function () { return l('M0,18 q-6,14 2,26', '#1a2030', 2.5) + e(0, -6, 20, 25, '#c5432e', 'stroke="#1a2030" stroke-width="2.5"') + e(-7, -14, 5, 8, '#f0a090'); }], ['a yellow duck', function () { return p('M-26,4 C-24,26 20,28 28,2 C18,8 8,0 4,-4 C0,2 -14,6 -26,4Z', '#f2c443', 'stroke="#1a2030" stroke-width="2.5"') + c(8, -12, 12, '#f2c443', 'stroke="#1a2030" stroke-width="2.5"') + p('M19,-13 l12,4 l-12,5Z', '#e0752e') + c(11, -15, 2.5, '#1a2030'); }], ['a teapot', function () { return p('M-18,-10 H18 C26,6 20,22 12,24 H-12 C-20,22 -26,6 -18,-10Z', '#3f78a8', 'stroke="#1a2030" stroke-width="2.5"') + p('M20,0 L36,-12 L34,-16 L16,-8Z', '#3f78a8', 'stroke="#1a2030" stroke-width="2.5"') + l('M-20,-4 C-38,-8 -36,18 -18,14', '#1a2030', 4) + e(0, -12, 17, 5, '#6fa3cc', 'stroke="#1a2030" stroke-width="2.5"') + c(0, -20, 5, '#f2c443', 'stroke="#1a2030" stroke-width="2"'); }],
+    ['a small cat', function () { return p('M-20,24 C-24,0 -12,-4 -8,-8 L-10,-26 L-1,-18 H7 L16,-26 L14,-6 C20,2 22,14 18,24Z', '#3a2a3e', 'stroke="#f6ead0" stroke-width="2"') + c(-2, -11, 2.5, '#f2c443') + c(8, -11, 2.5, '#f2c443') + l('M18,20 C34,18 32,0 28,-6', '#3a2a3e', 5); }], ['an umbrella', function () { return p('M-30,2 C-28,-28 28,-28 30,2 Q20,-5 10,2 Q0,-5 -10,2 Q-20,-5 -30,2Z', '#8a3fa0', 'stroke="#1a2030" stroke-width="2.5"') + l('M0,-2 V22 q0,8 8,6', '#1a2030', 3); }], ['a gold key', function () { return c(-14, 0, 12, 'none', 'stroke="#1a2030" stroke-width="10"') + c(-14, 0, 12, 'none', 'stroke="#f2c443" stroke-width="5"') + l('M-2,0 H28 M18,0 V10 M26,0 V12', '#1a2030', 9) + l('M-2,0 H28 M18,0 V10 M26,0 V12', '#f2c443', 4.5); }],
+    ['a paper boat', function () { return p('M-32,4 H32 L20,22 H-20Z', '#fdf8ec', 'stroke="#1a2030" stroke-width="2.5"') + p('M0,-26 L20,4 H-20Z', '#e8eef4', 'stroke="#1a2030" stroke-width="2.5"') + l('M0,-26 V4', '#1a2030', 1.5); }], ['a pink fish', function () { return p('M-22,0 L-36,-13 V13Z', '#e58a96', 'stroke="#1a2030" stroke-width="2.5"') + e(0, 0, 25, 15, '#e58a96', 'stroke="#1a2030" stroke-width="2.5"') + c(13, -4, 3, '#1a2030') + l('M2,-9 q6,9 0,18', '#b3485a', 2.5); }], ['a flower pot', function () { return p('M-14,4 H14 L10,26 H-10Z', '#b8553c', 'stroke="#1a2030" stroke-width="2.5"') + l('M0,4 V-12', '#3c8a5c', 4) + [0, 72, 144, 216, 288].map(function (a) { return '<g transform="rotate(' + a + ' 0 -16)">' + e(0, -25, 6, 9, '#f6ead0', 'stroke="#1a2030" stroke-width="1.5"') + '</g>'; }).join('') + c(0, -16, 5, '#f2c443'); }]];
+  A.tricks = function (seed, n) { // where they are: at the top and at the bottom (most faces are in the middle), never two in one part of the picture. The last one is a place where nothing was changed
+    var R = h.rng(seed + 3), cells = [], i, j, t, out = [], k = ODD.map(function (_, x) { return x; }); for (i = 0; i < 8; i++) cells.push(i); [cells, k].forEach(function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(R() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } });
+    for (i = 0; i <= n; i++) { var x = cells[i] % 4, y = Math.floor(cells[i] / 4), s = { x: Math.round(112 + x * 225 + (R() - 0.5) * 90), y: Math.round((y ? 448 : 118) + (R() - 0.5) * 16), r: 48 }; if (i < n) { s.t = ODD[k[i]][0]; s.what = k[i]; } else { s.t = 'this part of the picture'; s.same = 1; } out.push(s); } return out;
+  };
+  function trick(q) { return K[art(q[1])]() + A.tricks(+q[2], +q[3]).filter(function (s) { return !s.same; }).map(function (s) { return g(ODD[s.what][1](), 'translate(' + s.x + ',' + s.y + ') scale(1.25)'); }).join(''); }
+
+  // ---------- the badge of a rank: a lamp; each rank gives it one more ray ----------
+  function badge(q) {
+    var n = +q[1], s = h.glow(300, 300, 320, '#ffdf9a', n ? 0.7 : 0.2), i, on = n > 0, a; for (i = 0; i < 10; i++) { a = (i * 36 - 90) * Math.PI / 180; s += g(p('M-13,-176 L0,-252 L13,-176Z', i < n ? '#f2c443' : '#2f3b5a', 'stroke="#10162a" stroke-width="4"'), 'translate(300,300) rotate(' + i * 36 + ')'); }
+    s += c(300, 300, 178, '#c9913a') + c(300, 300, 166, '#f2cb7a') + c(300, 300, 154, '#22315a') + c(300, 300, 154, 'none', 'stroke="#10162a" stroke-width="5"') + (on ? h.glow(300, 290, 150, '#fff0c4', 0.95) : '');
+    s += l('M258,214 C258,176 342,176 342,214', '#c9913a', 9) + p('M248,220 H352 L338,206 H262Z', '#c9913a') + p('M262,222 H338 L350,350 H250Z', on ? '#ffe9b0' : '#4a5a80', 'stroke="#c9913a" stroke-width="8"') + (on ? p('M300,330 C270,318 284,286 300,262 C316,286 330,318 300,330Z', '#e0752e') + p('M300,328 C286,320 292,302 300,290 C308,302 314,320 300,328Z', '#fff6dc') : '') + r(238, 350, 124, 18, '#c9913a', 'rx="6"');
+    return s + p('M190,440 H410 L396,500 H204Z', '#7c2538', 'stroke="#10162a" stroke-width="4"') + sign(208, 453, 184, 34, 'NIGHT SHIFT', '#f6ead0');
+  }
+
+  // ---------- caught beside the train ----------
+  function caught(q) {
+    var who = q[1], m = q[2].split(','), s = s_.sky([['#0b1530'], ['#1b3560', 0.6], ['#3d4a7c', 1]], 1600, 420) + s_.stars(70, 1600, 190, 9), f = A.people[who].fig;
+    s += r(0, 420, 1600, 480, '#0c1526') + P.coachSide(-20, 1640) + P.pane(60, 170) + P.pane(310, 170) + P.pane(560, 170) + P.pane(810, 170) + P.pane(1400, 170) + sign(150, 606, 430, 66, 'NIGHT TRAIN', '#f2c76a');
+    s += p('M-10,790 L1610,790 L1610,910 L-10,910Z', '#5d6480') + r(-10, 790, 1620, 10, '#c9cde0') + l('M-10,846 L1610,846 M120,800 L50,910 M420,800 L380,910 M720,800 L710,910 M1020,800 L1040,910 M1320,800 L1370,910', '#474e6b', 3) + h.glow(1180, 850, 460, '#ffcf7a', 0.5, 80) + h.glow(1180, 420, 420, '#ffdf9a', 0.3);
+    s += e(1390, 886, 150, 12, INK, 'opacity="0.4"') + P.trunk(1290, 884, 230, 112, '#2f6660', '#214a47') + m.slice(0, -1).map(function (id, i, a) { var t = a.length < 3 ? i : i - (a.length - 2); return t < 0 ? slide(id, 1352 + (i + a.length % 2) * 78, 640 - i % 2 * 8, 150, i % 2 ? 9 : -9) : slide(id, 1350 + t * 120, 700 + t * 4, 170, t ? 6 : -7); }).join('');
+    s += e(1120, 890, 120, 13, INK, 'opacity="0.5"') + A.person(1120, 886, 3, Object.assign({}, f, { turn: 'r', fine: 1, shadow: false, half: 0, cut: f.woman ? 'gore' : undefined, legs: f.legs || '#262b3c', a: 'down', b: [34, -118, 'open'] })) + slide(m[m.length - 1], 1236, 500, 190, 4) + h.glow(1236, 500, 180, '#ffe9b8', 0.35);
+    return s + P.lamp(980) + h.veil(0, 740, 1600, 160, '#c7cee6', [[0, 0], [0.16, 0.6], [0.1, 1]]);
+  }
+
+  // ---------- the lantern: three pictures as big as the wall ----------
+  function light(q) {
+    var m = q[1].split(','), s = r(0, 0, 1600, 900, '#14101a'), x, y, R = h.rng(8);
+    for (y = 0; y < 8; y++) for (x = 0; x < 12; x++) { var dx = x * 136 - 16, dy = y * 104 - 6, lit = Math.max(0, 1 - Math.hypot(dx - 760, (dy - 240) * 1.6) / 1150); s += r(dx + 5, dy + 5, 126, 94, ['#2a1d22', '#3a2628', '#4d3129', '#5d3b2c'][Math.min(3, Math.floor(lit * 4 + R() * 0.6))], 'rx="3"') + r(dx + 42, dy + 28, 52, 22, '#b9a67c', 'opacity="' + n(0.2 + lit * 0.5) + '"') + r(dx + 52, dy + 62, 32, 8, '#a8741c', 'rx="4" opacity="' + n(0.3 + lit * 0.5) + '"'); }
+    ({ 3: [[62, 64, 470], [566, 44, 486], [1086, 64, 470]], 4: [[48, 56, 362], [428, 40, 362], [808, 40, 362], [1188, 56, 362]], 5: [[36, 66, 294], [346, 44, 294], [656, 34, 294], [966, 44, 294], [1276, 66, 294]] }[m.length]).forEach(function (b, i) { var hh = b[2] / 1.5; s += h.glow(b[0] + b[2] / 2, b[1] + hh / 2, b[2] * 0.85, '#fff0c4', 0.5) + r(b[0] - 7, b[1] - 7, b[2] + 14, hh + 14, '#fff6dc', 'opacity="0.85" rx="10"') + shot(m[i], b[0], b[1], b[2], hh) + r(b[0], b[1], b[2], hh, '#ffe9b0', 'opacity="0.1"'); });
+    s += r(0, 760, 1600, 140, '#1c1418') + h.glow(1100, 800, 560, '#ffcf7a', 0.35, 90);
+    s += '<g style="mix-blend-mode:screen">' + p('M1216,600 L70,66 L530,378Z M1216,600 L570,48 L1050,368Z M1216,600 L1090,66 L1554,378Z', '#ffe2a0', 'opacity="0.1"') + '</g>';
+    // the lantern on a table: black tin, brass, a chimney. Chief Marchand stands beside it
+    s += p('M980,716 H1420 L1450,744 H950Z', '#8a5a3a') + r(950, 744, 500, 16, '#5b3423') + r(984, 760, 26, 140, '#3f2218') + r(1390, 760, 26, 140, '#3f2218') + e(1220, 722, 150, 12, INK, 'opacity="0.5"');
+    s += g(r(-90, -130, 180, 130, '#262b3a', 'rx="8"') + r(20, -130, 70, 130, '#171a26', 'rx="8"') + r(-98, -12, 196, 14, '#c9913a', 'rx="4"') + r(-90, -136, 180, 10, '#c9913a') + r(-26, -196, 52, 62, '#262b3a') + p('M-38,-196 H38 L26,-214 H-26Z', '#3a4058') + c(0, -66, 34, '#c9913a') + c(0, -66, 26, '#ffe9b0') + h.glow(0, -66, 120, '#fff3cf', 0.9), 'translate(1220,718)') + r(1196, 590, 48, 22, '#c9913a', 'rx="4"');
+    s += e(1500, 894, 84, 10, INK, 'opacity="0.5"') + A.person(1500, 890, 2.3, Object.assign({}, A.people.chief.fig, { turn: 'l', cut: 'gore', shadow: false, a: 'hip', b: [26, -120, 'open'] }));
+    return s;
+  }
+
+  var was = A.pic, MAKE = { 'night-stop': stop, 'night-catch': caught, 'night-light': light, 'night-box': function (q) { return P.openDrawer(q[1], +q[1] - 13, function () { return slots(+q[2] || 3); }); } }, CARD = { 'night-slide': function (q) { return slideCard(q[1]); }, 'night-trick': trick, 'night-look': function (q) { return look(q[1]); }, 'night-bag': bagCard };
+  function slots(n) { var s = '', z = n > 3 ? 2.9 / n : 0.94, i, L = []; for (i = 0; i < n; i++) L.push([(i - (n - 1) / 2) * 176 * (n > 3 ? 3 / n : 1), 0]); L.forEach(function (b) { s += g(p('M-76,-76 H76 L84,76 H-84Z', '#3f1220') + p('M-76,-76 H76 L77,-64 H-77Z', '#1f0810') + l('M-60,-46 H60 M-64,48 H64', '#93324a', 2, 'stroke-dasharray="6 7"') + '<text y="14" font-family="Georgia, serif" font-size="42" font-weight="700" text-anchor="middle" fill="#c98a96">?</text>', 'translate(' + (410 + b[0]) + ',' + (540 + b[1]) + ') scale(' + z + ')'); }); return s; }
+  // the game and its tests ask for scenes by name too
+  A.pic = function (name, cls, label) {
+    var q = String(name).split(':'); if (MAKE[q[0]]) return A.svg(MAKE[q[0]](q) + h.glow(0, 0, 0, '#000', 0), 1600, 900, cls, label);
+    if (q[0] === 'night-badge') return A.svg(badge(q), 600, 600, cls, label);
+    if (CARD[q[0]]) return A.svg(CARD[q[0]](q), 900, 600, cls, label); return was(name, cls, label);
+  };
+  A.shiftScene = function (name) { var q = name.split(':'); return MAKE[q[0]](q); };
+  Object.keys(M).forEach(function (id) { A.pages['night-' + id] = function () { return r(0, 0, 600, 600, '#0d1018') + shot(id, 12, 12, 576, 576, M[id].square + ' 0 600 600'); }; });
+})();
+</script>
+<script>
 // The version that is installed from a web address: it works without the internet (web/sw.js keeps the game on the computer), and it changes only
 // when the player chooses "Update now". Opened as a file, MG.web.on is false and none of this happens: a file cannot be installed or updated.
 (function () {
@@ -6775,14 +7449,30 @@ window.MG.last = {
   var MG = window.MG, k = null, ask = null, on = !!document.querySelector('link[rel=manifest]') && 'serviceWorker' in navigator && !!window.caches && !!(window.crypto && crypto.subtle), HOME = on ? new URL('./', location.href).href : '', NEW = 'magpie.updated';
   function app() { return matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches; }
   function newer(a, b) { a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++) { if ((+a[i] || 0) !== (+b[i] || 0)) return (+a[i] || 0) > (+b[i] || 0); } return false; }
-  function get(name) { // straight from the internet, never a kept copy; after 20 seconds it gives up
-    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 20000);
+  function get(name, wait) { // straight from the internet, never a kept copy; after 20 seconds it gives up
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, wait || 20000);
     return fetch(HOME + name + '?t=' + Date.now(), { cache: 'no-store', signal: stop.signal }).then(function (r) { if (!r.ok) throw Error('answer ' + r.status); return r.arrayBuffer(); }).finally(function () { clearTimeout(t); });
   }
   function look() { return get('version.json').then(function (b) { var v = JSON.parse(new TextDecoder().decode(b)); if (!/^\d+\.\d+\.\d+$/.test(v.version) || !/^[0-9a-f]{64}$/.test(v.sha256)) throw Error('strange answer'); return v; }); }
+  function sum(b) { return crypto.subtle.digest('SHA-256', b).then(function (h) { return [].map.call(new Uint8Array(h), function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join(''); }); }
+  // The recorded voice: a few big files beside the page. They are brought one after the other while somebody plays, checked, and kept; then reading aloud needs no internet.
+  var VOICE = 'magpie-voice', coming = {}, here = 0;
+  function pack(p) {
+    var u = HOME + 'voice/' + p.file; if (coming[p.file]) return coming[p.file];
+    coming[p.file] = caches.open(VOICE).then(function (c) { return c.match(u).then(function (r) { return r ? r.arrayBuffer() : get('voice/' + p.file, 600000).then(function (b) { return sum(b).then(function (s) {
+      if (s !== p.sha256) throw Error('not the whole voice'); return c.put(u, new Response(b)).then(function () { return b; }, function () { return b; }); }); }); }); });
+    var end = function () { delete coming[p.file]; }; coming[p.file].then(end, end); return coming[p.file];
+  }
+  function keepVoice() {
+    var all = MG.voice.packs(), urls = all.map(function (p) { return HOME + 'voice/' + p.file; }), i = 0; if (!all.length) return;
+    caches.open(VOICE).then(function (c) {
+      function next() { if (i >= all.length) return c.keys().then(function (k) { k.forEach(function (q) { if (urls.indexOf(q.url) < 0) c.delete(q); }); }); return c.match(urls[i]).then(function (r) { return r ? 0 : pack(all[i]); }).then(function () { i++; here = i; return next(); }); } // the files of an older voice go last
+      return next();
+    }).catch(function () { setTimeout(keepVoice, 120000); }); // no internet, or the page with the files is not ready: once more in two minutes
+  }
   function bring(v) { // the whole new game, checked before it takes the place of the old one
-    return get('index.html').then(function (b) { return crypto.subtle.digest('SHA-256', b).then(function (h) {
-      var s = [].map.call(new Uint8Array(h), function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join(''); if (s !== v.sha256) { var e = Error('not the whole file'); e.early = true; throw e; }
+    return get('index.html').then(function (b) { return sum(b).then(function (s) {
+      if (s !== v.sha256) { var e = Error('not the whole file'); e.early = true; throw e; }
       return caches.open('magpie').then(function (c) { return c.put(HOME, new Response(b, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })); }); }); });
   }
 
@@ -6809,8 +7499,8 @@ window.MG.last = {
   }
   function tell(title, lines) { var d = k.dialog('small', title); k.paras(lines).forEach(function (p) { d.box.appendChild(p); }); d.box.appendChild(k.el('div', 'row', [k.btn('OK', 'main', function () { d.close(); })])); k.say(lines); }
   MG.web = {
-    on: on, how: function () { return on ? app() ? 'app' : 'web page' : 'file'; }, check: check, install: install, canInstall: function () { return !!ask; },
-    init: function (kit) { k = kit; var was = null; try { was = on && sessionStorage.getItem(NEW); sessionStorage.removeItem(NEW); } catch (e) { /* no message */ } if (app() && navigator.storage && navigator.storage.persist) navigator.storage.persist(); if (was) tell('The game is updated', ['You now have version ' + MG.version + '. Your saved game is still here.']); },
+    on: on, pack: pack, voiceHere: function () { return here >= MG.voice.packs().length; }, how: function () { return on ? app() ? 'app' : 'web page' : 'file'; }, check: check, install: install, canInstall: function () { return !!ask; },
+    init: function (kit) { k = kit; if (on) setTimeout(keepVoice, 2500); var was = null; try { was = on && sessionStorage.getItem(NEW); sessionStorage.removeItem(NEW); } catch (e) { /* no message */ } if (app() && navigator.storage && navigator.storage.persist) navigator.storage.persist(); if (was) tell('The game is updated', ['You now have version ' + MG.version + '. Your saved game is still here.']); },
     test: { newer: newer }
   };
 })();
@@ -6914,15 +7604,17 @@ window.MG.last = {
     catch (e) { console.error(e); MG.report.error(e.message + ' on ' + name); app.textContent = ''; app.appendChild(el('div', 'oops', [heading('Something went wrong on this page.'), el('p', '', 'Your progress is safe. Go back to the start and choose "Continue".'), btn('Back to the start', 'main', function () { show('title'); }), btn('Something\'s wrong', '', MG.report.open)])); }
     var here = /stop|map|suspects/.test(name) && kase && st; // at a stop: the tune of the case and the sound of the place
     var fin = name === 'final' && MG.last.sound(data.final); // the last case has a sound for each page
-    MG.sound.tune(here ? kase.tune || 'calm' : fin ? fin.tune : name === 'museum' ? 'calm' : 'night'); MG.sound.place(here ? stopNow().art : fin ? fin.place : '');
+    MG.sound.tune(here ? kase.tune || 'calm' : fin ? fin.tune : name === 'museum' || name === 'wall' ? 'calm' : 'night'); MG.sound.place(here ? stopNow().air || stopNow().art : fin ? fin.place : '');
     app.scrollTop = 0; var h = app.querySelector('[data-start]'); if (h) h.focus({ preventScroll: true });
     autoRead(app);
   }
   function go(screen, step) { st.screen = screen; st.step = step || 0; save(); show(screen); }
 
   // Which case is open. It is kept in the save, so the game always comes back to the same one.
-  function choose(id) { kase = MG.cases.filter(function (c) { return c.id === id; })[0] || kase; data.now = kase.id; st = data.cases[kase.id] || null; MG.map.use(kase.closeUp); }
+  function choose(id) { if (id === 'night') { data.now = 'night'; if (data.night.now) { kase = MG.shift.kase(data.night.now); st = data.cases.night || null; MG.map.use(kase.closeUp); } else st = null; return; }
+    kase = MG.cases.filter(function (c) { return c.id === id; })[0] || kase; data.now = kase.id; st = data.cases[kase.id] || null; MG.map.use(kase.closeUp); }
   function pickCase() { // the first time, or after a loaded copy: the case that is going on, then the first unsolved one
+    if (data.now === 'night' && MG.shift.isOpen(data)) { choose('night'); return; }
     if (MG.last.isOpen(data) && (data.now === 'final' || !data.final.done && !going(caseBy(data.now)))) { choose(MG.cases[MG.cases.length - 1].id); data.now = 'final'; return; }
     var c = data.now && MG.cases.filter(function (x) { return x.id === data.now; })[0];
     c = c || MG.cases.filter(function (x) { var s = data.cases[x.id]; return s && s.started && !s.done; })[0] || MG.cases.filter(function (x) { return !data.museum[x.id]; })[0] || MG.cases[MG.cases.length - 1];
@@ -6939,8 +7631,40 @@ window.MG.last = {
     });
     var F = MG.last.front, open = MG.last.isOpen(data), q = open ? lastFront() : F.locked, z = open ? btn('', 'case-btn last' + (data.now === 'final' ? ' on' : ''), function () { data.now = 'final'; save(); d.close(true); show('title'); }, 'page') : el('div', 'case-btn last locked');
     z.appendChild(feathers()); z.appendChild(el('span', 'case-words', [el('b', '', q.title), el('span', 'case-blurb', q.text)])); if (open) z.dataset.case = 'final'; list.insertBefore(z, open ? list.firstChild : null); // the last case comes first as soon as it is open
+    if (MG.shift.isOpen(data)) { var nb = btn('', 'case-btn last' + (data.now === 'night' ? ' on' : ''), function () { choose('night'); save(); d.close(true); show('title'); }, 'page'), nf = nightFront(); nb.dataset.case = 'night'; nb.appendChild(pic('night-box:' + nf.n)); nb.appendChild(el('span', 'case-words', [el('b', '', 'The Night Shift'), el('span', 'case-blurb', 'New trails without end, as short or as long as you like. No two are the same.'), el('span', 'case-state', nf.state)])); list.insertBefore(nb, list.firstChild); }
     d.box.appendChild(list); d.box.appendChild(el('p', 'small-note', 'You can change cases at any time. Each case keeps its own place.'));
     d.box.appendChild(el('div', 'row foot', [btn('Close', 'main', function () { d.close(); })]));
+  }
+
+  // ---------- the Night Shift (js/shift.js): what the start page says, and the next drawer ----------
+  function lamps(n) { return n + (n === 1 ? ' drawer has' : ' drawers have') + ' a light'; }
+  function nightFront() {
+    var N = data.night, q = N.now, c = q && MG.shift.kase(q), s = q && data.cases.night, l = N.lit.length, n = q ? q.n : l ? N.lit[l - 1].n : MG.shift.FIRST + 22;
+    return { n: n, line: 'The Night Shift' + (l ? ' · ' + MG.shift.rank(N.lit).name : ''), title: q ? 'Drawer ' + q.n : l ? 'The next drawer' : 'The first dark drawer', text: q ? s && s.screen !== 'brief' ? 'You are at stop ' + (s.stop + 1) + ' of ' + c.stops.length + ': ' + full(c.places[c.stops[s.stop].place]) + ', ' + c.stops[s.stop].year + '.' : c.blurb : l ? 'There are still many dark drawers in the room under the Bureau.' : 'In the room under the Bureau, thousands of drawers are still dark. Their glass pictures are missing.', go: q ? 'Continue the night' : l ? 'Open the next drawer' : 'Start the Night Shift', state: q ? 'Drawer ' + q.n + ' is open' : l ? lamps(l) : 'New' };
+  }
+  function nextDrawer() { // the first drawer opens at once; after that, you choose how long the night is
+    if (!data.night.lit.length) { openDrawer(); return; }
+    var d = dialog('footed', 'The next drawer'), box = el('fieldset', 'choice', [el('legend', '', 'How long is tonight?')]), row = el('div', 'opts'), note = el('p', 'small-note'); row.dataset.arrows = '1';
+    function paint() { [].forEach.call(row.children, function (b, i) { var on = MG.shift.LENGTHS[i] === data.night.len; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); note.textContent = { 3: '3 stops and 3 glass pictures.', 4: '4 stops and 4 glass pictures.', 5: '5 stops and 5 glass pictures.' }[data.night.len]; }
+    MG.shift.LENGTHS.forEach(function (n, i) { row.appendChild(btn(['Short', 'Long', 'All night'][i], 'opt', function () { data.night.len = n; save(); paint(); })); }); box.appendChild(row); box.appendChild(note); paint();
+    d.box.appendChild(box); d.box.appendChild(choice('level')); d.box.appendChild(el('p', 'small-note', 'In the Night Shift, the puzzles are smaller in Relaxed and bigger in Expert.'));
+    d.box.appendChild(el('div', 'row foot', [btn('Open the drawer', 'main', function () { d.close(true); openDrawer(); }, 'page'), btn('Not now', 'quiet', function () { d.close(); })]));
+  }
+  function openDrawer() {
+    var q = MG.shift.next(data, null, MG.options.level.indexOf(S().level)); if (!q) { tell('No drawer could be opened. Please try again.'); return; }
+    data.night.now = q; data.cases.night = MG.freshCase(); data.cases.night.started = true; choose('night'); go('brief');
+  }
+  // ---------- ranks: a badge, and a letter from the Magpie for each ----------
+  function letter(n, isNew) {
+    var r = MG.shiftWords.ranks[n - 1], d = dialog('clue', isNew ? 'You have a new rank' : 'Letter ' + n);
+    d.box.appendChild(el('div', 'clue-two', [el('div', 'clue-pic badge-pic', pic('night-badge:' + n)), el('div', 'clue-text', [el('h3', 'rank-name', r[1]), el('p', 'small-note', r[0] + ' glass pictures are back in their drawers.'), isNew ? el('p', '', 'There is a letter on your desk. Nobody saw who brought it.') : null, el('div', 'rank-letter', paras(r[2]).concat(el('p', 'sig', 'The Magpie')))])]));
+    d.box.appendChild(el('div', 'row foot', [readButton(function () { return [r[1]].concat(r[2], 'The Magpie'); }), btn('Close', 'main', function () { d.close(); })]));
+  }
+  function letters() {
+    var r = MG.shift.rank(data.night.lit), d = dialog('wide footed', 'Ranks and letters'), list = el('div', 'ranks'); list.dataset.arrows = '1';
+    d.box.appendChild(el('p', '', 'You have brought back ' + r.pics + (r.pics === 1 ? ' picture' : ' pictures') + ', and seen ' + MG.shift.stories(data) + ' of ' + MG.shift.ids.length + ' true moments.' + (r.next ? ' ' + r.next + ' more to the next rank.' : ' You have the highest rank. The drawers go on.')));
+    MG.shiftWords.ranks.forEach(function (q, i) { var has = i < r.n, b = has ? btn('', 'rank', function () { letter(i + 1); }, 'page') : el('div', 'rank none'); b.appendChild(pic('night-badge:' + (has ? i + 1 : 0))); b.appendChild(el('span', '', [el('b', '', has ? q[1] : 'Rank ' + (i + 1)), el('small', '', has ? 'Read the letter' : q[0] + ' pictures')])); list.appendChild(b); });
+    d.box.appendChild(list); d.box.appendChild(el('div', 'row foot', [btn('Close', 'main', function () { d.close(); })]));
   }
 
   function lastFront() { var F = MG.last.front; return data.final.started ? F.during : data.final.done ? F.after : F.before; }
@@ -6963,14 +7687,14 @@ window.MG.last = {
 
   // ---------- title ----------
   SCREEN.title = function (root) {
-    st = data.cases[kase.id] || null;
-    var on = st && st.started && !st.done, logo = el('div', 'logo'), h = heading('', 'logo-h'), menu, won = data.museum[kase.id], end = data.now === 'final' && MG.last.isOpen(data) && lastFront();
+    if (data.now === 'night') choose('night'); else st = data.cases[kase.id] || null;
+    var nf = data.now === 'night' && nightFront(), on = st && st.started && !st.done, logo = el('div', 'logo'), h = heading('', 'logo-h'), menu, won = data.museum[kase.id], end = data.now === 'final' && MG.last.isOpen(data) && lastFront();
     logo.innerHTML = A.svg(A.logo(), 700, 310, '', 'On the Trail of the Magpie').replace('xMidYMid slice', 'xMinYMid meet'); h.appendChild(logo);
     menu = el('div', 'menu', [
-      end ? el('div', 'case-now', [feathers(), el('div', '', [el('p', 'case-line', end.line), el('p', 'case-title', end.title), el('p', 'where', end.text)])]) : el('div', 'case-now', [pic(kase.museum.art, 'case-pic'), el('div', '', [
+      nf ? el('div', 'case-now', [pic('night-box:' + nf.n, 'case-pic'), el('div', '', [el('p', 'case-line', nf.line), el('p', 'case-title', nf.title), el('p', 'where', nf.text)])]) : end ? el('div', 'case-now', [feathers(), el('div', '', [el('p', 'case-line', end.line), el('p', 'case-title', end.title), el('p', 'where', end.text)])]) : el('div', 'case-now', [pic(kase.museum.art, 'case-pic'), el('div', '', [
         el('p', 'case-line', 'Case ' + kase.number + (won ? ' · solved' : '')), el('p', 'case-title', kase.title),
         el('p', 'where', on ? 'You are at stop ' + (st.stop + 1) + ' of ' + kase.stops.length + ': ' + full(placeOf(stopNow())) + ', ' + stopNow().year + '.' : kase.blurb)])]),
-      el('div', 'row', [end ? btn(end.go, 'main', function () { MG.last.start(); }, 'page') : on ? btn('Continue the case', 'main', function () { show(st.screen); }) : btn(st && st.done ? 'Play the case again' : 'Start the case', 'main', begin)]),
+      el('div', 'row', [nf ? btn(nf.go, 'main', function () { if (data.night.now) show(st ? st.screen : 'brief'); else nextDrawer(); }, 'page') : end ? btn(end.go, 'main', function () { MG.last.start(); }, 'page') : on ? btn('Continue the case', 'main', function () { show(st.screen); }) : btn(st && st.done ? 'Play the case again' : 'Start the case', 'main', begin), nf && data.night.lit.length ? btn('The wall of drawers', '', function () { show('wall'); }, 'page') : !nf && MG.shift.isOpen(data) ? btn('The Night Shift', 'gold', function () { choose('night'); save(); show('title'); }, 'page') : null]),
       el('div', 'menu-row', [MG.cases.length > 1 ? btn('Choose a case', '', caseList, 'page') : null, btn('My museum', '', function () { show('museum'); }), btn('How to play', '', howTo), btn('Settings', '', settings)])
     ]);
     menu.dataset.arrows = '1';
@@ -7001,7 +7725,7 @@ window.MG.last = {
   SCREEN.brief = function (root) {
     var n = st.step, b = kase.briefing[n], last = n === kase.briefing.length - 1, more = moreBox(b.more), left, text;
     left = b.card ? magpieCard(b.card) : b.who ? face(b.who, b.name) : pic(b.art, 'frame');
-    text = el('div', 'panel', [heading(b.title || b.name), el('div', '', paras(b.text)), more && more.body, el('div', 'row', [readButton(function () { return [b.title || b.name].concat(b.card || [], b.text.map(fill), more && more.open() ? b.more : []); }), more && more.button])]);
+    text = el('div', 'panel', [heading(b.title || b.name), el('div', '', paras(b.text)), more && more.body, el('div', 'row', [readButton(function () { return [b.title || b.name].concat(b.card || [], b.text, more && more.open() ? b.more : []); }), more && more.button])]);
     root.appendChild(pic('bureau', 'cover dim'));
     root.appendChild(el('div', 'two', [el('div', 'left', left), el('div', 'right', [text, el('div', 'row end', [el('span', 'count', (n + 1) + ' of ' + kase.briefing.length), n ? btn('Back', '', function () { go('brief', n - 1); }, 'page') : btn('Start page', '', function () { show('title'); }), btn(last ? 'Take the 11:59' : 'Next', 'main', function () { if (last) arrive(); else go('brief', n + 1); }, last ? 'whistle' : 'page')])])]));
   };
@@ -7037,7 +7761,7 @@ window.MG.last = {
     var R = scene.querySelector('.pic').getBoundingClientRect(), shade = el('div', 'shade'), name = el('div', 'thing-name'), drawn = scene.querySelector('.pic svg'), places = [];
     name.setAttribute('aria-hidden', 'true'); scene.appendChild(shade); scene.dataset.arrows = '1';
     s.items.forEach(function (it, i) {
-      var got = st.found[st.stop + '.' + it.id], parts = [].slice.call(drawn.querySelectorAll('[data-hot="' + it.id + '"]')), lit = null, boxes, main, x, y;
+      var got = st.found[st.stop + '.' + it.id], front = (it.front || []).map(function (id) { return drawn.querySelector('[data-hot="' + id + '"]'); }).filter(Boolean), parts = [].slice.call(drawn.querySelectorAll('[data-hot="' + it.id + '"]')), lit = null, boxes, main, x, y;
       boxes = parts.map(function (g) {
         var b = g.getBoundingClientRect(), a = (b.left - R.left) / R.width * 100, t = (b.top - R.top) / R.height * 100, r = (b.right - R.left) / R.width * 100, d = (b.bottom - R.top) / R.height * 100, q = (g.dataset.clip || '').match(/-?[\d.]+/g), xs, ys;
         if (q) { xs = q.filter(function (v, n) { return !(n % 2); }).map(function (v) { return v / 16; }); ys = q.filter(function (v, n) { return n % 2; }).map(function (v) { return v / 9; }); a = Math.max(a, Math.min.apply(null, xs)); r = Math.min(r, Math.max.apply(null, xs)); t = Math.max(t, Math.min.apply(null, ys)); d = Math.min(d, Math.max.apply(null, ys)); }
@@ -7046,7 +7770,7 @@ window.MG.last = {
       if (it.spot && !parts.length) boxes = [{ x: it.spot[0] - 3, y: it.spot[1] - 5, w: 6, h: 10 }];
       boxes.forEach(function (b) { var w = Math.max(5, b.w), h = Math.max(9, b.h); b.x = Math.max(0, Math.min(100 - w, b.x - (w - b.w) / 2)); b.y = Math.max(0, Math.min(100 - h, b.y - (h - b.h) / 2)); b.w = w; b.h = h; }); // never smaller than a finger
       main = boxes.reduce(function (m, b) { return b.w * b.h > m.w * m.h ? b : m; }); x = main.x + main.w / 2; y = main.y + main.h / 2;
-      if (parts.length) { lit = el('div', 'lit'); lit.innerHTML = A.svg(parts.map(function (g, n) { var id = 'clip-' + it.id + n; return g.dataset.clip ? '<clipPath id="' + id + '"><path d="' + g.dataset.clip + '"/></clipPath><g clip-path="url(#' + id + ')">' + g.innerHTML + '</g>' : g.innerHTML; }).join(''), 1600, 900, '', ''); [].forEach.call(lit.querySelectorAll('radialGradient'), function (r) { [].forEach.call(lit.querySelectorAll('[fill="url(#' + r.id + ')"]'), function (q) { q.remove(); }); }); /* soft light has no edge to light up */ var fade = parts[0].dataset.fade; if (fade) { fade = fade.split(' '); lit.style.webkitMaskImage = lit.style.maskImage = 'linear-gradient(#000 ' + fade[0] + '%, #0000 ' + fade[1] + '%)'; } scene.appendChild(lit); }
+      if (parts.length) { lit = el('div', 'lit'); lit.innerHTML = A.svg(parts.map(function (g, n) { var id = 'clip-' + it.id + n; return g.dataset.clip ? '<clipPath id="' + id + '"><path d="' + g.dataset.clip + '"/></clipPath><g clip-path="url(#' + id + ')">' + g.innerHTML + '</g>' : g.innerHTML; }).join('') + front.map(function (g) { return g.innerHTML; }).join(''), 1600, 900, '', ''); [].forEach.call(lit.querySelectorAll('radialGradient'), function (r) { [].forEach.call(lit.querySelectorAll('[fill="url(#' + r.id + ')"]'), function (q) { q.remove(); }); }); /* soft light has no edge to light up */ var fade = parts[0].dataset.fade; if (fade) { fade = fade.split(' '); lit.style.webkitMaskImage = lit.style.maskImage = 'linear-gradient(#000 ' + fade[0] + '%, #0000 ' + fade[1] + '%)'; } scene.appendChild(lit); }
       function on() {
         shade.style.setProperty('--x', x + '%'); shade.style.setProperty('--y', y + '%'); name.textContent = (got ? '✓ ' : '') + it.label;
         var top = Math.min.apply(null, boxes.filter(function (q) { return q.x < x && q.x + q.w > x; }).map(function (q) { return q.y; })), up = top > 13, mid = Math.max(14, Math.min(86, x)); name.style.left = mid + '%'; name.style.top = (up ? top - 1.5 : Math.min(88, main.y + main.h + 1.5)) + '%'; name.classList.toggle('below', !up);
@@ -7222,7 +7946,9 @@ window.MG.last = {
       if (been || (st.place !== q.right.place && !kase.places[st.place].card)) { // Expert shows later stops too: they are answered without giving them away
         status.textContent = been ? (q.next.again || {})[st.place] || 'You have already been to ' + kase.places[st.place].name + '. The thief has left. Choose another place.' : 'Nobody in ' + kase.places[st.place].name + ' has seen the thief. Read the PLACE clue again, and choose another place.'; status.classList.add('nudge'); say(status.textContent); MG.sound.play('soft'); return; }
       var wrongPlace = st.place !== q.right.place, k = wrongPlace ? st.place : String(st.year);
-      st.tried[i + ':' + k] = true; data.cards[kase.id + ':' + (wrongPlace ? k : q.right.place + ':' + k)] = true; save();
+      st.tried[i + ':' + k] = true;
+      if (kase.night && !wrongPlace) { save(); var b = line.querySelector('[data-year="' + k + '"]'); b.classList.add('tried'); b.querySelector('span').textContent = '✓ ' + k; b.setAttribute('aria-label', k + ', already tried'); st.year = 0; paint(); status.textContent = q.next.years[k].only; status.classList.add('nudge'); say(status.textContent); MG.sound.play('soft'); return; }
+      data.cards[kase.night ? kase.places[k].from : kase.id + ':' + (wrongPlace ? k : q.right.place + ':' + k)] = true; save();
       postcard(wrongPlace ? kase.places[k].card : q.next.years[k], kase.places[st.place], wrongPlace ? kase.places[k].card.year : st.year, wrongPlace);
     }, 'page');
     // the clues that matter now
@@ -7255,7 +7981,7 @@ window.MG.last = {
     root.appendChild(night('train')); root.appendChild(el('div', 'ticket', [el('div', 'stub', [mark(), el('span', '', 'The train at'), el('b', '', '11:59'), el('span', 'stub-no', 'Stop ' + (st.stop + 1))]), el('div', 'ticket-main', [
       el('p', 'small-note', 'The right place, and the right year. All aboard the 11:59!'),
       el('div', 'trip', [el('div', 'trip-end', [el('span', 'trip-k', 'From'), el('b', '', from.name), el('span', '', from.land + ', ' + was.year)]), el('div', 'trip-line', [el('i'), el('span', '', far ? years + (years === 1 ? ' year ' : ' years ') + (far < 0 ? 'back' : 'ahead') : 'the same year'), el('i')]), el('div', 'trip-end to', [el('span', 'trip-k', 'To'), heading(p.name + ', ' + s.year), el('span', '', p.land)])]),
-      el('div', 'ticket-foot', [dial, btn('Get off the train', 'main', arrive, 'page')])])]));
+      el('div', 'ticket-foot', [dial, btn(kase.night ? 'Open the door' : 'Get off the train', 'main', arrive, 'page')])])]));
   };
 
   // ---------- suspects ----------
@@ -7276,7 +8002,7 @@ window.MG.last = {
   function thiefLine() { var k = known(), ks = Object.keys(kase.traits); return el('dl', 'thief', [].concat.apply([], ks.map(function (t) { var box = el('div', k[t] ? '' : 'unknown', [el('dt', '', kase.traits[t]), el('dd', '', k[t] || 'not known yet')]); if (TRAIT[t]) box.dataset.i = TRAIT[t]; return [box]; }))); }
   SCREEN.suspects = function (root) {
     root.appendChild(topBar('Name the suspect'));
-    var body = el('div', 'page', [heading('Who is the thief?', 'place-h'), el('p', '', 'This is what you know about the thief. Find the one helper who fits all four.'), thiefLine()]);
+    var body = el('div', 'page', [heading(kase.night ? 'Who has the pictures?' : 'Who is the thief?', 'place-h'), el('p', '', kase.night ? 'This is what you know. Find the one helper who fits all four.' : 'This is what you know about the thief. Find the one helper who fits all four.'), thiefLine()]);
     lineUp(body, function (s, k) {
       var bad = Object.keys(k).filter(function (t) { return k[t] !== s.traits[t]; });
       if (!bad.length) { MG.sound.play('solved'); go('ending'); return; }
@@ -7291,9 +8017,31 @@ window.MG.last = {
   // ---------- the ending ----------
   SCREEN.ending = function (root) {
     var n = st.step, e = kase.ending[n], last = n === kase.ending.length - 1;
-    root.appendChild(pic(e.art, 'cover')); root.appendChild(el('div', 'caption', [heading(e.title), el('div', '', paras(e.text)), el('div', 'row', [readButton(function () { return [e.title].concat(e.text); }), n ? btn('Back', '', function () { go('ending', n - 1); }, 'page') : null, btn(last ? kase.museum.take : 'Next', 'main', function () { if (!last) { go('ending', n + 1); return; } st.done = true; st.screen = 'done'; data.museum[kase.id] = true; if (!data.final.done && MG.last.isOpen(data)) data.now = 'final'; save(); MG.sound.play('solved'); show('museum'); }, 'page')])]));
+    root.appendChild(pic(e.art, 'cover')); root.appendChild(el('div', 'caption' + (kase.night && last ? ' low' : ''), [heading(e.title), el('div', '', paras(e.text)), el('div', 'row', [readButton(function () { return [e.title].concat(e.text); }), n ? btn('Back', '', function () { go('ending', n - 1); }, 'page') : null, btn(last ? kase.museum.take : 'Next', 'main', function () { if (!last) { go('ending', n + 1); return; } if (kase.night) { kase.stops.forEach(function (s) { data.cards[kase.places[s.place].from] = true; }); MG.shift.done(data); delete data.cases.night; st = null; save(); MG.sound.play('solved'); fresh = true; show('wall'); return; } st.done = true; st.screen = 'done'; data.museum[kase.id] = true; if (!data.final.done && MG.last.isOpen(data)) data.now = 'final'; save(); MG.sound.play('solved'); show('museum'); }, 'page')])]));
   };
   SCREEN.done = function () { show('museum'); };
+
+  // ---------- the wall of drawers: every solved trail is a light ----------
+  var fresh = false, room = -1; // the drawer that got its light a moment ago; which room is open
+  SCREEN.wall = function (root) {
+    var lit = data.night.lit, N = MG.shift.ROOM, last = lit[lit.length - 1], rooms = lit.length ? Math.floor((lit.length - 1) / N) + 1 : 1, now = fresh, grid = el('div', 'wall'), i, got = {}, tabs = el('div', 'tabs rooms'), here; fresh = false; if (room < 0 || room >= rooms || now) room = rooms - 1;
+    lit.forEach(function (q) { got[q.n] = q; }); here = lit.filter(function (q) { return Math.floor((q.n - MG.shift.FIRST) / N) === room; }).length; grid.dataset.arrows = '1';
+    root.appendChild(el('header', 'bar', [el('div', 'bar-title', [mark(), 'The wall of drawers']), el('nav', '', [btn('Settings', 'quiet', settings), btn('Start page', 'quiet', function () { show('title'); })])]));
+    for (i = 0; i < N; i++) (function (n) {
+      var q = got[n], b; if (!q) { grid.appendChild(el('div', 'box', [el('b', '', String(n)), el('i')])); return; }
+      b = btn('', 'box lit-box' + (now && q === last ? ' just' : ''), function () { pictures(q); }, 'page'); b.setAttribute('aria-label', 'Drawer ' + n + ': ' + q.m.map(function (id) { return MG.shift.card(id).name; }).join(', ')); b.appendChild(el('span', 'glass of' + q.m.length, q.m.map(function (id) { return pic(MG.shift.card(id).card.art); }))); b.appendChild(el('b', '', String(n))); grid.appendChild(b);
+    })(MG.shift.FIRST + room * N + i);
+    if (rooms > 1) for (i = 0; i < rooms; i++) (function (k) { var b = btn('Room ' + (k + 1), 'tab' + (k === room ? ' on' : ''), function () { room = k; show('wall'); }, 'page'); b.setAttribute('aria-pressed', String(k === room)); tabs.appendChild(b); })(i);
+    var rk = MG.shift.rank(lit), side = el('div', 'rank-now', [pic('night-badge:' + rk.n), el('div', '', [el('b', '', rk.name), el('small', '', rk.next ? rk.next + (rk.next === 1 ? ' more picture' : ' more pictures') + ' to the next rank' : 'The highest rank'), btn('Ranks and letters', '', letters, 'page')])]);
+    root.appendChild(el('div', 'wall-page', [rooms > 1 ? tabs : null, el('div', 'wall-head', [el('div', '', [heading(now ? 'Drawer ' + last.n + ' has a light' : lit.length ? 'Room ' + (room + 1) : 'It is still dark here', 'place-h'), el('p', '', here + ' of ' + N + ' drawers in this room ' + (here === 1 ? 'has' : 'have') + ' a light. ' + (lit.length ? 'Choose a bright drawer to see its pictures again.' : 'Each trail of the Night Shift gives a light to one drawer.'))]), side, btn(data.night.now ? 'Continue the night' : lit.length ? 'Open the next drawer' : 'Start the Night Shift', 'main', function () { if (data.night.now) { choose('night'); show(st ? st.screen : 'brief'); } else nextDrawer(); }, 'page')]), grid]));
+    if (now && rk.n > data.night.rank) { data.night.rank = rk.n; save(); setTimeout(function () { if (document.body.dataset.screen === 'wall' && !dialogs.length) letter(rk.n, true); }, S().motion === 'still' ? 0 : 2200); }
+  };
+  function pictures(q) { // the true stories of one drawer
+    var d = dialog('wide footed', 'Drawer ' + q.n), who = MG.shiftWords.helpers.filter(function (h) { return h.id === q.w; })[0], row = el('div', 'three of' + q.m.length); row.dataset.arrows = '1';
+    d.box.appendChild(el('p', '', who.name + ' had these ' + q.m.length + ' pictures. Choose one to read its story.'));
+    q.m.forEach(function (id) { var c = MG.shift.card(id), b = btn('', 'mini', function () { postcard(c.card, c.place, c.year, false, true); }, 'page'); b.appendChild(pic('night-slide:' + id)); b.appendChild(el('span', '', c.place.name + ', ' + c.year)); row.appendChild(b); });
+    d.box.appendChild(row); d.box.appendChild(el('div', 'row foot', [btn('Close', 'main', function () { d.close(); })]));
+  }
 
   // ---------- the final case (js/final.js) ----------
   SCREEN.final = MG.last.screen({ el: el, btn: btn, pic: pic, face: face, night: night, mark: mark, magpieCard: magpieCard, heading: heading, paras: paras, moreBox: moreBox, readButton: readButton, say: say, below: below, settings: function () { settings(); }, show: show, save: save, S: S, data: function () { return data; } });
@@ -7311,12 +8059,12 @@ window.MG.last = {
   };
   var wish = null; // which room to open: the badge has a room of its own when it lies in the museum
   SCREEN.museum = function (root) {
-    var sign = MG.last.mark(data), badge = sign && sign.tab && (wish === 'badge' || !wish && data.now === 'final') ? sign : null; wish = null;
+    if (kase.night) kase = MG.cases[0]; var sign = MG.last.mark(data), badge = sign && sign.tab && (wish === 'badge' || !wish && data.now === 'final') ? sign : null; wish = null;
     var won = data.museum[kase.id], m = kase.museum, page = 0, body = el('div', 'panel ex-text'), tabs = el('div', 'tabs'), hall = el('div', 'hall'), more = el('div', 'page shelf'), cards = MG.cardList().filter(function (c) { return c.kase === kase.id; }), all = won && data.allCards[kase.id], rooms = el('div', 'tabs rooms'), got = cards.filter(function (c) { return data.cards[c.key]; }).length, grid = el('div', 'cards');
     root.appendChild(el('header', 'bar', [el('div', 'bar-title', [mark(), 'My museum']), el('nav', '', [btn('Settings', 'quiet', settings), btn('Start page', 'quiet', function () { show('title'); })])]));
     if (MG.cases.length > 1) { // one room for each case
-      rooms.dataset.arrows = '1'; MG.cases.forEach(function (c) { var b = btn((data.museum[c.id] ? '✓ ' : '') + 'Case ' + c.number + ': ' + c.title, 'tab' + (c === kase ? ' on' : ''), function () { var was = data.now; choose(c.id); if (was === 'final') data.now = was; wish = 'case'; save(); show('museum'); }, 'page'); b.setAttribute('aria-pressed', String(c === kase && !badge)); if (badge) b.classList.remove('on'); rooms.appendChild(b); });
-      if (sign && sign.tab) { var sb = btn(sign.tab, 'tab' + (badge ? ' on' : ''), function () { wish = 'badge'; show('museum'); }, 'page'); sb.dataset.room = 'badge'; sb.setAttribute('aria-pressed', String(!!badge)); rooms.appendChild(sb); } hall.appendChild(rooms);
+      rooms.dataset.arrows = '1'; MG.cases.forEach(function (c) { var b = btn((data.museum[c.id] ? '✓ ' : '') + 'Case ' + c.number + ': ' + c.title, 'tab' + (c === kase ? ' on' : ''), function () { var was = data.now; choose(c.id); if (was === 'final' || was === 'night') data.now = was; wish = 'case'; save(); show('museum'); }, 'page'); b.setAttribute('aria-pressed', String(c === kase && !badge)); if (badge) b.classList.remove('on'); rooms.appendChild(b); });
+      if (sign && sign.tab) { var sb = btn(sign.tab, 'tab' + (badge ? ' on' : ''), function () { wish = 'badge'; show('museum'); }, 'page'); sb.dataset.room = 'badge'; sb.setAttribute('aria-pressed', String(!!badge)); rooms.appendChild(sb); } if (data.night.lit.length) rooms.appendChild(btn('The wall of drawers', 'tab', function () { show('wall'); }, 'page')); hall.appendChild(rooms);
     }
     if (badge) hall.appendChild(heading(badge.name, 'place-h')), hall.appendChild(el('div', 'exhibit won', [el('div', 'ex-pic', [pic(badge.art, 'frame', badge.name), el('p', 'small-note', badge.where)]), el('div', 'ex-side', el('div', 'panel ex-text', paras(badge.text).concat(el('div', 'row', readButton(function () { return [badge.name].concat(badge.text); })))))]));
     else if (won) {
@@ -7349,7 +8097,7 @@ window.MG.last = {
 
   // ---------- notebook ----------
   function notebook() {
-    var d = dialog('wide book', 'Notebook'), tabs = el('div', 'tabs'), body = el('div', 'nb'), views = ['Clues', 'Suspects', 'From the Magpie'], n = 0;
+    var d = dialog('wide book', 'Notebook'), tabs = el('div', 'tabs'), body = el('div', 'nb'), views = kase.night ? ['Clues', 'Suspects'] : ['Clues', 'Suspects', 'From the Magpie'], n = 0;
     function paint() {
       body.textContent = ''; [].forEach.call(tabs.children, function (b, i) { b.classList.toggle('on', i === n); b.setAttribute('aria-pressed', String(i === n)); });
       body.className = 'nb' + (n ? ' nb-thieves' : '');
@@ -7362,9 +8110,9 @@ window.MG.last = {
       if (n) { body.appendChild(thiefLine()); lineUp(body, null); return; }
       var k = known(), leftPage = el('div', 'nb-page'), rightPage = el('div', 'nb-page'), names = Object.keys(kase.traits), all = 0;
       kase.stops.forEach(function (s, i) { all += s.items.filter(function (x) { return st.found[i + '.' + x.id]; }).length; });
-      leftPage.appendChild(el('p', 'nb-case', 'Case ' + kase.number)); leftPage.appendChild(el('h3', 'nb-h', kase.title));
-      leftPage.appendChild(el('p', 'riddle', [el('b', '', 'The riddle: '), kase.riddle]));
-      leftPage.appendChild(el('h3', 'nb-h', 'What I know about the thief'));
+      leftPage.appendChild(el('p', 'nb-case', kase.night ? 'The Night Shift' : 'Case ' + kase.number)); leftPage.appendChild(el('h3', 'nb-h', kase.title));
+      leftPage.appendChild(el('p', 'riddle', [el('b', '', kase.night ? 'The pictures: ' : 'The riddle: '), kase.riddle]));
+      leftPage.appendChild(el('h3', 'nb-h', kase.night ? 'What I know about the helper' : 'What I know about the thief'));
       leftPage.appendChild(el('dl', 'nb-thief', names.map(function (t) { return el('div', '', [el('dt', '', kase.traits[t]), el('dd', k[t] ? '' : 'blank', k[t] || 'not known yet')]); })));
       leftPage.appendChild(el('h3', 'nb-h', 'The trail so far'));
       leftPage.appendChild(el('ol', 'nb-trail', kase.stops.slice(0, st.stop + 1).map(function (s) { return el('li', '', placeOf(s).name + ', ' + s.year); })));
@@ -7403,9 +8151,9 @@ window.MG.last = {
     ['level', 'hints', 'pins', 'text', 'motion', 'music', 'sfx', 'places', 'volume'].forEach(function (k) { grid.appendChild(choice(k)); });
     if (MG.voice.can()) {
       grid.appendChild(choice('read')); grid.appendChild(choice('speed'));
-      var sel = el('select', 'field'), lab = el('fieldset', 'choice', [el('legend', '', 'Voice'), sel]); sel.setAttribute('aria-label', 'Voice'); sel.appendChild(new Option('Choose for me', ''));
+      var sel = el('select', 'field'), lab = el('fieldset', 'choice', [el('legend', '', 'Voice'), sel]); sel.setAttribute('aria-label', 'Voice'); if (MG.voice.recorded()) sel.appendChild(new Option('The old-timer', '')); if (MG.voice.voices().length || !MG.voice.recorded()) sel.appendChild(new Option(MG.voice.recorded() ? 'A voice of this computer' : 'Choose for me', MG.voice.recorded() ? MG.voice.COMPUTER : ''));
       MG.voice.voices().forEach(function (v) { sel.appendChild(new Option(v.name.replace(/^Microsoft | - .*$/g, ''), v.name)); }); sel.value = S().voice; if (sel.selectedIndex < 0) sel.value = '';
-      sel.addEventListener('change', function () { S().voice = sel.value; save(); MG.voice.read(['Hello. This is my voice.']); }); grid.appendChild(lab);
+      sel.addEventListener('change', function () { S().voice = sel.value; save(); MG.voice.read(['Hello. This is my voice.']); }); grid.appendChild(lab); if (MG.voice.recorded()) lab.appendChild(el('p', 'small-note', MG.web.on && !MG.web.voiceHere() ? 'The old-timer is on his way to this computer. It takes a few minutes, one time only.' : 'The old-timer is a voice made with a computer program.'));
     } else grid.appendChild(el('fieldset', 'choice', [el('legend', '', 'Reading aloud'), el('p', 'small-note', 'This browser has no voices that work without the internet.')]));
     if (document.fullscreenEnabled) grid.appendChild(el('fieldset', 'choice', [el('legend', '', 'Full screen'), el('div', 'opts', btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', 'opt full', fullScreen))]));
     file.type = 'file'; file.accept = '.magpie,.json,application/json'; file.hidden = true;
@@ -7435,7 +8183,7 @@ window.MG.last = {
   function place(s) { // where a saved game is, in one line
     var won = MG.cases.filter(function (c) { return s.museum[c.id]; }).length, c = caseBy(s.now), x = c && s.cases[c.id];
     if (!c || !x || !x.started || x.done) c = MG.cases.filter(function (y) { var z = s.cases[y.id]; return z && z.started && !z.done; })[0]; x = c && s.cases[c.id];
-    return (won === 1 ? '1 case is solved.' : (won || 'No') + ' cases are solved.') + (x ? ' Case ' + c.number + ' is at stop ' + (x.stop + 1) + ' of ' + c.stops.length + '.' : '');
+    return (won === 1 ? '1 case is solved.' : (won || 'No') + ' cases are solved.') + (s.night.lit.length ? ' ' + lamps(s.night.lit.length) + '.' : '') + (x ? ' Case ' + c.number + ' is at stop ' + (x.stop + 1) + ' of ' + c.stops.length + '.' : '');
   }
 
   // ---------- how to play ----------
@@ -7447,6 +8195,7 @@ window.MG.last = {
       ['Name the suspect', 'At each stop you learn one thing about the thief. At the end, find the helper who fits all four.'],
       ['Fill your museum', 'The treasure goes into your museum, with the true story behind it.'],
       ['The last drawer', 'One drawer is still closed. It opens when all the cases are solved.']];
+    if (MG.shift.isOpen(data)) steps.push(['The Night Shift', 'Trails without end, short or long. Glass pictures are missing from a drawer. Each trail that you finish gives the drawer a light, and the pictures bring you new ranks.']);
     d.box.appendChild(el('ol', 'how', steps.map(function (s) { return el('li', '', [el('b', '', s[0]), el('p', '', s[1])]); })));
     d.box.appendChild(el('p', '', 'There is no clock and no score. The game saves by itself. The history is true; the Magpie, her helpers and the people you talk to are invented.'));
     d.box.appendChild(el('p', 'small-note', 'With the keyboard: Tab or the arrow keys move, Enter chooses, Escape closes.'));
@@ -7471,7 +8220,7 @@ window.MG.last = {
   data = MG.save.load(); pickCase(); apply(); MG.sound.init(); show('title'); MG.web.init(kit);
   var hadVoice = MG.voice.can(); MG.voicesReady = function () { if (!hadVoice && MG.voice.can()) { hadVoice = true; if (!dialogs.length) show(document.body.dataset.screen); } };
   addEventListener('pagehide', save);
-  MG.game = { show: show, data: function () { return data; }, state: function () { return st; }, kase: function () { return kase; }, choose: choose }; // for tools/play.mjs
+  MG.game = { show: show, data: function () { return data; }, state: function () { return st; }, kase: function () { return kase; }, choose: choose, save: save }; // for tools/play.mjs
 })();
 </script>
 </body>

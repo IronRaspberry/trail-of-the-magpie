@@ -7,6 +7,7 @@
 <title>On the Trail of the Magpie</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#1b3155">
 <style>
 /* On the Trail of the Magpie. Made for 1366 x 768 and up; works down to small windows by scrolling the text, never the picture. */
@@ -105,7 +106,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 
 /* dialogs */
 .backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(8, 14, 30, .66); padding: 12px; }
-.dialog { width: min(1080px, 100%); max-height: calc(100vh - 24px); overflow: auto; border-radius: 8px; padding: 0 1.6rem; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
+.dialog { width: min(1080px, 100%); max-height: calc(100dvh - 24px); overflow: auto; border-radius: 8px; padding: 0 1.6rem; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
 .dialog.small { width: min(600px, 100%); padding-bottom: 1.2rem; } .dialog.wide { width: min(1120px, 100%); } .dialog > h2 { position: sticky; top: 0; z-index: 3; flex: none; margin: 0 -1.6rem 1rem; padding: .62rem 1.6rem .6rem; color: var(--cream); background: linear-gradient(#1f3860, #142541); border-bottom: 3px solid var(--gold); }
 .dialog.clue, .dialog.card { display: flex; flex-direction: column; } .clue-two { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(230px, 41%) minmax(0, 1fr); gap: 1.6rem; overflow: auto; margin: -1rem -1.6rem 0; padding-right: 1.6rem; } .clue-text { padding: 1.1rem 0 1rem; }
 /* the picture side of a clue: portraits hang on a wall, papers lie on a desk */
@@ -145,7 +146,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 .torn { display: grid; gap: 9px; width: min(100%, 60vh); margin: 0 auto; } .torn.whole { gap: 0; } .piece { padding: 0; border: 0; border-radius: 3px; background: none; box-shadow: 0 4px 9px rgba(0, 0, 0, .5); overflow: hidden; } .piece svg { display: block; width: 100%; } .piece:hover, .piece:active { transform: none; background: none; box-shadow: 0 0 0 4px var(--gold); } .piece.right { box-shadow: 0 0 0 4px #2f9a6c; } .piece.on { box-shadow: 0 0 0 5px var(--gold), 0 0 0 8px var(--ink); } .whole .piece { box-shadow: none; border-radius: 0; } .piece:disabled { opacity: 1; }
 
 /* bigger text on a low screen: less air, so that more of the puzzle is in view */
-@media (max-height: 780px) { :is([data-text=large], [data-text=xlarge]) .puzzling { & h2 { padding-top: .35em; padding-bottom: .35em; } & .clue-text { --pt: .5rem; } & .clue-pic { padding: .5rem .6rem; } & .clue-text p { line-height: 1.35; margin-bottom: .3em; } & .puzzle .reply { min-height: 1.4em; margin: .15rem 0; } & .foot { padding-top: .35rem; padding-bottom: .45rem; } & .look-row { grid-template-columns: 8rem 1fr; gap: .7rem; } & .lens { width: 8rem; } & .pair-card { padding-top: .25em; padding-bottom: .25em; } & .cards-a, & .cards-b { gap: .35rem; } & .finds { gap: .15rem; } & .finds li { padding: .1rem .5rem; } }
+@media (max-height: 780px) and (min-width: 601px) { :is([data-text=large], [data-text=xlarge]) .puzzling { & h2 { padding-top: .35em; padding-bottom: .35em; } & .clue-text { --pt: .5rem; } & .clue-pic { padding: .5rem .6rem; } & .clue-text p { line-height: 1.35; margin-bottom: .3em; } & .puzzle .reply { min-height: 1.4em; margin: .15rem 0; } & .foot { padding-top: .35rem; padding-bottom: .45rem; } & .look-row { grid-template-columns: 8rem 1fr; gap: .7rem; } & .lens { width: 8rem; } & .pair-card { padding-top: .25em; padding-bottom: .25em; } & .cards-a, & .cards-b { gap: .35rem; } & .finds { gap: .15rem; } & .finds li { padding: .1rem .5rem; } }
   :is([data-text=large], [data-text=xlarge]) .wide-puzzle .clue-text { display: grid; grid-template-columns: 1fr 1.35fr; column-gap: 1.6rem; --pt: 0rem; } :is([data-text=large], [data-text=xlarge]) .wide-puzzle .puzzle { border-top: 0; padding-top: 0; } }
 
 /* papers */
@@ -160,6 +161,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 .map-col { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #215f69; } .map-box { container-type: size; display: grid; place-items: center; min-height: 0; position: relative; } .map-box::after { content: ""; position: absolute; inset: 7px; border: 2px solid rgba(230, 171, 60, .6); outline: 1px solid rgba(230, 171, 60, .35); outline-offset: 3px; border-radius: 3px; pointer-events: none; }
 .map { position: relative; width: min(100cqw, 100cqh * 1200 / 575); aspect-ratio: 1200 / 575; box-shadow: none; } .map > svg { width: 100%; height: 100%; display: block; }
 .pins { position: absolute; inset: 0; } .pin { position: absolute; width: 0; height: 0; min-height: 0; padding: 0; border: 0; background: none; } .pin:hover, .pin:focus-visible { box-shadow: none; background: none; outline: none; z-index: 5; } .pin:active { transform: none; box-shadow: none; }
+.place-list { display: none; }
 .pin i { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e0614a, #a93322 75%); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
 .tag { position: absolute; white-space: pre; background: linear-gradient(#263452, #141c30); color: #fff; padding: .2em .55em; border-radius: 5px; box-shadow: 0 2px 6px rgba(5, 10, 24, .45); text-align: left; line-height: 1.15; font-size: min(.84rem, 1.75cqw); } .tag small { display: block; font: 400 .88em/1.15 var(--body); color: #d9d2be; }
 .side-r .tag { left: 14px; top: 0; transform: translateY(-50%); } .side-rb .tag { left: 14px; top: -6px; } .side-rt .tag { left: 14px; bottom: -6px; } .side-l .tag { right: 14px; top: 0; transform: translateY(-50%); text-align: right; } .side-br .tag { left: -8px; top: 14px; } .side-bl .tag { right: -8px; top: 14px; text-align: right; } .side-lb .tag { right: 14px; top: -6px; text-align: right; } .side-lt .tag { right: 14px; bottom: -6px; text-align: right; } .side-tl .tag { right: -12px; bottom: 14px; text-align: right; } .side-t .tag { bottom: 14px; left: 0; transform: translateX(-50%); } .side-b .tag { top: 14px; left: 0; transform: translateX(-50%); }
@@ -205,7 +207,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 .book .tabs { margin: 0 0 0 1.4rem; gap: .5rem; } .book .tab { border-radius: 9px 9px 0 0; border-bottom: 0; box-shadow: none; background: #d9c493; min-height: 40px; } .book .tab.on { background: #fbf4e0; color: var(--ink); border-color: var(--ink); }
 .nb { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-radius: 5px; background: #fbf4e0; box-shadow: 0 10px 24px rgba(20, 6, 0, .5), 5px 5px 0 -1px #e6d8b4, 9px 9px 0 -2px #cdbd95; } .nb-thieves { display: block; padding: 1rem 1.2rem 1.3rem; }
 .nb-page { padding: 1rem 1.5rem 1.5rem; background: linear-gradient(90deg, #0000 97%, rgba(90, 60, 20, .2)), repeating-linear-gradient(#0000 0 1.86rem, rgba(70, 110, 140, .17) 1.86rem 1.93rem); } .nb-page + .nb-page { padding-left: 2.6rem; background: radial-gradient(circle at 12px 50%, #3a1d14 5px, #0000 5.6px) 0 0 / 24px 3.86rem repeat-y, linear-gradient(90deg, rgba(90, 60, 20, .24), #0000 4%), linear-gradient(90deg, #0000 2rem, rgba(184, 58, 39, .35) 2rem calc(2rem + 2px), #0000 calc(2rem + 2px)), repeating-linear-gradient(#0000 0 1.86rem, rgba(70, 110, 140, .17) 1.86rem 1.93rem); }
-.nb-h { font-family: "Segoe Print", "Ink Free", var(--head); color: #24406b; font-size: 1.12rem; line-height: 1.4; margin: 1rem 0 .3rem; } .nb-case { color: var(--wine); font: 600 .9rem var(--head); margin: 0; } .nb-case + .nb-h { margin-top: 0; font-size: 1.35rem; } .nb-stop:first-child .nb-h { margin-top: 0; }
+.nb-h { font-family: "Segoe Print", "Ink Free", "Bradley Hand", var(--head); color: #24406b; font-size: 1.12rem; line-height: 1.4; margin: 1rem 0 .3rem; } .nb-case { color: var(--wine); font: 600 .9rem var(--head); margin: 0; } .nb-case + .nb-h { margin-top: 0; font-size: 1.35rem; } .nb-stop:first-child .nb-h { margin-top: 0; }
 .nb-thief { margin: 0; display: grid; gap: .3rem; } .nb-thief div { display: grid; grid-template-columns: 7.4rem 1fr; gap: .6rem; align-items: baseline; } .nb-thief dt { font-size: .92rem; color: var(--soft); } .nb-thief dd { margin: 0; font-weight: 600; } .nb-thief .blank { font-weight: 400; color: #6b6552; border-bottom: 2px dotted #b3a47c; } .nb-trail { margin: 0; padding-left: 1.3rem; } .nb-count { margin: .8rem 0 0; font-size: .9rem; color: var(--soft); }
 .nb-line { display: grid; grid-template-columns: 4.3rem 1fr; gap: .9rem; align-items: start; padding: .5rem 0; } .nb-line + .nb-line { border-top: 1px dashed #cdbd95; } .nb-line p { margin: 0 0 .25rem; } .nb-line .btn { min-height: 36px; font-size: .84rem; color: var(--teal); padding: .25em .7em; }
 .nb-shot { width: 4.3rem; aspect-ratio: 1; border: 4px solid #fff; background: #fff; box-shadow: 0 2px 6px rgba(60, 40, 10, .4); transform: rotate(-2deg); overflow: hidden; } .nb-line:nth-child(odd) .nb-shot { transform: rotate(1.6deg); } .nb-shot svg { width: 100%; height: 100%; display: block; } .nb-shot.paper { background: repeating-linear-gradient(#0000 0 8px, #8b8478 8px 10px) 8px 9px / calc(100% - 16px) calc(100% - 20px) no-repeat, #f3e8cd; }
@@ -236,8 +238,8 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 [data-motion=still] *, [data-motion=still] *::before, [data-motion=still] *::after { animation: none !important; transition: none !important; }
 
 @media (max-height: 720px) and (min-width: 1001px) { .clues { grid-template-columns: 1fr 1fr; } .clue-btn { height: 100%; gap: .5rem; font-size: .92rem; padding: .2em .45em; } .side-scroll { padding: .4rem 1.2rem .4rem; } .side .place-h { font-size: 1.4rem; } .side p { margin-bottom: .32em; line-height: 1.33; } .side-h { margin: .4rem 0 .15rem; } .side .how-look { margin-bottom: .25rem; } .side-foot { padding: .5rem 1.2rem .55rem; } }
-@media (max-height: 720px) { .title-side { padding-top: 3.4vh; gap: 2.4vh; } .logo svg { max-height: 35vh; } [data-text=large] .logo svg { max-height: 29vh; } [data-text=xlarge] .logo svg { max-height: 23vh; } [data-text=xlarge] .menu { width: fit-content; max-width: 60vw; padding: .7rem 1rem .8rem; } [data-text=xlarge] .title-side { width: 62vw; } [data-text=xlarge] .case-pic { display: none; } [data-text=xlarge] .case-now { grid-template-columns: 1fr; } [data-text=xlarge] .menu > .row, [data-text=xlarge] .menu-row { margin-top: .5rem; } }
-@media (max-width: 1000px) { .dialog.puzzling { overflow: auto; } .puzzling .clue-two { grid-template-columns: 1fr; overflow: auto; } .puzzling .clue-text { --pt: 0rem; padding: 0 1.2rem 1rem; } .nb { grid-template-columns: 1fr; } .stop, .mapscreen { grid-template-columns: 1fr; grid-template-rows: minmax(260px, 48%) minmax(0, 1fr); } .two, .clue-two, .exhibit { grid-template-columns: 1fr; } .two .left { max-width: 320px; justify-self: center; } .thief { grid-template-columns: 1fr 1fr; } .bar-stop { display: none; } }
+@media (max-height: 720px) and (min-height: 501px) and (min-width: 601px) { .title-side { padding-top: 3.4vh; gap: 2.4vh; } .logo svg { max-height: 35vh; } [data-text=large] .logo svg { max-height: 29vh; } [data-text=xlarge] .logo svg { max-height: 23vh; } [data-text=xlarge] .menu { width: fit-content; max-width: 60vw; padding: .7rem 1rem .8rem; } [data-text=xlarge] .title-side { width: 62vw; } [data-text=xlarge] .case-pic { display: none; } [data-text=xlarge] .case-now { grid-template-columns: 1fr; } [data-text=xlarge] .menu > .row, [data-text=xlarge] .menu-row { margin-top: .5rem; } }
+@media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) { .dialog.puzzling { overflow: auto; } .puzzling .clue-two { grid-template-columns: 1fr; overflow: auto; } .puzzling .clue-text { --pt: 0rem; padding: 0 1.2rem 1rem; } .nb { grid-template-columns: 1fr; } .stop, .mapscreen { grid-template-columns: 1fr; grid-template-rows: minmax(260px, 48%) minmax(0, 1fr); } .two, .clue-two, .exhibit { grid-template-columns: 1fr; } .two .left { max-width: 320px; justify-self: center; } .thief { grid-template-columns: 1fr 1fr; } .bar-stop { display: none; } }
 
 /* ---------- what the Magpie leaves behind (0.9.0) ---------- */
 .letter { position: absolute; left: 1.6%; top: 2.4%; z-index: 30; display: flex; align-items: center; gap: .4rem; padding: .2em .9em .25em .35em; min-height: 44px; font-size: .95rem; border-color: #0b0e18; background: #fffdf6; transform: rotate(-2deg); } .letter i { width: 34px; height: 36px; flex: none; } .letter i svg { width: 100%; height: 100%; display: block; }
@@ -250,7 +252,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 .nb-magpie { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 2rem; padding: 1.2rem 1.5rem 1.5rem; } .nb-magpie > p { grid-column: 1 / -1; } .nb-left { display: grid; grid-template-columns: 6.6rem 1fr; gap: 1rem; align-items: start; padding: .6rem 0; } .nb-left p { margin: 0 0 .3rem; } .nb-left .nb-h { margin: 0; } .nb-left.her p:not(.small-note) { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
 .nb-keep { border: 4px solid #fff; box-shadow: 0 2px 6px rgba(60, 40, 10, .4); line-height: 0; } .nb-keep svg { width: 100%; display: block; }
 .drawer { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(180px * var(--k)), 1fr)); gap: .8rem; padding: 1rem; border-radius: 6px; background: linear-gradient(#5b3a22, #714a2d 16px, #6a4429); box-shadow: inset 0 6px 14px rgba(20, 8, 0, .6), 0 0 0 5px #8a5d39; margin: .8rem 5px 1.4rem; } .drawer .pic svg { aspect-ratio: 3 / 2; }
-@media (max-width: 1000px) { .nb-magpie { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) { .nb-magpie { grid-template-columns: 1fr; } }
 
 /* the final case: Drawer 1159. The pictures fill the window, the words lie on the right */
 .f-scene { grid-template-columns: minmax(0, 1fr) minmax(380px, min(660px, 46vw)); } .f-scene.f-people { grid-template-columns: minmax(0, 1fr) minmax(380px, min(620px, 46vw)); } .n-ride .stage { bottom: auto; top: 0; transform: translate(-50%, -33.3%); } .f-scene .panel { box-shadow: 0 14px 40px rgba(6, 8, 20, .5); } .last-mark { margin-top: 1rem; font-weight: 600; }
@@ -259,14 +261,14 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 .scene.drawers { isolation: isolate; background: #0a1222; } .lamp-light { mix-blend-mode: lighten; opacity: 0; transition: opacity 1.8s ease-out; } .lamp-light.ink { mix-blend-mode: normal; } .lamp-light.on { opacity: 1; }
 .scene .cards-a { position: absolute; inset: 0; z-index: 3; display: block; pointer-events: none; }
 .on-table, .on-table:hover, .on-table:active, .on-table:focus-visible { position: absolute; pointer-events: auto; width: 10.2%; height: 21%; min-height: 0; padding: 0; transform: translate(-50%, -50%); background: none; border: 0; border-radius: 10px; box-shadow: none; outline: none; cursor: pointer; text-align: center; }
-.on-table > span { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 0); background: var(--paper); color: var(--ink); border: 2px solid var(--line); border-radius: 5px; padding: .16em .5em .2em; font: 600 .82rem/1.12 var(--head); width: min-content; min-width: 104%; } .on-table:nth-child(3) > span { min-width: 5.4rem; } :is([data-text=large], [data-text=xlarge]) .on-table:not(:hover, .on, .hinted, :focus-visible) > span { opacity: 0; } :is([data-text=large], [data-text=xlarge]) .on-table > span { width: max-content; } @media (max-width: 1000px) { .on-table:not(:hover, .on, .hinted, :focus-visible) > span { opacity: 0; } .on-table > span { width: max-content; } } .on-table:hover, .on-table.on, .on-table:focus-visible { z-index: 2; } .side-foot.helping { grid-template-columns: 1fr 1fr; } .helping .reply { grid-column: 1 / -1; margin: 0; min-height: 0; line-height: 1.35; } .helping .reply:empty { display: none; } .helping .btn { padding-inline: .3em; font-size: .9rem; } .s-final .side .puzzle { padding-top: .35rem; } .s-final .side .cards-b { gap: .4rem; } .s-final .side .pair-card { padding-block: .32em; min-height: 2.5rem; } .s-final .side .row { margin-top: .3rem; margin-bottom: .4rem; }
+.on-table > span { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 0); background: var(--paper); color: var(--ink); border: 2px solid var(--line); border-radius: 5px; padding: .16em .5em .2em; font: 600 .82rem/1.12 var(--head); width: min-content; min-width: 104%; } .on-table:nth-child(3) > span { min-width: 5.4rem; } :is([data-text=large], [data-text=xlarge]) .on-table:not(:hover, .on, .hinted, :focus-visible) > span { opacity: 0; } :is([data-text=large], [data-text=xlarge]) .on-table > span { width: max-content; } @media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) { .on-table:not(:hover, .on, .hinted, :focus-visible) > span { opacity: 0; } .on-table > span { width: max-content; } } .on-table:hover, .on-table.on, .on-table:focus-visible { z-index: 2; } .side-foot.helping { grid-template-columns: 1fr 1fr; } .helping .reply { grid-column: 1 / -1; margin: 0; min-height: 0; line-height: 1.35; } .helping .reply:empty { display: none; } .helping .btn { padding-inline: .3em; font-size: .9rem; } .s-final .side .puzzle { padding-top: .35rem; } .s-final .side .cards-b { gap: .4rem; } .s-final .side .pair-card { padding-block: .32em; min-height: 2.5rem; } .s-final .side .row { margin-top: .3rem; margin-bottom: .4rem; }
 .on-table:not(:disabled):hover { box-shadow: 0 0 0 3px rgba(255, 231, 166, .8); } .on-table.on, .on-table:focus-visible, .on-table.hinted { background: none; box-shadow: 0 0 0 4px var(--gold), 0 0 26px 6px rgba(255, 205, 96, .55); } .on-table.right { background: none; opacity: 1; } .on-table.right > span { background: #dfe9d0; border-color: #5c7f45; } .on-table .badge { top: 0; right: 0; }
 .told .on-table > span, .told .on-table .badge { opacity: 0; } .thing.number { z-index: 6; box-shadow: 0 0 0 4px var(--gold), 0 0 26px 8px rgba(255, 215, 120, .65); animation: call 2.4s ease-in-out infinite; } .thing.number:hover, .thing.number:focus-visible { box-shadow: 0 0 0 6px #fff3c4, 0 0 30px 12px rgba(255, 215, 120, .8); } @keyframes call { 50% { opacity: .45; } }
 .f-found { border-top: 2px solid var(--line); padding-top: .6rem; } .f-line { display: grid; grid-template-columns: 4.6rem 1fr; gap: .9rem; align-items: center; margin-bottom: .7rem; } .f-line .face, .two .f-line .face { width: 4.6rem; margin: 0; } .f-line p { margin: 0; }
 .f-asks { display: grid; gap: .5rem; } .f-asks .heard { opacity: .78; } .f-heard { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; } .f-heard .btn { font-size: .86rem; padding: .3em .6em; min-height: 2.1rem; } .f-q { font: 600 1.1rem/1.3 var(--head); color: var(--wine); } .f-ask .side-h { margin-top: .9rem; } .f-answer { min-height: 9.5rem; } .final .face svg { width: 100%; display: block; }
 
 /* a narrow window (half a screen): the map keeps a size that can be read, the buttons stay at the bottom, the notes scroll between them */
-@media (max-width: 1000px) {
+@media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) {
   .mapscreen { display: block; overflow: auto; } .map-col { display: block; } .map-box { height: clamp(min(47.9vw, 330px), calc(100vh - 19rem), 47.9vw); }
   .mapscreen .side { display: block; } .mapscreen .side-scroll { overflow: visible; } .mapscreen .side-foot { position: sticky; bottom: 0; z-index: 3; grid-template-columns: 1fr 1fr; gap: .4rem .8rem; padding: .5rem 1.2rem .6rem; background: #efdfb9; } .mapscreen .side-foot .status { grid-column: 1 / -1; margin: 0; }
   .two .left:has(> .doc.magpie) { max-width: 34rem; }
@@ -317,7 +319,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 
 /* ---------- what you know about the thief: cards with a sign ---------- */
 .thief [data-i] { position: relative; padding-left: 3.5rem; } .thief [data-i]::before { content: ""; position: absolute; left: .9rem; top: 50%; width: 1.9rem; height: 1.9rem; transform: translateY(-50%); background: var(--gold); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; } .thief .unknown[data-i]::before { background: #c9d0da; }
-@media (max-width: 1000px) { .hall::after { display: none; } .bar .btn[data-i]::before { display: none; } }
+@media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) { .hall::after { display: none; } .bar .btn[data-i]::before { display: none; } }
 [data-i=sneeze] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4,9 Q7,5 10,9 Q13,5 16,9 M8,14 H20 M5,18.500 H15 M19,5 V5.200 M21,9 V9.200' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=smell] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='2.200'/%3E%3Cpath d='M12,4.500 Q9,0.500 7.500,4 Q6,7.500 9.500,7.500 Q5.500,10 9,11.500 Q11.500,12 12,9.500 Q12.500,12 15,11.500 Q18.500,10 14.500,7.500 Q18,7.500 16.500,4 Q15,0.500 12,4.500 M12,12 V22 M12,19 Q8,19 7,15.500 M12,17.500 Q16,17.500 17,14' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=skate] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7,3 H13 L13.500,9 Q20,10.500 20,15 H6.500Z'/%3E%3Cpath d='M9,15 V19 M17,15 V19 M4,19 H19 Q22,19 22,16.500' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=lose] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.500,9 Q8.500,4.500 12,4.500 Q15.500,4.500 15.500,8.500 Q15.500,11 12,12.500 V14.500 M12,18.800 V19' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=eat] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12,7 Q8,4 5.500,7 Q3,11 6.500,17 Q9,21.500 12,19.500 Q15,21.500 17.500,17 Q21,11 18.500,7 Q16,4 12,7Z'/%3E%3Cpath d='M12,7 Q12,3.500 15,2' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=glove] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7,21 V12 L5,7.500 Q5.200,5.500 7,6.500 L9,10 V4 Q10.200,2.300 11.400,4 V3 Q12.600,1.500 13.800,3.300 V4.500 Q15,3.200 16.200,5 V10 L18.500,8.500 Q20,8.600 19.500,10.300 L16.500,15.500 V21Z'/%3E%3C/svg%3E"); } [data-i=seat] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7,3 V21 M7,13 H17 V21 M7,3 Q11,3 11,8 V13' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=busy] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12,3.500 A8.500,8.500 0 1 0 12.010,3.500 M12,7.500 V12 L15.500,14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=fear] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5,21 V10 Q5,3 12,3 Q19,3 19,10 V21 L16,18.500 L12,21 L8,18.500Z M9.500,10 V10.300 M14.500,10 V10.300' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=ride] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6' cy='16' r='4' fill='none' stroke='%23000' stroke-width='1.900'/%3E%3Ccircle cx='18' cy='16' r='4' fill='none' stroke='%23000' stroke-width='1.900'/%3E%3Cpath d='M6,16 L9.500,9 H16 L18,16 M9.500,9 L12.500,16 L16,9 M8,7 H11 M15,6 H18' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* ---------- the finish: the grain of a printed poster on every picture, and a cut mat around it ---------- */
@@ -342,7 +344,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 .glass { position: absolute; inset: 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: 3px; overflow: hidden; } .glass .pic { height: 100%; min-width: 0; } .glass .pic svg { width: 100%; height: 100%; display: block; }
 .lit-box.just { animation: lamp-on 2.6s ease-out both; } @keyframes lamp-on { 0% { opacity: .25; transform: scale(.94); } 12% { opacity: .9; } 20% { opacity: .35; } 34% { opacity: 1; transform: scale(1.1); } 70% { transform: scale(1.1); } 100% { opacity: 1; transform: none; } } [data-motion=still] .lit-box.just { animation: none; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
-@media (max-width: 1000px) { .wall { grid-template-columns: repeat(6, 1fr); flex: none; } .wall-page { overflow: visible; } .wall-head { flex-wrap: wrap; } .three { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) { .wall { grid-template-columns: repeat(6, 1fr); flex: none; } .wall-page { overflow: visible; } .wall-head { flex-wrap: wrap; } .three { grid-template-columns: 1fr; } }
 .rooms .tab { background: #33201d; color: #fbf2de; } .rooms .tab.on { background: linear-gradient(#f6d489, #dda23a); color: var(--ink); }
 .glass.of4 { grid-template-columns: repeat(4, 1fr); } .glass.of5 { grid-template-columns: repeat(5, 1fr); } .three.of4 { grid-template-columns: repeat(4, 1fr); } .three.of5 { grid-template-columns: repeat(5, 1fr); gap: .6rem; }
 .glyph.drawn { display: block; line-height: 0; } .glyph.drawn svg { width: 1.5em; height: 1.5em; display: block; } .cell .glyph.drawn { font-size: 1.9rem; } .key-btn .glyph.drawn { font-size: 1.35rem; }
@@ -350,10 +352,97 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 .rank-now { display: flex; align-items: center; gap: .8rem; margin-left: auto; } .rank-now .pic { width: 5.4rem; flex: none; } .rank-now .pic svg { width: 100%; display: block; } .rank-now b { display: block; color: #fbe3a8; font: 600 1.15rem var(--head); } .rank-now small { display: block; margin: .1rem 0 .4rem; } .rank-now .btn { padding-top: .25em; padding-bottom: .3em; }
 .ranks { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin: 1rem 0; } .rank { display: grid; justify-items: center; align-content: start; gap: .3rem; padding: .6rem .5rem; border-radius: 8px; text-align: center; min-width: 0; } .rank .pic { width: 100%; max-width: 7.5rem; } .rank .pic svg { width: 100%; display: block; } .rank b { display: block; line-height: 1.2; } .rank small { display: block; margin-top: .2rem; } .rank.none { opacity: .75; border: 2px dashed rgba(26, 32, 48, .4); }
 .badge-pic .pic svg { width: 100%; display: block; } .rank-name { font: 600 1.5rem var(--head); margin: 0 0 .2rem; } .rank-letter { background: #fdf8ec; border-left: 5px solid #1f7a84; padding: .8rem 1rem; margin-top: .8rem; font-family: Georgia, serif; } .rank-letter p { margin: 0 0 .7em; } .rank-letter .sig { text-align: right; font-style: italic; margin: 0; }
-@media (max-width: 1000px) { .ranks { grid-template-columns: repeat(3, 1fr); } .three.of4, .three.of5 { grid-template-columns: 1fr 1fr; } .rank-now { margin: 0; } }
+@media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) { .ranks { grid-template-columns: repeat(3, 1fr); } .three.of4, .three.of5 { grid-template-columns: 1fr 1fr; } .rank-now { margin: 0; } }
 .key:has(.glyph.drawn) { grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr)); } .key-btn:has(.glyph.drawn) { grid-auto-flow: column; justify-content: center; align-items: center; gap: .3em; padding: .2em; }
 .choice + .choice { margin-top: 1rem; } .rank-now .btn { white-space: nowrap; } .rank-now { text-align: left; }
 @media (min-width: 1001px) { .wall-head > :first-child { flex: 1; } .rank-now small { white-space: nowrap; } } .wide .ranks + .foot { margin-top: 0; } @media (max-height: 800px) { .rank .pic { max-width: 5.2rem; } .ranks { gap: .6rem; margin: .5rem 0; } .rank { padding: .3rem .4rem .45rem; gap: .1rem; } }
+
+/* ---------- phones ----------
+   Upright (up to 600 px wide): the picture on top, the words under it, and every window is one page that you move with a finger.
+   On its side (up to 500 px high): the two columns of the big screen, smaller. Nothing here changes a laptop. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } .btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+[data-touch] .btn, [data-touch] .thing, [data-touch] .disc { -webkit-user-select: none; user-select: none; } [data-touch] .disc::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+[data-touch] :is(input, textarea, select) { font-size: max(16px, 1rem); } /* an iPhone zooms in on smaller letters */
+[data-touch] .thing.finger { min-width: 40px; min-height: 40px; }
+
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  .bar { height: var(--bar); padding: 0 .6rem; gap: .5rem; } .stop, .mapscreen { height: calc(100% - var(--bar)); } .page { min-height: calc(100% - var(--bar)); } .bar .btn[data-i]::before { display: none; }
+  .bar:has(.bar-stop) .bar-title, .bar .bar-stop { font-size: 0; gap: 0; } .bar .bar-stop { display: flex; } .bar .dots { gap: 7px; } .bar .dots i { width: 11px; height: 11px; } .bar .mark { width: 20px; height: 26px; }
+  .backdrop { padding: 6px; } .dialog, .dialog.left-behind, .dialog.small { width: 100%; max-height: calc(100dvh - 12px); padding-left: 1rem; padding-right: 1rem; } .dialog > h2 { margin: 0 -1rem .7rem; padding: .5rem 2.6rem .5rem 2.8rem; font-size: 1.15rem; background-position: .8rem 50%, right 3px top 0, 0 0; }
+  .foot { margin: .5rem -1rem 0; padding: .45rem .8rem .55rem; gap: .4rem; } .foot .btn { font-size: .9rem; padding: .4em .6em; min-height: 42px; } .clue-two { margin: -.7rem -1rem 0; }
+  .side-scroll { padding: .5rem .9rem .6rem; } .side-foot { padding: .45rem .9rem .5rem; gap: .35rem; } .side .place-h { font-size: 1.2rem; } .date { margin-bottom: .35rem; } .clue-btn { min-height: 44px; }
+  .scene { border-width: 4px; } .disc { width: 30px; height: 30px; font-size: 16px; line-height: 25px; } .disc.got { width: 26px; height: 26px; font-size: 14px; line-height: 21px; } .letter { font-size: .8rem; min-height: 38px; } .letter i { width: 24px; height: 26px; }
+  /* the map: a number on each pin, and the names in a list */
+  .pin .tag { display: none; } .pin i::after { content: attr(data-n); position: absolute; inset: 0; font: 600 12px/18px var(--head); color: #fff; text-align: center; } .pin i { left: -12px; top: -12px; width: 24px; height: 24px; } .pin i::before { content: ""; position: absolute; inset: -9px; } .pin.on i::after { color: var(--ink); }
+  .place-list { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: .5rem 0; } .place-btn { display: flex; align-items: center; gap: .5rem; text-align: left; padding: .2em .5em; font-size: .88rem; box-shadow: 0 2px 0 rgba(26, 32, 48, .75); min-width: 0; } .place-btn > span { min-width: 0; overflow-wrap: anywhere; line-height: 1.15; } .place-btn small { display: block; font: 400 .8rem/1.15 var(--body); }
+  .place-btn > b { flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; background: #a93322; color: #fff; text-align: center; font-size: .85rem; line-height: 1.6em; } .place-btn.tried { background: #e2ddcc; box-shadow: none; border-color: #7c8590; } .place-btn.tried > b { background: #5d6a78; } .place-btn.on { background: var(--gold); } .place-btn.on > b { background: var(--ink); }
+  .line-box { padding: .5rem .6rem .5rem; } .years::before { left: -.6rem; right: -.6rem; } .year { font-size: 1.05rem; padding: 0 .1em; min-width: 3.2rem; }
+  .mapscreen .notes .note { display: grid; grid-template-columns: 1fr 5.6rem; gap: .6rem; align-items: center; } .mapscreen .notes .note .btn { font-size: .8rem; padding: .3em .4em; line-height: 1.15; margin: 0; }
+  .below { font-size: .78rem; height: 1.7rem; margin-top: -1.7rem; padding: 0 .6rem; }
+  .case-btn.last { grid-template-columns: 5.4rem 1fr; gap: .8rem; } .case-words b { font-size: 1.1rem; } .hall, .page { padding-left: .9rem; padding-right: .9rem; } .two .panel { padding: 1rem 1.1rem; } .peek-pic { max-height: 40dvh; min-height: 0; } .peek-words, .left-behind .desk, .left-behind .kept { padding-left: 1rem; padding-right: 1rem; } .left-behind .peek-pic, .left-behind .desk { margin-left: -1rem; margin-right: -1rem; } .left-behind .peek-words, .left-behind .kept { padding-left: 0; padding-right: 0; }
+  .cover { position: fixed; } .cards, .drawer { grid-template-columns: repeat(auto-fill, minmax(calc(135px * var(--k)), 1fr)); gap: .6rem; } .magpie { font-size: 1.1rem; padding: 1.1rem 1.3rem; } .doc { margin: .3rem; }
+  .feather { width: 54px; top: -24px; } .doc.magpie .feather + p { padding-right: 2.2rem; } .on-table:not(.on, .hinted) > span { opacity: 0; } .on-table > span { width: max-content; }
+  .corner .btn { font-size: .8rem; padding: .35em .7em; min-height: 40px; }
+}
+
+/* upright */
+@media (max-width: 600px) and (orientation: portrait) {
+  html { font-size: calc(16.5px * var(--k)); --bar: 50px; } html[data-text=large] { --k: 1.14; } html[data-text=xlarge] { --k: 1.27; } .bar nav { gap: .35rem; } .bar .btn { font-size: min(.86rem, 3.6vw); padding: .25em .5em; min-height: 40px; } .bar-title { font-size: min(1.05rem, 5vw); gap: .4rem; }
+  /* start page: the name of the game on the left, the Magpie beside it, the menu at the bottom */
+  .s-title { display: flex; flex-direction: column; } .title-side { flex: 1 0 auto; order: 1; width: 100%; min-width: 0; min-height: 0; padding: 14px 12px 8px; gap: 10px; } .title-side .logo svg { width: 49vw; max-height: none; } .menu { width: calc(100% - 8px); margin: auto 4px 4px; padding: .75rem .8rem .85rem; } .logo-h { min-height: max(25vw, calc(100dvh - 31rem)); }
+  .n-title .stage { --w: max(100vw, 177.78dvh); top: 0; width: var(--w); left: calc(79vw - .722 * var(--w)); transform: none; } .case-now { grid-template-columns: 6.2rem 1fr; gap: .8rem; } .case-pic { border-width: 4px; } .case-title { font-size: 1.25rem; } .menu .btn.main { font-size: 1.12rem; } .menu > .row, .menu-row { margin-top: .65rem; } .menu-row { grid-template-columns: repeat(4, 1fr); gap: .35rem; } .menu-row .btn { font-size: .74rem; padding: .45em .1em; }
+  .corner { position: relative; order: 2; top: 0; right: 0; max-width: none; justify-content: center; gap: .35rem; padding: 4px 6px 12px; } .corner .btn { font-size: min(.76rem, 3.35vw); padding: .3em .6em; } .corner .btn[data-i]::before { display: none; }
+  :is([data-text=large], [data-text=xlarge]) .menu-row { grid-template-columns: 1fr 1fr; }
+  /* briefing and the story pages */
+  .two { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: .6rem; padding: .7rem .7rem 0; } .two .left { max-width: none; justify-self: auto; } .two .left > .face { width: min(60%, 30dvh); margin: 0 auto; } .two .left > .frame { width: min(100%, 50dvh); margin: 0 auto; } .two .right { flex: 1; display: flex; flex-direction: column; } .two .panel { max-height: none; flex: none; }
+  .two .right > .row.end { position: sticky; bottom: 0; z-index: 3; margin: auto -.7rem 0; padding: .5rem .7rem .6rem; gap: .4rem; flex-wrap: nowrap; background: #101c34; border-top: 2px solid rgba(230, 171, 60, .6); } .two .right > .row.end .btn[data-i]::before { display: none; } .final .right > .row.end .btn { font-size: .92rem; padding: .35em .7em; } .final .right > .row.end .btn.main { flex: 1; } .two .right > .row.end .btn { min-height: 46px; }
+  .f-view { bottom: auto; height: 42dvh; } .f-scene .left { min-height: 34dvh; } .f-scene .panel .below { display: none; }
+  .f-heard .answer { min-height: 40px; }
+  /* a stop */
+  .stop { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } .stop .scene-box { height: 56.25vw; max-height: 48dvh; border-bottom: 3px solid var(--gold); } .stop .scene { width: min(100cqw, 100cqh * 16 / 9); border: 0; box-shadow: none; }
+  .side-foot .small-note { font-size: .82rem; line-height: 1.25; } .arriving .scene-box { border-color: #0000; }
+  .a-title { padding-top: 12dvh; } .a-place { height: auto; width: 90vw; } .a-place svg { height: auto; max-height: 17dvh; width: 100%; } .a-num { height: 9dvh; } .a-foot { padding: 0 1rem 1.4rem; } .a-land { font-size: 1.1rem; text-align: center; padding: 0 1rem; } .a-stop { margin-right: auto; }
+  /* map: clue, map, names, years, and the button always at the bottom */
+  .mapscreen { display: flex; flex-direction: column; overflow: auto; background: var(--grain), linear-gradient(#fbf2de, #f1e2c0); } .mapscreen > *, .mapscreen .side-scroll { flex: none; } .mapscreen .map-col, .mapscreen .side, .mapscreen .side-scroll { display: contents; }
+  .mapscreen .place-h { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } .mapscreen .notes { order: 1; padding: .5rem .8rem .5rem; display: grid; gap: .4rem; } .mapscreen .notes .note { margin: 0; padding: .35rem .7rem; } .mapscreen .notes p { margin: 0; line-height: 1.32; } .mapscreen { scroll-padding: .5rem 0 10rem; } .map-box { order: 2; flex: none; height: 47.9vw; background: #215f69; } .place-list { order: 3; padding: .1rem .8rem; } .line-box { order: 4; border-bottom: 3px solid var(--gold); } .mapscreen .hint-box { order: 5; margin: 0; padding: .6rem .8rem .8rem; }
+  .mapscreen .side-foot { order: 7; margin-top: auto; position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .6rem; background: #efdfb9; } .mapscreen .side-foot .status { grid-column: 1 / -1; font-size: .9rem; line-height: 1.3; } .mapscreen > .below { order: 6; margin-top: -1.8rem; bottom: 7.2rem; margin-right: .6rem; }
+  /* windows: one page */
+  .clue-two { display: flex; flex-direction: column; padding: 0; gap: 0; } .clue-pic { padding: .8rem; flex: none; } .dialog:not(.puzzling) .clue-pic > :not(.quip) { width: min(100%, 46dvh); } .dialog:not(.puzzling) .clue-pic > .face { width: min(60%, 27dvh); } .dialog:not(.puzzling) .clue-text { padding: .7rem 1rem 1rem; } .clue-pic .quip { margin: .6rem .2rem 0; } .clue-two > .below { align-self: flex-end; bottom: .3rem; margin: -2.1rem .5rem 0 0; order: 9; }
+  .foot .btn { flex: 1 1 40%; margin: 0; } .foot .main, .foot .later { margin-left: 0; }
+  /* puzzles: what to do, the reply, the thing, and what you can choose, one under the other. The reply stays in view at the top */
+  .dialog.puzzling { overflow: hidden; } .puzzling .clue-two, .wide-puzzle .clue-two { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; overflow: auto; padding: .7rem 1rem .9rem; scroll-padding: 4rem 0 2.4rem; } .puzzling .clue-text, .puzzling .puzzle { display: contents; } .puzzling .clue-two p { max-width: none; flex: none; }
+  .puzzling .clue-text > * { order: 7; flex: none; } .puzzling .clue-text > :first-child { order: 1; } .puzzling .puzzle > * { order: 6; flex: none; } .puzzling .puzzle > .q { order: 2; border-top: 2px solid var(--line); padding-top: .5rem; margin: .1rem 0 .2rem; } .puzzling .puzzle > .how-to { order: 3; } .puzzling .puzzle > .reply, .wide-puzzle .puzzle > .reply { order: 4; position: sticky; top: -.7rem; z-index: 4; min-height: 2.9em; margin: 0 -1rem; padding: .3rem 1rem; line-height: 1.3; font-size: .95rem; display: grid; align-content: center; } .puzzling .puzzle > .reply:empty { visibility: hidden; min-height: .6rem; padding: 0; }
+  .puzzling .clue-pic, .wide-puzzle .clue-pic { order: 5; flex: none; overflow: visible; margin: 0 -1rem .7rem; padding: .7rem .8rem; } .wide-puzzle .pair { grid-template-columns: 1fr; width: 100%; gap: .5rem; } .pair-side figcaption { font-size: .9rem; } .wide-puzzle .clue-text { padding: 0; }
+  .look-row { grid-template-columns: 7rem 1fr; gap: .7rem; } .lens { width: 7rem; border-width: 5px; } .papers { gap: .4rem; } .sheet { padding: .3rem; } .line b { font-size: 1.05rem; } .line { padding: .3em .2em; } .key { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; } .key-btn .morse { font-size: .8em; gap: .13em; } .key-btn b { font-size: 1rem; } .key:has(.glyph.drawn) { grid-template-columns: repeat(5, minmax(0, 1fr)); } .listen { grid-column: 3 / -1; } .torn { width: min(100%, 46dvh); } .clocks { gap: .6rem; } .clock svg { max-height: 26dvh; } .coins { min-height: 6.6rem; } .cards-a, .cards-b { gap: .4rem; } .steps .btn { flex: 1 1 40%; padding-left: .4em; padding-right: .4em; } .wheel-stamp { padding: .8rem; } .wheel-year span { font-size: 2.1rem; }
+  .doc.tape { margin: 0; } .cell { min-width: 40px; min-height: 3rem; padding: .45em .25em .1em; }
+  /* train, ending */
+  .ticket { top: 5dvh; width: calc(100vw - 20px); grid-template-columns: 1fr; } .ticket::before { -webkit-mask: none; mask: none; } .stub { margin: 0 14px; padding: .55rem 0 .5rem; border-right: 0; border-bottom: 3px dotted #a08a58; display: flex; justify-content: center; align-items: baseline; gap: .5rem; } .stub .mark { width: 20px; height: 26px; margin: 0; align-self: center; } .stub b { font-size: 1.4rem; } .stub-no { margin: 0 0 0 .6rem; } .ticket-main { padding: .8rem 1rem 1rem; } .trip { grid-template-columns: 1fr; gap: .45rem; } .trip-line { grid-template-columns: 1fr auto 1fr; align-items: center; gap: .6rem; } .ticket-foot { flex-wrap: wrap; gap: .8rem; }
+  .caption, .s-ending .caption, .s-ending .caption.low { left: 10px; right: 10px; bottom: 10px; width: auto; max-height: calc(100dvh - 20px); padding: .9rem 1.1rem; } .s-ending .caption .row .main { margin-left: auto; }
+  .s-ending { background: var(--night); } .s-ending > .cover { bottom: auto; height: 54dvh; } .s-ending > .cover svg { position: absolute; right: 0; width: max(100%, 96dvh); } /* the words are on the left in the big picture, so what happens is on the right */
+  /* suspects, museum, notebook, drawers */
+  .thief { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; } .thief dd { font-size: min(1.1rem, 4.5vw); } .set-grid, .suspects { grid-template-columns: minmax(0, 1fr); } .suspect { grid-template-columns: 30% minmax(0, 1fr); } .tabs { gap: .35rem; } .tabs .tab { font-size: .85rem; padding: .35em .6em; } .hall .rooms .tab { flex: 1 1 45%; text-align: left; } .exhibit { gap: .8rem; } .ex-text { min-height: 0; padding: 1rem 1.1rem; }
+  .case-list { grid-template-columns: repeat(auto-fit, minmax(calc(150px * var(--k)), 1fr)); gap: .6rem; } .case-btn.poster { padding: 5px; } .poster .p-coin { width: 2.9rem; right: 9px; top: 9px; } .poster .case-words b { font-size: 1.02rem; padding: .3rem .45rem .35rem; } .poster .case-blurb { font-size: .84rem; line-height: 1.3; }
+  .book .tabs { margin-left: .2rem; } .book .tab { flex: 1 1 auto; } .nb-page { padding: .8rem .9rem 1rem; } .nb-page + .nb-page { padding-left: 1.9rem; } .nb-thieves { padding: .7rem .6rem 1rem; } .nb-magpie { padding: .8rem .9rem; } .nb-left { grid-template-columns: 5rem 1fr; }
+  .wall-page { padding: .8rem .8rem 1rem; } .wall-head { gap: .7rem; } .wall { grid-template-columns: repeat(4, 1fr); } .wall-head > .btn.main { width: 100%; } .s-wall { display: block; }
+}
+
+@media (max-width: 385px) and (orientation: portrait) { .bar { padding: 0 .45rem; gap: .35rem; } .bar nav { gap: .25rem; } .bar .dots { gap: 5px; } .bar .dots i { width: 9px; height: 9px; } .bar .mark { width: 16px; height: 21px; } }
+
+/* on its side */
+@media (max-height: 500px) and (orientation: landscape) {
+  html { font-size: calc(14.5px * var(--k)); --bar: 42px; } .bar .btn { font-size: .92rem; min-height: 36px; padding: .15em .7em; } .bar-title { font-size: 1.05rem; } .btn:not(.below) { min-height: 40px; } .mapscreen .notes .note { grid-template-columns: 1fr; gap: .3rem; }
+  .title-side { width: 54vw; min-width: 0; padding: 10px 0 8px 18px; gap: 8px; } .title-side .logo svg { max-height: 25dvh; } .menu { width: 100%; padding: .55rem .9rem .7rem; } .menu > .row, .menu-row { margin-top: .5rem; } .case-now { grid-template-columns: 5.4rem 1fr; gap: .8rem; } .case-pic { border-width: 4px; } .case-title { font-size: 1.2rem; } .where { font-size: .88rem; max-width: none; } .menu .btn.main { font-size: 1.1rem; padding: .35em 1.2em; } .menu-row { grid-template-columns: repeat(4, 1fr); } .menu-row .btn { min-height: 40px; } .menu-row .btn[data-i]::before { display: none; }
+  .corner { top: auto; bottom: .6rem; right: .6rem; max-width: 42vw; gap: .4rem; }
+  .two { grid-template-columns: minmax(0, 30vw) minmax(0, 1fr); gap: 1.2rem; padding: 6px 12px; } .two .face { width: min(100%, 66dvh); } .two .panel { max-height: calc(100dvh - 12px - 3.7rem); } .two .row.end { margin-top: .4rem; } .f-scene, .f-scene.f-people { grid-template-columns: minmax(0, 40vw) minmax(0, 1fr); }
+  .stop, .mapscreen { grid-template-columns: minmax(0, 1fr) clamp(260px, 37vw, 360px); } .scene { width: min(100cqw - 8px, (100cqh - 8px) * 16 / 9); } .place-list { grid-template-columns: 1fr 1fr; } .side p { line-height: 1.35; } .side-foot .small-note { font-size: .82rem; } .mapscreen .side-foot { grid-template-columns: 1fr 1fr; } .mapscreen .side-foot .status { grid-column: 1 / -1; font-size: .9rem; line-height: 1.25; } .mapscreen .side-foot .btn { padding: .2em .4em; font-size: .92rem; } .line-box { padding-top: .35rem; padding-bottom: .3rem; } .year { gap: .1rem; }
+  .a-place { height: 30dvh; } .a-num { height: 17dvh; filter: drop-shadow(0 1px 5px rgba(10, 16, 32, .95)); } .row.end { flex-wrap: nowrap; } .two .row.end .btn { padding-left: .7em; padding-right: .7em; } .two .row.end .btn[data-i]::before { display: none; } .a-title { padding-top: 5dvh; } .a-foot { padding: 0 1rem .8rem; }
+  .dialog.small { width: min(600px, 100%); } .dialog > h2 { padding-top: .32rem; padding-bottom: .36rem; } .foot { padding-top: .35rem; padding-bottom: .4rem; } .foot .btn { min-height: 38px; } .clue-two { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 1.1rem; } .clue-text { padding: .7rem 0 .8rem; } .clue-pic { padding: .6rem; } .dialog:not(.puzzling) .clue-pic > .face { width: min(100%, 50dvh); } .puzzling .clue-text { --pt: .5rem; padding: var(--pt) 1rem .5rem 0; } .puzzling .clue-pic { padding: .5rem; } .puzzling .clue-two { grid-template-columns: minmax(0, 47%) minmax(0, 1fr); } .puzzle .reply { min-height: 2.7em; line-height: 1.3; }
+  .dialog:not(.puzzling) .clue-pic { justify-content: flex-start; } .dialog:not(.puzzling) .clue-pic > :only-child { position: sticky; top: .6rem; }
+  .wide-puzzle .clue-text { padding: .3rem 1rem .1rem; --pt: 0rem; } .wide-puzzle .clue-pic { padding: .4rem 1rem .6rem; } .wide-puzzle .pair { width: min(100%, 150dvh); } .wide-puzzle .clue-two { flex-direction: column; justify-content: flex-start; } .wide-puzzle .clue-pic { order: 2; } .wide-puzzle .clue-two > .below { order: 9; align-self: flex-end; margin-top: -2rem; } .wide-puzzle .clue-two > :not(.below) { flex: none; overflow: visible; max-height: none; min-height: 0; } .look-row { grid-template-columns: 7.5rem 1fr; gap: .8rem; } .lens { width: 7.5rem; border-width: 5px; } .torn { width: min(100%, 62dvh); } .clock svg { max-height: 44dvh; } .coins { min-height: 5rem; } .key { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .key-btn .morse { font-size: .8em; gap: .13em; } .key:has(.glyph.drawn) { grid-template-columns: repeat(6, minmax(0, 1fr)); } .key-btn { min-height: 40px; }
+  .report-two { grid-template-columns: minmax(0, 1fr) auto; } .report-two canvas { order: 0; margin: 0; width: min(calc(100dvh - 9rem), 42vw); }
+  .ticket { top: 3dvh; } .ticket-main { padding: .6rem 1rem .8rem; } .trip { margin: .2rem 0 .5rem; } .caption, .s-ending .caption { bottom: 8px; max-height: calc(100dvh - 16px); width: min(560px, 62vw); padding: .8rem 1.1rem; }
+  .suspects { grid-template-columns: repeat(auto-fit, minmax(calc(250px * var(--k)), 1fr)); } .ranks { grid-template-columns: repeat(5, 1fr); } .wall { min-height: 15rem; } .wall-page { padding: .6rem .9rem 1rem; } .ex-text { min-height: 0; }
+}
 </style>
 </head>
 <body>
@@ -367,10 +456,14 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 (function () {
   'use strict';
   var MG = window.MG = window.MG || {}, KEY = 'magpie.save.v1', BAK = KEY + '.bak', DAYS = KEY + '.days', UNDO = KEY + '.undo', KEEP = 7, kept = '';
-  MG.version = '1.5.0';
+  MG.version = '1.6.0';
   MG.cases = [];
   MG.addCase = function (c) { MG.cases.push(c); };
   MG.silent = /[?&]silent\b/.test(location.search); // tests
+  // A phone or a tablet: fingers, and nothing that can point without touching (a laptop with a touch screen has a mouse too, and stays as it is)
+  MG.touch = /[?&]touch\b/.test(location.search) || !!window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  // The same words for fingers: every text of the game goes through here (el and btn in js/game.js, the replies of the puzzles, reading aloud)
+  MG.words = function (t) { return !MG.touch || typeof t !== 'string' ? t : t.replace(/ You can also type the \w+ on your keyboard\./g, '').replace(/\bClick\b/g, 'Tap').replace(/\bclick\b/g, 'tap').replace(/\bclicked\b/g, 'tapped').replace(/\bthis computer\b/g, 'this device'); };
 
   var OPTIONS = { level: ['relaxed', 'classic', 'expert'], hints: [true, false], pins: [true, false], text: ['normal', 'large', 'xlarge'], motion: ['full', 'still'], music: [true, false], sfx: [true, false], places: [true, false], volume: [0.25, 0.5, 0.75, 1], read: ['button', 'auto', 'off'], speed: [0.8, 0.95, 1.1] };
   var FIRST = { level: 'classic', hints: true, pins: false, text: 'normal', motion: 'full', music: true, sfx: true, places: true, volume: 0.5, read: 'button', speed: 0.95, voice: '' };
@@ -553,14 +646,14 @@ p { margin: 0 0 .7em; max-width: 62ch; }
   // ---------- the windows ----------
   function open() {
     if (document.querySelector('.report')) return; var f = facts(), t = Date.now(), d = k.dialog('small footed report', 'What is wrong?'), box = k.el('div', 'opts report-kinds'), old = read('reports'); box.dataset.arrows = '1'; // the facts first of all, before anything changes
-    d.box.appendChild(k.el('p', '', 'Choose what fits best. You get a card. You can take a photo of it and send it to the person who looks after this game.'));
+    d.box.appendChild(k.el('p', '', 'Choose what fits best. You get a card. You can take a ' + (window.MG.touch ? 'picture' : 'photo') + ' of it and send it to the person who looks after this game.'));
     Object.keys(KINDS).forEach(function (id) { box.appendChild(k.btn(KINDS[id], '', function () { d.close(true); more(id, f, t); })); }); d.box.appendChild(box);
     d.box.appendChild(k.el('div', 'row foot', [k.btn('Close', 'main', function () { d.close(); }), old.length ? k.btn('Show my last card', 'quiet', function () { d.close(true); card(old[old.length - 1]); }) : null]));
   }
   function tip(id) { // something that may help at once: [words, button, what it does]
     var S = k.S(); function set(o, w) { return function () { for (var n in o) S[n] = o[n]; k.save(); k.apply(); k.say(w); }; }
-    if (id === 'sound') return !S.music && !S.sfx ? ['The music and the sound effects are turned off in this game.', 'Turn them on', set({ music: true, sfx: true }, 'Music and sound effects are on.')] : ['Is the sound of the computer on? Are headphones plugged in?'];
-    if (id === 'voice') return S.read === 'off' ? ['Reading aloud is turned off in this game.', 'Turn it on', set({ read: 'button' }, 'Reading aloud is on.')] : MG.voice.can() ? ['You can choose another voice in Settings.'] : ['This browser has no voice that works without the internet. The game can read aloud in Microsoft Edge.'];
+    if (id === 'sound') return !S.music && !S.sfx ? ['The music and the sound effects are turned off in this game.', 'Turn them on', set({ music: true, sfx: true }, 'Music and sound effects are on.')] : [window.MG.touch ? 'Is the sound of your phone on? On an iPhone, the silent switch also turns off this game.' : 'Is the sound of the computer on? Are headphones plugged in?'];
+    if (id === 'voice') return S.read === 'off' ? ['Reading aloud is turned off in this game.', 'Turn it on', set({ read: 'button' }, 'Reading aloud is on.')] : MG.voice.can() ? ['You can choose another voice in Settings.'] : ['This browser has no voice that works without the internet.' + (window.MG.touch ? '' : ' The game can read aloud in Microsoft Edge.')];
     if (id === 'cant') return !S.hints ? ['The hint buttons are turned off in this game.', 'Turn them on', set({ hints: true }, 'The hint buttons are on.')] : ['Every puzzle has "Show me the answer". On the map, the third hint tells you the place and the year.'];
     if (id === 'stuck') return ['Close the game and open it again. Your progress is saved.'];
     return null;
@@ -576,7 +669,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
     var d = k.dialog('wide report report-card', 'Problem card'), M = MG.qr(String(R.text || '')), c = k.el('canvas'), say = /\nSays: (.*)/.exec(R.text || ''), n, g;
     if (M) { n = M.length + 8; c.width = c.height = n * 6; g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000'; M.forEach(function (row, y) { row.forEach(function (on, x) { if (on) g.fillRect((x + 4) * 6, (y + 4) * 6, 6, 6); }); }); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'A square code with the details'); }
     d.box.appendChild(k.el('div', 'report-two', [k.el('div', '', [k.el('p', 'report-what', KINDS[R.k] || KINDS.other), say ? k.el('p', '', '“' + say[1] + '”') : null,
-      k.el('ol', 'how', [['Take a photo', 'Take a photo of this page with a phone. The square code must be in the photo.'], ['Send the photo', 'Send it to the person who looks after this game.'], ['Go on playing', 'Your progress is saved.']].map(function (s) { return k.el('li', '', [k.el('b', '', s[0]), k.el('p', '', s[1])]); })),
+      k.el('ol', 'how', [window.MG.touch ? ['Take a picture', 'Take a screenshot of this page. The whole square code must be in the picture.'] : ['Take a photo', 'Take a photo of this page with a phone. The square code must be in the photo.'], [window.MG.touch ? 'Send the picture' : 'Send the photo', 'Send it to the person who looks after this game.'], ['Go on playing', 'Your progress is saved.']].map(function (s) { return k.el('li', '', [k.el('b', '', s[0]), k.el('p', '', s[1])]); })),
       k.el('p', 'small-note', 'Version ' + (R.v || '?') + ' · ' + stamp(R.t) + ' · ' + (R.w || '')), k.el('p', 'small-note', 'The code says which page it was, the last things you clicked, the settings and what you wrote. The game itself sends nothing.')]), M ? c : null]));
     d.box.appendChild(k.el('div', 'row foot', [k.btn('Done', 'main', function () { d.close(); k.again(); })]));
   }
@@ -964,7 +1057,7 @@ window.MG.samples = {
   MG.sound = {
     init: function () {
       function wake() { if (!make()) return; if (ctx.state === 'running') check(); else ctx.resume().then(check, function () {}); }
-      ['pointerdown', 'keydown'].forEach(function (k) { addEventListener(k, wake, true); }); // browsers allow sound only after the first click or key
+      ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (k) { addEventListener(k, wake, true); }); // browsers allow sound only after the first click or key; on a phone it is the finger going up
       document.addEventListener('visibilitychange', check);
     },
     play: function (n, x) { if (!SFX[n] || !S().sfx || !make() || ctx.state !== 'running') return; SFX[n](ctx.currentTime + 0.01, x); },
@@ -1342,7 +1435,7 @@ window.MG.samples = {
   function mine() { var v = MG.save.data.settings.voice; return recorded() && (!v || v !== WIN && !voices().some(function (x) { return x.name === v; })); }
 
   function done() { if (!now) return; var me = now; now = null; if (me.sound) { me.sound.onended = me.sound.onerror = null; me.sound.pause(); } if (me.url) URL.revokeObjectURL(me.url); clearTimeout(me.wait); MG.sound.duck(false); if (onChange) onChange(false); onChange = null; }
-  function fill(t) { return t.replace('{agent}', MG.save.data.agent || 'detective'); }
+  function fill(t) { return MG.words(t.replace('{agent}', MG.save.data.agent || 'detective')); }
   function speak(text, me, end) { // the voice of the computer
     var v = best(); if (!v) { end(); return; } text = fill(text); SAY.forEach(function (q) { text = text.replace(q[0], q[1]); });
     var bits = text.split(/\n|(?<=[.!?:])\s+/).map(function (x) { return x.trim(); }).filter(Boolean); if (!bits.length) { end(); return; }
@@ -7762,7 +7855,7 @@ window.MG.shiftWords = {
     var el = api.el, n = Math.min(p.find.length - 1, start(api.work || '0', 99)[0] || 0), left = el('div', 'frame look-pic'), lens = el('div', 'lens'), list = el('ol', 'finds'), side = el('div', '', list), row = el('div', 'look-row', [lens, side]), buttons = {}, none = null, layer = group(el('div', 'spots'), 'Things in the picture'), glass;
     left.innerHTML = art(p.art); lens.innerHTML = art(p.art); glass = lens.querySelector('svg'); lens.setAttribute('aria-hidden', 'true');
     function zoom(s) { var q = s.r * 1.25; glass.setAttribute('viewBox', [s.x - q, s.y - q, q * 2, q * 2].join(' ')); }
-    p.spots.forEach(function (s) { var b = buttons[s.id] = api.btn('', 'spot', function () { zoom(s); put(s); }); b.setAttribute('aria-label', s.t); spotOn(b, s); b.addEventListener('mouseenter', function () { zoom(s); }); b.addEventListener('focus', function () { zoom(s); }); layer.appendChild(b); });
+    p.spots.forEach(function (s) { var b = buttons[s.id] = api.btn('', 'spot', function () { zoom(s); put(s); }); b.setAttribute('aria-label', s.t); spotOn(b, s); if (!MG.touch) b.addEventListener('mouseenter', function () { zoom(s); }); b.addEventListener('focus', function () { zoom(s); }); layer.appendChild(b); });
     left.appendChild(layer); rove(layer); zoom(p.spots[0]);
     if (p.none) side.appendChild(none = api.btn(p.none, 'not-there', function () { put(null); }));
     function paint() { list.textContent = ''; p.find.forEach(function (f, i) { if (i < n && f.at[0]) buttons[f.at[0]].classList.add('right'); var x = el('li', i < n ? 'done' : i === n ? 'now' : '', (i < n ? '✓ ' : '') + f.t); if (i === n) x.setAttribute('aria-current', 'true'); list.appendChild(x); }); }
@@ -7912,7 +8005,7 @@ window.MG.shiftWords = {
       var el = o.el, reply = el('p', 'reply'), over = false, box, help = [], part;
       reply.setAttribute('aria-live', 'polite');
       function unhint() { [].forEach.call(o.root.querySelectorAll('.hinted'), function (b) { b.classList.remove('hinted'); }); } // the gold frame goes away as soon as something is right
-      part = KIND[p.kind](p, { el: el, btn: o.btn, root: o.root, sound: o.sound, work: o.work || '', keep: function (t) { unhint(); o.keep(t); }, reply: function (t, good) { reply.textContent = t; o.say([t]); reply.className = 'reply' + (good ? ' yes' : ''); }, done: function () { if (over) return; over = true; unhint(); if (box) box.remove(); help.forEach(function (b) { b.remove(); }); MG.puzzle.now = null; o.done(part); } });
+      part = KIND[p.kind](p, { el: el, btn: o.btn, root: o.root, sound: o.sound, work: o.work || '', keep: function (t) { unhint(); o.keep(t); }, reply: function (t, good) { t = MG.words(t); reply.textContent = t; o.say([t]); reply.className = 'reply' + (good ? ' yes' : ''); }, done: function () { if (over) return; over = true; unhint(); if (box) box.remove(); help.forEach(function (b) { b.remove(); }); MG.puzzle.now = null; o.done(part); } });
       if (o.hints) help = [o.btn('Give me a hint', 'quiet', function () { part.hint(); }), o.btn('Show me the answer', 'quiet', function () { part.solve(); })];
       box = el('div', 'puzzle', [el('p', 'q', p.q), el('p', 'how-to', p.how), reply, part.right]); part.help = help; // the two help buttons stand in the bar at the bottom, so they are always in view
       part.box = box; part.last = function () { return reply.textContent; }; MG.puzzle.now = part; return part;
@@ -8019,7 +8112,7 @@ window.MG.shiftWords = {
         function tell(q) {
           told = q; f.asked[q.id] = true; k.save(); paint(); MG.voice.stop(); answer.textContent = ''; answer.appendChild(el('p', 'f-q', q.q)); k.paras(q.a).forEach(function (x) { answer.appendChild(x); });
           var m = k.moreBox(q.more); if (m) { answer.appendChild(m.body); answer.appendChild(m.button); }
-          k.say(q.a); var b = list.querySelector('.answer:not(.heard)') || (ready(f) ? next : list.querySelector('[data-ask="' + q.id + '"]')); if (b) b.focus({ preventScroll: true }); var box = answer.closest('.panel'); if (box) box.scrollTop = 0;
+          k.say(q.a); var b = list.querySelector('.answer:not(.heard)') || (ready(f) ? next : list.querySelector('[data-ask="' + q.id + '"]')); if (b) b.focus({ preventScroll: true }); var box = answer.closest('.panel'); if (box) box.scrollTop = 0; if (MG.touch) answer.scrollIntoView({ block: 'start' }); // on a phone the whole page moves
         }
         k.paras(p.text).forEach(function (x) { answer.appendChild(x); });
         view = words(p, [answer, el('h2', 'side-h', 'Ask her'), list], null, next, function () { return told ? [told.q].concat(told.a) : []; }); paint(); root.appendChild(view);
@@ -8428,7 +8521,15 @@ window.MG.shiftWords = {
       }).catch(trouble); }
     go();
   }
-  function install() { var a = ask; if (!a) return; ask = null; a.prompt(); a.userChoice.then(function (c) { if (c.outcome !== 'accepted') ask = a; k.home(); }, function () { k.home(); }); }
+  // An iPhone or iPad does not offer to install: you put the game on the Home Screen by hand, and there it has a save of its own
+  function byHand() { return on && MG.touch && !app() && !ask && (/iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function guide() {
+    var d = k.dialog('small', 'Install the game'), steps = [['Share', 'Tap the Share button of Safari: a square with an arrow that points up. If you do not see it, tap the three dots first.'], ['Add to Home Screen', 'Move down in the list, and tap "Add to Home Screen". Then tap "Add".'], ['Play', 'Open the game with its own icon. It works without the internet.']];
+    d.box.appendChild(k.el('ol', 'how', steps.map(function (s) { return k.el('li', '', [k.el('b', '', s[0]), k.el('p', '', s[1])]); })));
+    d.box.appendChild(k.el('p', '', 'Do this before you start to play. The game with its own icon has its own saved game.'));
+    d.box.appendChild(k.el('div', 'row', [k.btn('Got it', 'main', function () { d.close(); })]));
+  }
+  function install() { if (byHand()) { guide(); return; } var a = ask; if (!a) return; ask = null; a.prompt(); a.userChoice.then(function (c) { if (c.outcome !== 'accepted') ask = a; k.home(); }, function () { k.home(); }); }
 
   if (on) {
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function (e) { MG.report.error('sw ' + e.message); });
@@ -8437,7 +8538,7 @@ window.MG.shiftWords = {
   }
   function tell(title, lines) { var d = k.dialog('small', title); k.paras(lines).forEach(function (p) { d.box.appendChild(p); }); d.box.appendChild(k.el('div', 'row', [k.btn('OK', 'main', function () { d.close(); })])); k.say(lines); }
   MG.web = {
-    on: on, pack: pack, voiceHere: function () { return here >= MG.voice.packs().length; }, how: function () { return on ? app() ? 'app' : 'web page' : 'file'; }, check: check, install: install, canInstall: function () { return !!ask; },
+    on: on, pack: pack, voiceHere: function () { return here >= MG.voice.packs().length; }, how: function () { return on ? app() ? 'app' : 'web page' : 'file'; }, check: check, install: install, canInstall: function () { return !!ask; }, byHand: byHand,
     init: function (kit) { k = kit; if (on) setTimeout(keepVoice, 2500); var was = null; try { was = on && sessionStorage.getItem(NEW); sessionStorage.removeItem(NEW); } catch (e) { /* no message */ } if (app() && navigator.storage && navigator.storage.persist) navigator.storage.persist(); if (was) tell('The game is updated', ['You now have version ' + MG.version + '. Your saved game is still here.']); },
     test: { newer: newer }
   };
@@ -8453,7 +8554,7 @@ window.MG.shiftWords = {
   // ---------- small helpers ----------
   function el(tag, cls, kids) {
     var e = document.createElement(tag); if (cls) e.className = cls;
-    (Array.isArray(kids) ? kids : kids == null ? [] : [kids]).forEach(function (k) { if (k) e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); });
+    (Array.isArray(kids) ? kids : kids == null ? [] : [kids]).forEach(function (k) { if (k) e.appendChild(typeof k === 'string' ? document.createTextNode(MG.words(k)) : k); });
     return e;
   }
   function pic(name, cls, label) {
@@ -8478,6 +8579,8 @@ window.MG.shiftWords = {
   function paras(list, cls) { return list.map(function (t) { return el('p', cls, fill(t)); }); }
   function heading(text, cls) { var h = el('h1', cls, text); h.tabIndex = -1; h.dataset.start = '1'; return h; }
   function S() { return data.settings; }
+  function pins() { return S().pins || MG.touch; } // a finger cannot point without touching, so the clues always have their numbers there
+  function point(e, on, off) { if (MG.touch) return; e.addEventListener('mouseenter', on); e.addEventListener('mouseleave', off); }
   function save() { MG.save.write(); }
 
   // Reading aloud: a button on every text, or by itself
@@ -8645,11 +8748,11 @@ window.MG.shiftWords = {
   };
   function corner() { // top right on the start page: install, updates, full screen
     var c = document.querySelector('.corner'); if (!c) return; c.textContent = ''; c.setAttribute('aria-label', 'The game on this computer');
-    [MG.web.canInstall() && btn('Install the game', 'quiet', MG.web.install), MG.web.on && btn('Check for updates', 'quiet', MG.web.check, 'page'), document.fullscreenEnabled && btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', 'quiet full', fullScreen)].forEach(function (b) { if (b) c.appendChild(b); });
+    [(MG.web.canInstall() || MG.web.byHand()) && btn('Install the game', 'quiet', MG.web.install), MG.web.on && btn('Check for updates', 'quiet', MG.web.check, 'page'), document.fullscreenEnabled && btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', 'quiet full', fullScreen)].forEach(function (b) { if (b) c.appendChild(b); });
   }
   function fullScreen() {
     if (document.fullscreenElement) document.exitFullscreen();
-    else document.documentElement.requestFullscreen().then(function () { tell('Full screen. The Escape key also leaves it.'); }, function () { say('The browser did not allow full screen. The F11 key does the same.'); });
+    else document.documentElement.requestFullscreen().then(function () { if (!MG.touch) tell('Full screen. The Escape key also leaves it.'); }, function () { say(MG.touch ? 'The browser did not allow full screen.' : 'The browser did not allow full screen. The F11 key does the same.'); });
   }
   document.addEventListener('fullscreenchange', function () { [].forEach.call(document.querySelectorAll('.full'), function (b) { b.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; }); });
   function begin() {
@@ -8680,7 +8783,7 @@ window.MG.shiftWords = {
     arriving = false; list.dataset.arrows = '1';
     s.items.forEach(function (it, i) {
       var got = st.found[st.stop + '.' + it.id], b = btn('', 'clue-btn' + (got ? ' got' : ''), function () { clue(st.stop, it); }, 'page'); b.dataset.clue = it.id;
-      b.appendChild(el('b', got || S().pins ? '' : 'ring', got ? '✓' : S().pins ? String(i + 1) : '')); b.appendChild(el('span', '', [it.label])); list.appendChild(el('li', '', b));
+      b.appendChild(el('b', got || pins() ? '' : 'ring', got ? '✓' : pins() ? String(i + 1) : '')); b.appendChild(el('span', '', [it.label])); list.appendChild(el('li', '', b));
     });
     next = btn(s.last ? 'Name the suspect' : 'Choose the next stop', 'main wide', function () {
       if (left) { say('Look at all four clues first.'); note.classList.remove('nudge'); void note.offsetWidth; note.classList.add('nudge'); return; }
@@ -8719,12 +8822,12 @@ window.MG.shiftWords = {
       }
       function off() { if (lit) lit.classList.remove('on'); scene.classList.remove('pointing'); row.classList.remove('lit-row'); }
       function open() { clue(st.stop, it, true); }
-      function put(e, b) { e.style.left = b.x + '%'; e.style.top = b.y + '%'; e.style.width = b.w + '%'; e.style.height = b.h + '%'; e.addEventListener('mouseenter', on); e.addEventListener('mouseleave', off); places.push([b.w * b.h, e]); }
+      function put(e, b) { e.style.left = b.x + '%'; e.style.top = b.y + '%'; e.style.width = b.w + '%'; e.style.height = b.h + '%'; point(e, on, off); places.push([b.w * b.h, e]); }
       var row = list.querySelector('[data-clue="' + it.id + '"]'), b = btn('', 'thing', open, 'page'), disc;
       b.dataset.thing = it.id; b.setAttribute('aria-label', (i + 1) + '. ' + it.label + (got ? ' (found)' : '')); put(b, main);
       boxes.forEach(function (q) { if (q === main) return; var e = el('span', 'thing'); put(e, q); e.addEventListener('click', function () { b.click(); }); });
-      if (S().pins || got || !parts.length) { disc = el('span', 'disc' + (got ? ' got' : '') + (got && it.id === justFound ? ' new' : ''), got ? '✓' : String(i + 1)); disc.style.left = it.spot[0] + '%'; disc.style.top = it.spot[1] + '%'; disc.setAttribute('aria-hidden', 'true'); disc.addEventListener('mouseenter', on); disc.addEventListener('mouseleave', off); disc.addEventListener('click', function () { b.click(); }); places.push([0, disc]); }
-      row.addEventListener('mouseenter', on); row.addEventListener('mouseleave', off);
+      if (pins() || got || !parts.length) { disc = el('span', 'disc' + (got ? ' got' : '') + (got && it.id === justFound ? ' new' : ''), got ? '✓' : String(i + 1)); disc.style.left = it.spot[0] + '%'; disc.style.top = it.spot[1] + '%'; disc.setAttribute('aria-hidden', 'true'); point(disc, on, off); disc.addEventListener('click', function () { b.click(); }); places.push([0, disc]); }
+      point(row, on, off);
       [b, row].forEach(function (q) { q.addEventListener('focus', function () { if (q.matches(':focus-visible')) on(); }); q.addEventListener('blur', off); });
     });
     places.sort(function (a, b) { return b[0] - a[0]; }).forEach(function (q, n) { q[1].style.zIndex = 3 + n; }); // the smaller thing is on top, so it can always be reached
@@ -8780,7 +8883,7 @@ window.MG.shiftWords = {
       } else {
         b = btn('', 'thing peek', function () { leftBehind(q, back); }, 'page'); b.setAttribute('aria-label', had ? q.it.title + ' (found)' : 'Something in the picture'); ['left', 'top', 'width', 'height'].forEach(function (k, n) { b.style[k] = q.it.spot[n] + '%'; });
         tip = scene.querySelector('.thing-name'); var on = function () { tip.textContent = had ? '✓ ' + q.it.title : 'What is that?'; tip.style.left = Math.max(14, Math.min(86, q.it.spot[0] + q.it.spot[2] / 2)) + '%'; tip.style.top = q.it.spot[1] - 1.5 + '%'; tip.classList.remove('below'); scene.classList.add('peeking'); }, off = function () { scene.classList.remove('peeking'); };
-        b.addEventListener('mouseenter', on); b.addEventListener('mouseleave', off); b.addEventListener('focus', function () { if (b.matches(':focus-visible')) on(); }); b.addEventListener('blur', off);
+        if (MG.touch) b.classList.add('finger'); point(b, on, off); b.addEventListener('focus', function () { if (b.matches(':focus-visible')) on(); }); b.addEventListener('blur', off);
       }
       b.dataset.left = q.kind; scene.appendChild(b);
     });
@@ -8862,18 +8965,21 @@ window.MG.shiftWords = {
   }
   function wasAt(id) { return kase.stops.some(function (s, n) { return n <= st.stop && s.place === id; }); }
   SCREEN.map = function (root) {
-    var q = choices(), box = el('div', 'map'), pins = el('div', 'pins'), line = el('div', 'years'), status = el('p', 'status'), travel, notes, i = st.stop, hintBox = el('div', 'hint-box');
+    var q = choices(), box = el('div', 'map'), pins = el('div', 'pins'), line = el('div', 'years'), names = el('div', 'place-list'), status = el('p', 'status'), travel, notes, i = st.stop, hintBox = el('div', 'hint-box');
     if (q.places.indexOf(st.place) < 0) st.place = ''; if (q.years.indexOf(st.year) < 0) st.year = 0;
     box.innerHTML = MG.map.svg(q.places.some(function (id) { return MG.map.at(kase.places[id]).close; }), kase.stops.slice(0, i + 1).map(function (s) { return placeOf(s); })); pins.dataset.arrows = '1'; line.dataset.arrows = '1'; status.setAttribute('aria-live', 'polite');
-    q.places.forEach(function (id) {
+    names.dataset.arrows = '1';
+    q.places.forEach(function (id, n) {
       var p = kase.places[id], a = MG.map.at(p), tried = st.tried[i + ':' + id], here = wasAt(id), b = btn('', 'pin side-' + (p.side || 'r') + (tried || here ? ' tried' : ''), function () { st.place = id; save(); paint(); }), t;
       t = el('span', 'tag', [el('b', '', (tried || here ? '✓ ' : '') + (S().level === 'expert' && p.tag || p.name)), S().level === 'expert' ? null : el('small', '', p.land)]);
-      b.appendChild(el('i')); b.appendChild(t); b.style.left = a.x + '%'; b.style.top = a.y + '%'; b.dataset.place = id;
+      b.appendChild(el('i')); b.firstChild.dataset.n = n + 1; b.appendChild(t); b.style.left = a.x + '%'; b.style.top = a.y + '%'; b.dataset.place = id;
+      var row = btn('', 'place-btn' + (tried || here ? ' tried' : ''), function () { st.place = id; save(); paint(); if (!st.year) line.scrollIntoView({ block: 'nearest' }); }); // on a phone the names have no room on the map: numbers there, and this list
+      row.appendChild(el('b', '', String(n + 1))); row.appendChild(el('span', '', [(tried || here ? '✓ ' : '') + (S().level === 'expert' && p.tag ? p.tag.replace(/\n/g, ' ') : p.name), S().level === 'expert' ? null : el('small', '', p.land)])); row.dataset.place = id; names.appendChild(row);
       b.setAttribute('aria-label', full(p) + (here ? ', you have been here' : tried ? ', already tried' : '')); pins.appendChild(b);
     });
     q.years.forEach(function (y) { var tried = st.tried[i + ':' + y], b = btn('', 'year' + (tried ? ' tried' : ''), function () { st.year = y; save(); paint(); }); b.appendChild(el('i')); b.appendChild(el('span', '', (tried ? '✓ ' : '') + y)); b.dataset.year = y; b.setAttribute('aria-label', y + (tried ? ', already tried' : '')); line.appendChild(b); });
     function paint() {
-      [].forEach.call(pins.children, function (b) { var on = b.dataset.place === st.place; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      [].concat.apply([], [pins, names].map(function (x) { return [].slice.call(x.children); })).forEach(function (b) { var on = b.dataset.place === st.place; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
       [].forEach.call(line.children, function (b) { var on = +b.dataset.year === st.year; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
       var p = kase.places[st.place];
       status.textContent = p && st.year ? 'You chose ' + full(p) + ', ' + st.year + '.' : p ? 'You chose ' + full(p) + '. Now choose a year.' : st.year ? 'You chose ' + st.year + '. Now choose a place.' : 'Choose one place on the map and one year on the timeline.';
@@ -8899,8 +9005,8 @@ window.MG.shiftWords = {
     root.appendChild(topBar('Choose the next stop'));
     root.appendChild(el('div', 'mapscreen', [
       el('div', 'map-col', [el('div', 'map-box', box), el('div', 'line-box', [line])]),
-      el('div', 'side', [el('div', 'side-scroll', [heading('Where and when?', 'place-h'), el('div', 'notes', notes), hintBox]), el('div', 'side-foot', [status, travel, btn('Back to ' + placeOf(stopNow()).name, 'wide', function () { go('stop'); }, 'page')])])]));
-    travel.classList.add('wide'); below(root.querySelector('.side-scroll'));
+      el('div', 'side', [el('div', 'side-scroll', [heading('Where and when?', 'place-h'), el('div', 'notes', notes), names, hintBox]), el('div', 'side-foot', [status, travel, btn('Back to ' + placeOf(stopNow()).name, 'wide', function () { go('stop'); }, 'page')])])]));
+    travel.classList.add('wide'); below(root.querySelector('.side-scroll')); below(root.querySelector('.mapscreen'));
   };
 
   // ---------- a wrong turn: always a true story, and always a clear way back ----------
@@ -9089,7 +9195,7 @@ window.MG.shiftWords = {
   function apply() { document.documentElement.dataset.text = S().text; document.documentElement.dataset.motion = S().motion; MG.sound.refresh(); if (S().read === 'off') MG.voice.stop(); }
   function settings() {
     var d = dialog('wide', 'Settings', { onClose: function () { var s = document.body.dataset.screen; if (SCREEN[s]) show(s); } }), grid = el('div', 'set-grid'), msg = el('p', 'reply'), file = el('input'); msg.setAttribute('aria-live', 'polite');
-    ['level', 'hints', 'pins', 'text', 'motion', 'music', 'sfx', 'places', 'volume'].forEach(function (k) { grid.appendChild(choice(k)); });
+    ['level', 'hints', 'pins', 'text', 'motion', 'music', 'sfx', 'places', 'volume'].forEach(function (k) { if (k !== 'pins' || !MG.touch) grid.appendChild(choice(k)); });
     if (MG.voice.can()) {
       grid.appendChild(choice('read')); grid.appendChild(choice('speed'));
       var sel = el('select', 'field'), lab = el('fieldset', 'choice', [el('legend', '', 'Voice'), sel]); sel.setAttribute('aria-label', 'Voice'); if (MG.voice.recorded()) sel.appendChild(new Option('The old-timer', '')); if (MG.voice.voices().length || !MG.voice.recorded()) sel.appendChild(new Option(MG.voice.recorded() ? 'A voice of this computer' : 'Choose for me', MG.voice.recorded() ? MG.voice.COMPUTER : ''));
@@ -9097,7 +9203,7 @@ window.MG.shiftWords = {
       sel.addEventListener('change', function () { S().voice = sel.value; save(); MG.voice.read(['Hello. This is my voice.']); }); grid.appendChild(lab); if (MG.voice.recorded()) lab.appendChild(el('p', 'small-note', MG.web.on && !MG.web.voiceHere() ? 'The old-timer is on his way to this computer. It takes a few minutes, one time only.' : 'The old-timer is a voice made with a computer program.'));
     } else grid.appendChild(el('fieldset', 'choice', [el('legend', '', 'Reading aloud'), el('p', 'small-note', 'This browser has no voices that work without the internet.')]));
     if (document.fullscreenEnabled) grid.appendChild(el('fieldset', 'choice', [el('legend', '', 'Full screen'), el('div', 'opts', btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', 'opt full', fullScreen))]));
-    file.type = 'file'; file.accept = '.magpie,.json,application/json'; file.hidden = true;
+    file.type = 'file'; if (!MG.touch) file.accept = '.magpie,.json,application/json'; /* a phone does not know this kind of file, and would not let you choose it */ file.hidden = true;
     file.addEventListener('change', function () { var f = file.files[0]; if (!f) return; f.text().then(function (t) { var e = MG.save.put(t); if (e) { msg.textContent = e; return; } data = MG.save.data; apply(); d.close(true); pickCase(); show('title'); say('Your saved game is back.'); }); file.value = ''; });
     grid.appendChild(el('fieldset', 'choice', [el('legend', '', 'Your saved game'), el('p', 'small-note', 'The game saves by itself, in this browser. You can also keep a copy in a file.'), el('div', 'opts', [
       btn('Save a copy', 'opt', function () { var a = el('a'); a.href = URL.createObjectURL(new Blob([MG.save.text()], { type: 'application/json' })); a.download = 'my-trail.magpie'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); msg.textContent = 'The copy is in your Downloads folder. It is called "my-trail.magpie".'; }),
@@ -9139,8 +9245,25 @@ window.MG.shiftWords = {
     if (MG.shift.isOpen(data)) steps.push(['The Night Shift', 'Trails without end, short or long. Glass pictures are missing from a drawer. Each trail that you finish gives the drawer a light, and the pictures bring you new ranks.']);
     d.box.appendChild(el('ol', 'how', steps.map(function (s) { return el('li', '', [el('b', '', s[0]), el('p', '', s[1])]); })));
     d.box.appendChild(el('p', '', 'There is no clock and no score. The game saves by itself. The history is true; the Magpie, her helpers and the people you talk to are invented.'));
-    d.box.appendChild(el('p', 'small-note', 'With the keyboard: Tab or the arrow keys move, Enter chooses, Escape closes.'));
+    d.box.appendChild(el('p', 'small-note', MG.touch ? 'Turn your phone sideways for a bigger picture. The Back button of the phone closes a window.' : 'With the keyboard: Tab or the arrow keys move, Enter chooses, Escape closes.'));
     d.box.appendChild(el('div', 'row foot', [readButton(function () { return [].concat.apply([], steps); }), btn('Something\'s wrong', 'quiet', MG.report.open), btn('Got it', 'main', function () { d.close(); })])); autoRead(d.box);
+  }
+
+  // ---------- a phone ----------
+  if (MG.touch) {
+    document.documentElement.dataset.touch = '1';
+    // A finger leaves no mouse behind: without this, the last thing you touched would keep its gold edge
+    [].forEach.call(document.styleSheets, function (f) { var l; try { l = f.cssRules; } catch (e) { return; } (function walk(rules) { [].forEach.call(rules, function (r) { if (r.selectorText && /:hover/.test(r.selectorText)) { var s = r.selectorText.replace(/:is\([^)]*\)|:not\([^)]*\)/g, function (q) { return q.replace(/,/g, '\u0001'); }).split(',').filter(function (q) { return !/:hover/.test(q.replace(/:not\([^)]*\)/g, '')); }).join(',').replace(/\u0001/g, ','); r.selectorText = s || '.no-mouse-here'; } if (r.cssRules) walk(r.cssRules); }); })(l); });
+    // The Back button of the phone closes the window on top, then goes to the start page, and only then leaves the game
+    var held = false, hold = function () { if (held) return; held = true; try { history.pushState({ magpie: 1 }, ''); } catch (e) { /* then Back leaves the page, as always */ } };
+    addEventListener('click', function () { setTimeout(hold, 0); }, true);
+    addEventListener('popstate', function () {
+      if (!held) return; held = false;
+      if (dialogs.length) { dialogs[dialogs.length - 1].close(); hold(); } else if (document.body.dataset.screen !== 'title') { show('title'); hold(); } else history.back();
+    });
+    // Turned around: the page is drawn again, because the fingers need other places
+    var way = matchMedia('(orientation: portrait)'), turned = function () { if (!dialogs.length && /^(stop|map)$/.test(document.body.dataset.screen) && !app.classList.contains('arriving') && !app.classList.contains('settling')) show(document.body.dataset.screen); };
+    if (way.addEventListener) way.addEventListener('change', turned); else way.addListener(turned);
   }
 
   // ---------- start ----------

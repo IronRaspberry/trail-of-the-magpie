@@ -1,9 +1,8 @@
 {
- "version": "1.5.0",
- "sha256": "76bf15fd01b68ee10dee7448577ab5b06f3b4d4d3b4c94c60509f56e0b89a45c",
+ "version": "1.6.0",
+ "sha256": "9e0e1c348d6921acbef19382e1a0fa7901f0756fec808537b5e42646fce223ce",
  "news": [
-  "A fifth case: The Space Case. Somebody has stolen the hand of the Canadarm.",
-  "Five new places, from a palace in 1206 to the Space Station.",
-  "Twelve new moments for the Night Shift."
+  "The game now works on a phone, upright and on its side.",
+  "To take your game along: choose \"Save a copy\" in Settings, send the file to your phone, and choose \"Open a copy\" there."
  ]
 }

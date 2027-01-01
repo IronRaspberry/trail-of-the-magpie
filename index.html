@@ -29,10 +29,10 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 .frame { aspect-ratio: 3 / 2; } .frame, .face, .scene, .postcard, .doc, .map { box-shadow: 0 10px 26px rgba(5, 10, 24, .38); }
 .frame, .face { border: 8px solid var(--paper); } .face { aspect-ratio: 300 / 340; background: var(--paper); }
 
-.btn { font: 600 1rem/1.2 var(--head); color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 8px; padding: .55em 1.05em; min-height: 44px; cursor: pointer; box-shadow: 0 3px 0 rgba(26, 32, 48, .9); transition: box-shadow .12s, background-color .12s; }
+.btn { font: 600 1rem/1.2 var(--head); color: var(--ink); background: linear-gradient(#fffdf6, #f6ebd0); border: 2px solid var(--ink); border-radius: 8px; padding: .55em 1.05em; min-height: 44px; cursor: pointer; box-shadow: 0 3px 0 rgba(26, 32, 48, .9); transition: box-shadow .12s, background-color .12s; }
 .btn:hover { background: #fff; box-shadow: 0 3px 0 rgba(26, 32, 48, .9), 0 0 0 4px var(--gold); } .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(26, 32, 48, .9); }
 .btn:focus-visible, .field:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
-.btn.main { background: linear-gradient(#c5432e, #a93322); color: #fff; border-color: #8c2718; box-shadow: 0 3px 0 #641a10, inset 0 1px 0 rgba(255, 255, 255, .28); } .btn.main:hover { background: #a93322; box-shadow: 0 3px 0 #641a10, 0 0 0 4px var(--gold); } .btn.main:active { box-shadow: 0 1px 0 #641a10; }
+.btn.main { background: linear-gradient(#c5432e, #a93322); color: #fff; border-color: #8c2718; box-shadow: 0 3px 0 #641a10, inset 0 0 0 2px rgba(255, 226, 170, .34); } .btn.main:hover { background: #a93322; box-shadow: 0 3px 0 #641a10, inset 0 0 0 2px rgba(255, 226, 170, .5), 0 0 0 4px var(--gold); } .btn.main:active { box-shadow: 0 1px 0 #641a10; }
 .btn[aria-disabled=true], .btn[aria-disabled=true]:hover, .btn[aria-disabled=true]:active { background: #e3d3ab; border: 2px dashed #9c8c66; color: #575140; cursor: default; box-shadow: none; transform: none; }
 .btn.quiet { background: transparent; border-color: currentColor; font-size: .9rem; padding: .4em .8em; box-shadow: none; } .btn.quiet:hover { box-shadow: 0 0 0 3px var(--gold); background: rgba(255, 255, 255, .55); }
 .btn.wide { width: 100%; }
@@ -283,6 +283,50 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 .report textarea { resize: vertical; } .report .note { margin-bottom: .9rem; } .report-what { font: 600 1.25rem var(--head); }
 .report-two { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.6rem; align-items: start; } .report-two canvas { width: min(58vh, 44vw, 460px); height: auto; image-rendering: pixelated; border: 2px solid var(--ink); } .report-two .small-note { overflow-wrap: anywhere; }
 @media (max-width: 700px) { .report-two { grid-template-columns: 1fr; } .report-two canvas { width: min(70vh, 100%); order: -1; margin: 0 auto; } }
+
+/* ---------- signs: small drawings in front of the words of a button (js/game.js, ICON) ---------- */
+.btn[data-i]::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin: -.1em .42em -.1em -.1em; vertical-align: -.16em; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+[data-i=book] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4,5 Q8,3 12,6 V20 Q8,17 4,19Z M20,5 Q16,3 12,6 V20 Q16,17 20,19Z' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=gear] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='4.2' stroke-dasharray='3.3 3.3' d='M12,3.6 a8.4,8.4 0 1 0 0.01,0'/%3E%3Ccircle cx='12' cy='12' r='5.6' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E"); } [data-i=home] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3,12 L12,4 L21,12 M6,10 V20 H18 V10 M10.5,20 V14.5 H13.5 V20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=ear] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3,9 H7 L12,5 V19 L7,15 H3Z'/%3E%3Cpath d='M15.500,9 Q17.500,12 15.500,15 M18.500,6.500 Q22,12 18.500,17.500' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=bulb] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9,17 Q9,14.500 7.300,13 Q5,10.500 6,7.500 Q7.500,3.500 12,3.500 Q16.500,3.500 18,7.500 Q19,10.500 16.700,13 Q15,14.500 15,17Z M9.500,20.500 H14.500' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=frame] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3,5 H21 V19 H3Z M7,9 H17 V15 H7Z' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=case] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3,8 H21 V19 H3Z M9,8 V5 H15 V8 M3,13 H21' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=help] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.500,9 Q8.500,5 12,5 Q15.500,5 15.500,8.500 Q15.500,11 12,12.500 V14.500 M12,18.800 V19' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=turn] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.500,10 A8,8 0 1 0 20,13.500 M20,4.500 V10 H14.500' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=down] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12,4 V15 M7,10.500 L12,15.500 L17,10.500 M4.500,20 H19.500' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=full] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4,9 V4 H9 M15,4 H20 V9 M20,15 V20 H15 M9,20 H4 V15' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=drink] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4,9 H17 V15 Q17,20 12,20 H9 Q4,20 4,15Z'/%3E%3Cpath d='M17,11 Q21,10.500 20.500,13.500 Q20,16 17,15.500 M8,6 Q7,4.500 8,3 M12.500,6 Q11.500,4.500 12.500,3' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=music] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='7' cy='18' rx='3.600' ry='2.800'/%3E%3Cellipse cx='17' cy='16' rx='3.600' ry='2.800'/%3E%3Cpath d='M10,18 V6 L20,4 V16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10,5 L20,3 V7 L10,9Z'/%3E%3C/svg%3E"); } [data-i=scarf] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4,6 Q12,11 20,6 V10 Q17,12.500 14.500,13 L17,21 H11.500 L10,13.300 Q6.500,12.500 4,10Z'/%3E%3C/svg%3E"); } [data-i=hand] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20,3 Q9,5 6.500,15 L4,21 L6,21 L8,16.500 Q16,15 17,10 L14.500,10 L18.500,8Z'/%3E%3C/svg%3E"); }
+[data-text=xlarge] .bar .btn[data-i]::before { display: none; }
+
+/* ---------- buttons and windows ---------- */
+.dialog > h2 { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 32'%3E%3Cpath d='M10,29 Q1,16 8,2 Q17,13 12,29Z' fill='%23e6ab3c'/%3E%3Cpath d='M14,29 Q12,14 25,5 Q27,20 17,29Z' fill='%234fb0b4'/%3E%3Cpath d='M10,29 L8,6 M15,29 L23,9' stroke='%23122038' stroke-width='1' fill='none'/%3E%3C/svg%3E") 1.35rem 50% / auto 1.55rem no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e6ab3c' stroke-width='1.700'%3E%3Cpath d='M48,42 A42,42 0 0 1 6,0' opacity='.45'/%3E%3Cpath d='M48,30 A30,30 0 0 1 18,0' opacity='.65'/%3E%3Cpath d='M48,18 A18,18 0 0 1 30,0' opacity='.9'/%3E%3Cpath d='M43.100,17.300 L36.500,40.400 M34.700,12.300 L18.300,29.700 M30.700,4.900 L7.600,11.500' opacity='.55'/%3E%3C/g%3E%3C/svg%3E") right 3px top 0 / auto calc(100% - 6px) no-repeat, linear-gradient(#24416e, #142541); padding-left: 3.4rem; box-shadow: inset 0 -5px 0 -3px rgba(230, 171, 60, .55), 0 5px 12px rgba(5, 10, 24, .22); }
+.book > h2 { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 32'%3E%3Cpath d='M10,29 Q1,16 8,2 Q17,13 12,29Z' fill='%23e6ab3c'/%3E%3Cpath d='M14,29 Q12,14 25,5 Q27,20 17,29Z' fill='%234fb0b4'/%3E%3Cpath d='M10,29 L8,6 M15,29 L23,9' stroke='%23122038' stroke-width='1' fill='none'/%3E%3C/svg%3E") 1.35rem 50% / auto 1.55rem no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e6ab3c' stroke-width='1.700'%3E%3Cpath d='M48,42 A42,42 0 0 1 6,0' opacity='.45'/%3E%3Cpath d='M48,30 A30,30 0 0 1 18,0' opacity='.65'/%3E%3Cpath d='M48,18 A18,18 0 0 1 30,0' opacity='.9'/%3E%3Cpath d='M43.100,17.300 L36.500,40.400 M34.700,12.300 L18.300,29.700 M30.700,4.900 L7.600,11.500' opacity='.55'/%3E%3C/g%3E%3C/svg%3E") right 3px top 0 / auto calc(100% - 6px) no-repeat, linear-gradient(#5a2b1c, #48211a); }
+.dialog { box-shadow: 0 18px 50px rgba(0, 0, 0, .5), 0 0 0 2px #0e1a31, 0 0 0 4px rgba(230, 171, 60, .75); }
+
+/* ---------- the name of a place, like the board of a station ---------- */
+.side .place-h, .hall .place-h { background: linear-gradient(#24416e, #15294a); color: var(--cream); border-radius: 6px; padding: .13em .7em .17em; margin: 0 0 .28rem; box-shadow: inset 0 0 0 2px #15294a, inset 0 0 0 3.500px rgba(230, 171, 60, .85), 0 3px 8px rgba(5, 10, 24, .3); text-align: center; letter-spacing: .02em; font-size: 1.45rem; } .side .place-h::after { display: none; }
+.hall .place-h { display: inline-block; padding: .25em 1.1em .3em; } .ex-text .place-h { color: var(--cream); }
+
+/* ---------- the cases as travel posters ---------- */
+.case-list { grid-template-columns: repeat(auto-fit, minmax(calc(228px * var(--k)), 1fr)); gap: 1rem; }
+.case-btn.poster { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 9px; border: 1px solid #cdb98c; border-radius: 4px; background: #fffaf0; box-shadow: 0 6px 16px rgba(5, 10, 24, .3); position: relative; transition: transform .18s, box-shadow .18s; }
+.case-btn.poster:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(5, 10, 24, .36), 0 0 0 4px var(--gold); } .case-btn.poster.on { border-color: var(--red); box-shadow: 0 0 0 3px var(--red), 0 6px 16px rgba(5, 10, 24, .3); }
+[data-motion=still] .case-btn.poster:hover, [data-motion=off] .case-btn.poster:hover { transform: none; }
+.poster .p-art { aspect-ratio: 4 / 3; border-radius: 0; flex: none; } .poster .p-coin { position: absolute; right: 16px; top: 16px; width: 4.1rem; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--gold); box-shadow: 0 0 0 2px #15294a, 0 5px 12px rgba(5, 10, 24, .5); }
+.poster .case-words { flex: 1; display: flex; flex-direction: column; gap: .35rem; margin-top: 0; } .poster .case-words b { background: linear-gradient(#24416e, #15294a); color: var(--cream); margin: 0; padding: .4rem .7rem .5rem; border-top: 4px solid var(--gold); font-size: 1.22rem; line-height: 1.15; } .poster small { display: block; color: var(--gold); font-size: .85rem; letter-spacing: .06em; }
+.poster .case-blurb { padding: .1rem .3rem 0; font-size: .92rem; line-height: 1.38; } .poster .case-state { margin: auto .3rem .15rem; align-self: flex-start; margin-left: .3rem; padding: .16em .6em .2em; border-radius: 4px; background: #f0dfb4; color: #6b1f30; font-weight: 600; } .poster .case-state.won { background: none; color: var(--good); border: 2px solid; transform: rotate(-3deg); text-transform: uppercase; letter-spacing: .08em; }
+.case-btn.last { grid-column: 1 / -1; }
+
+/* ---------- the museum: a hall with a floor, a rope and a brass plate ---------- */
+.hall { border-bottom: 0; box-shadow: none; padding-bottom: 6.4rem; position: relative; isolation: isolate; background: radial-gradient(ellipse 46% 78% at 21% 34%, rgba(255, 226, 160, .34), rgba(255, 226, 160, 0)), radial-gradient(ellipse 60% 60% at 74% 20%, rgba(255, 226, 160, .13), rgba(255, 226, 160, 0)), repeating-linear-gradient(90deg, #1c4c55 0 34px, #194650 34px 68px); }
+.hall::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 5.2rem; background: linear-gradient(#0c2a31, #0c2a31 5px, var(--gold) 5px 8px, #f3ead6 8px 22px, #cdbf9e 22px 25px, rgba(20, 8, 2, .5) 25px, rgba(20, 8, 2, 0) 46px), repeating-linear-gradient(100deg, #8a5a36 0 88px, #7c4f2e 88px 91px, #94633d 91px 178px, #7c4f2e 178px 181px); }
+.hall::after { content: ""; position: absolute; left: clamp(16px, 3vw, 48px); bottom: .55rem; width: min(38%, 26rem); aspect-ratio: 360 / 114; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 114'%3E%3Cg fill='none' stroke='%237a1f2e' stroke-linecap='round'%3E%3Cpath d='M20,30 Q100,78 180,30 M180,30 Q260,78 340,30' stroke-width='7'/%3E%3Cpath d='M20,28 Q100,76 180,28 M180,28 Q260,76 340,28' stroke='%23a83a49' stroke-width='2.500'/%3E%3C/g%3E%3Cg fill='%23d9a441'%3E%3Cpath d='M15,22 H25 V104 H15Z M175,22 H185 V104 H175Z M335,22 H345 V104 H335Z'/%3E%3Ccircle cx='20' cy='17' r='8'/%3E%3Ccircle cx='180' cy='17' r='8'/%3E%3Ccircle cx='340' cy='17' r='8'/%3E%3Cellipse cx='20' cy='106' rx='17' ry='5'/%3E%3Cellipse cx='180' cy='106' rx='17' ry='5'/%3E%3Cellipse cx='340' cy='106' rx='17' ry='5'/%3E%3C/g%3E%3Cg fill='%238f6420'%3E%3Cpath d='M21,22 H25 V104 H21Z M181,22 H185 V104 H181Z M341,22 H345 V104 H341Z'/%3E%3C/g%3E%3C/svg%3E") center bottom / contain no-repeat; filter: drop-shadow(0 4px 3px rgba(20, 8, 2, .45)); pointer-events: none; }
+.hall .ex-pic .small-note { width: fit-content; max-width: 100%; margin: .8rem auto 0; padding: .4em 1.1em .45em; color: #2c1e08; text-align: center; border-radius: 3px; background: radial-gradient(circle at 7px 50%, #6e4a12 2px, #0000 2.500px), radial-gradient(circle at calc(100% - 7px) 50%, #6e4a12 2px, #0000 2.500px), linear-gradient(#f6dc9c, #cf9f45); box-shadow: 0 3px 7px rgba(3, 8, 16, .45), inset 0 1px 0 rgba(255, 255, 255, .5); }
+
+/* ---------- what you know about the thief: cards with a sign ---------- */
+.thief [data-i] { position: relative; padding-left: 3.5rem; } .thief [data-i]::before { content: ""; position: absolute; left: .9rem; top: 50%; width: 1.9rem; height: 1.9rem; transform: translateY(-50%); background: var(--gold); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; } .thief .unknown[data-i]::before { background: #c9d0da; }
+@media (max-width: 1000px) { .hall::after { display: none; } .bar .btn[data-i]::before { display: none; } }
+[data-i=sneeze] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4,9 Q7,5 10,9 Q13,5 16,9 M8,14 H20 M5,18.500 H15 M19,5 V5.200 M21,9 V9.200' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=smell] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='2.200'/%3E%3Cpath d='M12,4.500 Q9,0.500 7.500,4 Q6,7.500 9.500,7.500 Q5.500,10 9,11.500 Q11.500,12 12,9.500 Q12.500,12 15,11.500 Q18.500,10 14.500,7.500 Q18,7.500 16.500,4 Q15,0.500 12,4.500 M12,12 V22 M12,19 Q8,19 7,15.500 M12,17.500 Q16,17.500 17,14' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=skate] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7,3 H13 L13.500,9 Q20,10.500 20,15 H6.500Z'/%3E%3Cpath d='M9,15 V19 M17,15 V19 M4,19 H19 Q22,19 22,16.500' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=lose] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.500,9 Q8.500,4.500 12,4.500 Q15.500,4.500 15.500,8.500 Q15.500,11 12,12.500 V14.500 M12,18.800 V19' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=eat] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12,7 Q8,4 5.500,7 Q3,11 6.500,17 Q9,21.500 12,19.500 Q15,21.500 17.500,17 Q21,11 18.500,7 Q16,4 12,7Z'/%3E%3Cpath d='M12,7 Q12,3.500 15,2' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=glove] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7,21 V12 L5,7.500 Q5.200,5.500 7,6.500 L9,10 V4 Q10.200,2.300 11.400,4 V3 Q12.600,1.500 13.800,3.300 V4.500 Q15,3.200 16.200,5 V10 L18.500,8.500 Q20,8.600 19.500,10.300 L16.500,15.500 V21Z'/%3E%3C/svg%3E"); } [data-i=seat] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7,3 V21 M7,13 H17 V21 M7,3 Q11,3 11,8 V13' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=busy] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12,3.500 A8.500,8.500 0 1 0 12.010,3.500 M12,7.500 V12 L15.500,14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=fear] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5,21 V10 Q5,3 12,3 Q19,3 19,10 V21 L16,18.500 L12,21 L8,18.500Z M9.500,10 V10.300 M14.500,10 V10.300' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } [data-i=ride] { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6' cy='16' r='4' fill='none' stroke='%23000' stroke-width='1.900'/%3E%3Ccircle cx='18' cy='16' r='4' fill='none' stroke='%23000' stroke-width='1.900'/%3E%3Cpath d='M6,16 L9.500,9 H16 L18,16 M9.500,9 L12.500,16 L16,9 M8,7 H11 M15,6 H18' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* ---------- the finish: the grain of a printed poster on every picture, and a cut mat around it ---------- */
+.pic::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--print, none); } .scene > .pic::after, .frame::after { box-shadow: inset 0 0 0 1px rgba(10, 16, 32, .4), inset 0 3px 9px rgba(10, 16, 32, .4); }
+.year.on i { width: 34px; height: 34px; margin: -5px 0 -3px; border-width: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23e6ab3c'/%3E%3Cg fill='%2315294a'%3E%3Cpath d='M9,16 H24 V25 H9Z'/%3E%3Cpath d='M23,10 H32 V25 H23Z'/%3E%3Cpath d='M11,10 H15 V16 H11Z'/%3E%3Cpath d='M6,29 L9,23 V29Z'/%3E%3C/g%3E%3Cpath d='M25.500,12.500 H29.500 V17 H25.500Z' fill='%23fdf3dc'/%3E%3Ccircle cx='14' cy='28' r='3.400' fill='%23b83a27'/%3E%3Ccircle cx='21.500' cy='28' r='3.400' fill='%23b83a27'/%3E%3Ccircle cx='29' cy='28' r='3.400' fill='%23b83a27'/%3E%3C/svg%3E") center / cover; }
+.aurora { animation: aurora 17s ease-in-out infinite; } .aurora.b { animation-duration: 23s; animation-delay: -9s; } @keyframes aurora { 0%, 100% { opacity: .55; transform: translateX(-1.2%); } 50% { opacity: 1; transform: translateX(1.4%) scaleY(1.05); } }
+.sparks { animation: twinkle 6s ease-in-out infinite; } .sparks.b { animation-duration: 8.5s; animation-delay: -4s; }
+
+/* the four small buttons of the start page: tiles with the sign above the words */
+.menu-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.1rem, 1fr)); gap: .5rem; } .menu-row .btn { font-size: .86rem; padding: .5em .3em .45em; line-height: 1.15; } .menu-row .btn[data-i]::before { display: block; width: 1.75em; height: 1.75em; margin: 0 auto .3em; background: #1d3a66; } .menu-row .btn:hover::before { background: var(--red); }
 </style>
 </head>
 <body>
@@ -296,7 +340,7 @@ p { margin: 0 0 .7em; max-width: 62ch; }
 (function () {
   'use strict';
   var MG = window.MG = window.MG || {}, KEY = 'magpie.save.v1', BAK = KEY + '.bak', DAYS = KEY + '.days', UNDO = KEY + '.undo', KEEP = 7, kept = '';
-  MG.version = '1.2.0';
+  MG.version = '1.3.0';
   MG.cases = [];
   MG.addCase = function (c) { MG.cases.push(c); };
   MG.silent = /[?&]silent\b/.test(location.search); // tests
@@ -1315,82 +1359,6 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
   }
   A.s = { sky: sky, stars: stars, peak: peak, fir: fir, firs: firs, cloud: cloud, steam: steam };
 
-  function taper(a, b, ra, rb) { // a limb: two round ends of different size
-    var x = b[0] - a[0], y = b[1] - a[1], m = Math.sqrt(x * x + y * y), u = x / m, v = y / m; function q(t, k) { return (t[0] - v * k).toFixed(1) + ',' + (t[1] + u * k).toFixed(1); }
-    return 'M' + q(a, ra) + 'L' + q(b, rb) + 'A' + rb + ',' + rb + ' 0 0 0 ' + q(b, -rb) + 'L' + q(a, -ra) + 'A' + ra + ',' + ra + ' 0 0 0 ' + q(a, ra) + 'Z';
-  }
-  function satTail(sheen, tail) { // her coat-tails lie on the seat beside her and hang over its edge
-    return p('M228,356 C300,362 356,390 400,452 C350,436 290,430 236,412Z', C.violet) + p('M226,364 C290,384 336,424 368,500 C318,462 270,440 220,420Z', tail[1]) + p('M220,372 C268,400 300,450 316,534 C276,480 246,446 208,424Z', '#0b0e18') + l('M240,372 C306,388 350,414 388,446 M236,384 C288,408 326,444 356,486 M228,392 C264,426 290,470 308,520', C.sea, 2.2, 'opacity="0.75"');
-  }
-  function satLegs(hold) {
-    var B = '#0b0e18', D = '#1a2236', W = '#f7f4ec', s = '', hand = hold ? [112, 262] : [62, 338];
-    s += p(taper([214, 392], [66, 404], 34, 25), D) + p(taper([66, 404], [70, 560], 24, 15), D) + p('M52,520 L88,520 L88,590 L88,602 L78,602 L76,590 C58,598 40,602 18,602 C16,590 34,582 52,570Z', '#141b2c') + l('M53,524 L87,524', C.gold, 5); // the far leg, on the floor
-    s += p(taper([206, 378], [48, 366], 36, 26), B) + p(taper([48, 366], [8, 508], 25, 15), B) + l('M196,356 L60,348', '#2b3a57', 3) + p('M-6,478 L28,488 L10,552 C2,572 -18,592 -40,604 C-50,596 -42,578 -26,560Z', B) + l('M-5,482 L26,491', C.gold, 5); // the near leg, crossed over it
-    s += p(taper([246, 232], [288, 318], 19, 14), W) + p(taper([278, 296], [288, 322], 16, 15), B) + p(taper([288, 322], [186, 366], 15, 11), B) + c(178, 368, 13, B) + l('M212,342 L222,362', C.gold, 5); // the arm that rests
-    if (hold) s += g(hold, 'translate(' + (hand[0] - 14) + ',' + (hand[1] - 22) + ')');
-    var elbow = hold ? [136, 338] : [122, 326]; // the arm in front: on her knee, or with something in the hand
-    s += p(taper([162, 232], elbow, 19, 14), W) + p(taper([(162 + elbow[0] * 2) / 3 - 2, (232 + elbow[1] * 2) / 3], elbow, 16, 15), B) + p(taper(elbow, hand, 15, 11), B) + c(hand[0] - 4, hand[1] - 2, 13, B) + (hold ? p(taper([hand[0] - 6, hand[1] - 4], [hand[0] - 30, hand[1] - 14], 7, 5), B) : p(taper([hand[0] - 4, hand[1]], [hand[0] - 24, hand[1] + 14], 8, 6), B)) + (hold ? l('M' + (hand[0] - 9) + ',' + (hand[1] + 16) + ' l22,6', C.gold, 5) : l('M' + (hand[0] + 16) + ',' + (hand[1] - 14) + ' l-3,24', C.gold, 5));
-    return s;
-  }
-  // ---------- the Magpie, full length, facing left, coat-tails in the wind. Box about 460 x 760, feet at y 745. ----------
-  A.magpie = function (opt) {
-    opt = opt || {};
-    var tail = grad([[C.ink], ['#14455a'], [C.teal], [C.violet]], false), sheen = grad([['#0b0e18'], ['#0b0e18', 0.45], ['#1b4a66', 0.8], [C.violet, 1]], false);
-    var B = '#0b0e18', skin = '#e9b48f', skinD = '#cc8d6c', W = '#f7f4ec', WD = '#c9d3dc', s = tail[0] + sheen[0];
-    // sit: on a seat, legs crossed, for the last carriage (seat under y 410, floor at y 600). hold: a drawing for her front hand, at 0,0. nod: degrees of the head
-    if (opt.sit) s += satTail(sheen, tail);
-    else {
-    // coat-tails: five long feathers
-    s += g(
-      p('M236,330 C300,372 372,392 470,372 C420,412 336,424 262,404Z', C.violet) +
-      p('M232,336 C300,400 384,440 492,444 C424,478 322,476 246,424Z', tail[1]) +
-      p('M228,346 C286,430 366,500 476,528 C398,548 300,524 232,440Z', B) +
-      p('M228,352 C270,450 334,546 428,602 C346,604 262,552 216,446Z', tail[1]) +
-      p('M222,356 C240,460 286,574 356,656 C284,634 222,560 200,448Z', B) +
-      l('M250,368 C318,412 392,440 470,444 M246,384 C300,452 372,506 454,524 M238,392 C276,478 336,552 410,594 M226,398 C248,480 288,568 338,634', C.sea, 2.2, 'opacity="0.75"'), '', 'class="sway"');
-    // legs
-    s += p('M206,372 L252,380 C262,470 262,560 268,660 L274,706 L240,706 C232,600 220,500 206,430Z', '#1a2236');
-    s += p('M164,372 L236,374 C236,470 206,560 196,664 L192,708 L160,708 C160,600 156,480 164,372Z', B) + l('M180,392 C176,500 178,600 174,690', '#2b3a57', 3);
-    // boots
-    s += p('M158,640 L200,640 L196,716 L196,738 L186,738 L184,722 C168,730 150,738 124,738 C122,726 140,718 158,706Z', B) + p('M238,640 L274,640 L280,712 L282,738 L272,738 L268,722 C254,732 238,738 212,738 C210,726 228,718 240,706Z', '#141b2c') + l('M160,648 L198,648', C.gold, 5) + l('M240,648 L273,648', C.gold, 5);
-    // far arm on the hip
-    s += p('M244,214 C276,216 296,244 326,300 C330,312 322,318 312,322 L262,352 L250,334 L292,302 C276,286 254,268 240,250Z', B) + p('M312,322 L262,352 L250,334 L292,302 C300,300 318,306 312,322Z', W) + l('M296,300 L314,320', C.gold, 5);
-    s += p('M246,216 C268,216 284,232 300,258 L276,276 C262,262 248,250 240,238Z', W);
-    }
-    // body: black coat, white waistcoat
-    s += p('M150,214 C176,198 226,196 252,212 C262,250 250,290 240,326 C250,350 258,372 260,394 C228,410 186,408 158,394 C160,368 166,346 172,326 C158,290 146,250 150,214Z', sheen[1]);
-    s += p('M176,206 L204,300 L226,204 C214,198 190,198 176,206Z', W) + p('M172,326 L204,298 L240,326 L236,352 L206,372 L170,350Z', W) + p('M204,298 L240,326 L236,352 L206,372Z', WD);
-    s += c(204, 322, 4, C.gold) + c(204, 340, 4, C.gold) + c(204, 357, 4, C.gold);
-    s += p('M176,206 L204,300 L188,310 L152,232Z', B) + p('M226,204 L204,300 L222,310 L252,226Z', '#1a2236');
-    s += p('M194,206 L204,222 L214,206 L212,238 L204,250 L197,238Z', C.teal) + c(204, 222, 7, C.gold) + c(204, 222, 3.4, C.red); // cravat and pin
-    if (opt.sit) s += satLegs(opt.hold);
-    else {
-    // raised arm: white shoulder flash, long black glove, bangles
-    s += p('M152,216 C130,214 104,206 84,204 L78,232 C104,246 134,256 160,254Z', W) + p('M84,204 L78,232 C62,228 56,216 60,200 L72,112 L98,114 L90,192Z', B) + l('M66,170 L94,173', C.gold, 6) + l('M68,158 L95,161', C.gold, 3);
-    // the silver spike, in her hand
-    if (opt.spike !== false) s += g(p('M-7,-96 L7,-96 L7,26 L0,52 L-7,26Z', C.silver) + p('M0,-96 L7,-96 L7,26 L0,52Z', '#94a5b4') + p('M-17,-110 L15,-110 L19,-96 L-15,-96Z', '#eef3f6') + p('M2,-110 L15,-110 L19,-96 L2,-96Z', '#a9b8c5'), 'translate(84,92) rotate(-14)') + g(p('M0,-26 L5,-5 L26,0 L5,5 L0,26 L-5,5 L-26,0 L-5,-5Z', '#fff'), 'translate(54,-4)', 'class="glint"');
-    s += p('M66,96 C66,84 78,78 90,82 C102,84 106,96 102,108 L98,120 L70,118Z', B) + l('M70,92 L100,96 M69,101 L101,105', '#33425f', 2.4);
-    }
-    // neck and collar
-    s += p('M214,204 L238,122 C262,140 276,170 270,206 C258,222 236,222 226,214Z', B) + p('M222,204 L240,136 C256,152 264,176 260,200Z', C.teal);
-    s += p('M182,150 L216,140 L222,206 C210,216 192,214 184,204Z', skinD) + p('M182,150 L200,150 L204,210 C196,212 188,208 184,204Z', skin);
-    s += p('M184,204 L160,184 L172,222 L194,232Z', '#1a2236');
-    if (opt.nod) s += '<g transform="rotate(' + -opt.nod + ',206,172)">';
-    // head in profile
-    s += p('M172,64 C163,76 160,88 161,97 C156,106 149,113 146,119 C147,123 153,124 156,125 C154,129 153,131 154,133 L158,136 C156,139 156,142 158,144 C157,150 160,157 168,160 C180,164 196,160 206,152 C218,142 222,120 218,96 C212,70 190,52 172,64Z', skin);
-    s += p('M206,152 C196,160 180,164 168,160 C184,156 198,146 204,128 L216,120 C216,134 212,146 206,152Z', skinD);
-    s += p('M153.500,131 C158,128 164,130 169,134 C164,140 159,142.500 156.500,141 L159,136Z', C.red); // lips
-    // mask, with a beak-like point over the nose
-    s += p('M158,90 C170,86 196,86 214,92 L216,108 C204,114 186,116 174,111 C166,114 156,114 150,113 C156,104 158,97 158,90Z', B) + p('M158,90 C170,86 196,86 214,92 L214,96 C196,90 172,90 158,95Z', C.teal);
-    s += p('M164,101 C170,96 180,96 185,102 C179,107 169,107 164,101Z', '#fff') + c(171, 101.500, 3.6, B) + l('M163,100 C170,94 181,94 188,99', B, 2.6);
-    // hair: a sharp bob with a white streak
-    s += p('M160,86 C152,54 182,28 218,36 C256,44 268,82 260,120 C256,142 268,158 288,166 C258,178 222,170 212,148 C216,126 212,104 198,86 C188,78 172,78 160,86Z', B);
-    s += p('M176,42 C212,34 246,60 246,104 C246,130 252,150 268,164 C246,160 232,140 232,112 C232,78 210,52 172,48Z', W) + l('M196,36 C238,44 260,82 254,124', C.blue, 3, 'opacity="0.8"');
-    s += p('M206,40 C214,14 240,-8 272,-14 C262,6 244,30 222,42Z', C.teal) + p('M208,42 C228,18 258,10 286,14 C266,28 244,42 222,46Z', C.violet) + l('M210,40 C226,16 246,0 268,-10 M214,43 C236,26 258,18 280,16', C.ice, 1.6) + c(212, 42, 8, C.gold) + c(212, 42, 4, C.red);
-    s += l('M209,128 L209,138', C.gold, 2.4) + p('M209,136 L215,150 L209,164 L203,150Z', C.gold) + p('M209,136 L215,150 L209,164Z', '#a8741c');
-    if (opt.nod) s += '</g>';
-    return s;
-  };
 })();
 </script>
 <script>
@@ -1530,11 +1498,12 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
     var K = k * (o.tall || (F0 ? 0.94 : 1)), HS = (o.head || 1);
     function M(q) { return [q[0] * m, q[1]]; }
     // a shape in the figure's own measure, with its side in shade: `at` is where the shade starts
-    function solid(q, col, at, tilt, x) { q = q.map(M); var y0 = q[0][1]; return fill(q, col, x) + (at == null ? '' : fill(cut(q, at, y0, 1, tilt || 0), shade(col), x)); }
+    function solid(q, col, at, tilt, x) { q = q.map(M); var y0 = q[0][1]; return fill(q, col, x) + (at == null ? '' : fill(cut(q, at, y0, 1, tilt || 0), shade(col), x) + (lite ? '' : lit(q, tilt || 0))); }
+    function lit(q, tilt) { var a = 1e9, b = -1e9; q.forEach(function (t) { a = Math.min(a, t[0]); b = Math.max(b, t[0]); }); return b - a < 7 ? '' : fill(cut(q, a + (b - a) * 0.17, q[0][1], -1, -tilt), '#fff', 'opacity="0.15"'); } // the edge that the light touches
     function tube(a, b, ra, rb, col, edge, from) { // sleeves and trouser legs; a thin dark edge keeps them apart from what is behind
       a = M(a); b = M(b); var q = limb(a, b, ra, rb), dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / d, ny = dx / d; if (nx * 0.85 + ny * 0.5 < 0) { nx = -nx; ny = -ny; }
       var S0 = a; if (from) a = [a[0] + (b[0] - a[0]) * from, a[1] + (b[1] - a[1]) * from];
-      return [edge && !lite ? fill(limb(a, b, ra + (from ? 0.9 : 1.3), rb + 1.3), edge) : '', fill(q, col) + (lite ? '' : fill(cut(q, a[0] + nx * ra * 0.1, a[1] + ny * ra * 0.1, nx, ny), shade(col)))];
+      return [edge && !lite ? fill(limb(a, b, ra + (from ? 0.9 : 1.3), rb + 1.3), edge) : '', fill(q, col) + (lite ? '' : fill(cut(q, a[0] + nx * ra * 0.1, a[1] + ny * ra * 0.1, nx, ny), shade(col)) + fill(cut(q, a[0] - nx * ra * 0.6, a[1] - ny * ra * 0.6, -nx, -ny), '#fff', 'opacity="0.15"'))];
     }
     function line(q, col, w, x2) { return h.l('M' + q.map(function (t) { t = M(t); return n1(t[0]) + ',' + n1(t[1]); }).join('L'), col, w, x2); }
 
@@ -2127,6 +2096,140 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
     if (o && o.photo) return s;
     s += g(p('M-44,-30 L40,-38 L50,26 L-36,34Z', '#fff7e2') + r(-28, -20, 58, 38, '#9a9488') + p('M-28,18 L0,-4 L12,6 L30,-8 L30,18Z', '#5b5a54'), 'translate(620,868)');
     return s;
+  };
+})();
+</script>
+<script>
+// The Magpie, drawn with care: feathers with barbs, cloth with folds, moonlight along her edges. She faces left. Box about 500 x 780, feet at y 740.
+// A.magpie({ sit, hold, nod, spike }): sit: on a seat, legs crossed (seat under y 410, floor at y 600). hold: a drawing for her front hand, at 0,0. nod: degrees of the head. spike: false = empty hand
+(function () {
+  'use strict';
+  var A = window.MG.art, C = A.C, h = A.h, p = h.p, c = h.c, e = h.e, l = h.l, g = h.g, uid = 0;
+  var INK = '#0a0d17', NAVY = '#1a2440', RIM = '#ffe3b0', W = '#fbf7ee';
+  function n(v) { return (+v).toFixed(1); }
+
+  A.magpie = function (opt) {
+    opt = opt || {}; var key = 'mp' + (++uid), defs = '', count = 0, s = '';
+    function G(x1, y1, x2, y2, stops) { var id = key + '-' + (++count); defs += '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '">' + stops.map(function (q, i) { return '<stop offset="' + (q[1] == null ? i / (stops.length - 1) : q[1]) + '" stop-color="' + q[0] + '"' + (q[2] == null ? '' : ' stop-opacity="' + q[2] + '"') + '/>'; }).join('') + '</linearGradient>'; return 'url(#' + id + ')'; }
+    // One feather along a curve from a to b (bent towards k): the vane, its fine barbs, the quill, and light on the upper edge
+    var TINT = { teal: [INK, '#0f3f52', '#1f8a88', '#5a4fae'], violet: [INK, '#33286a', '#6d57b8', '#b08fe0'], dark: [INK, '#111a30', '#1b3a5e', '#2f8f93'], white: ['#c9d5e2', '#f4f6f8', '#ffffff', '#ffffff'] };
+    function feather(a, k, b, w, tint, rim) {
+      var up = [], dn = [], mid = [], barb = '', i, N = 16, T = TINT[tint];
+      for (i = 0; i <= N; i++) {
+        var t = i / N, u = 1 - t, x = u * u * a[0] + 2 * u * t * k[0] + t * t * b[0], y = u * u * a[1] + 2 * u * t * k[1] + t * t * b[1], dx = 2 * u * (k[0] - a[0]) + 2 * t * (b[0] - k[0]), dy = 2 * u * (k[1] - a[1]) + 2 * t * (b[1] - k[1]), m = Math.hypot(dx, dy) || 1, q = w * Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + t * 0.94)), 0.62) * (0.55 + t * 0.75);
+        if (i === N) q = 0; mid.push([x, y]); up.push([x + dy / m * q * 0.62, y - dx / m * q * 0.62]); dn.push([x - dy / m * q, y + dx / m * q]);
+      }
+      for (i = 2; i < N - 1; i++) { barb += 'M' + mid[i - 1].map(n) + ' Q' + n((mid[i][0] + up[i][0]) / 2) + ',' + n((mid[i][1] + up[i][1]) / 2) + ' ' + up[Math.min(N, i + 1)].map(n) + ' M' + mid[i - 1].map(n) + ' Q' + n((mid[i][0] + dn[i][0]) / 2) + ',' + n((mid[i][1] + dn[i][1]) / 2) + ' ' + dn[Math.min(N, i + 1)].map(n); }
+      function line(z) { return z.map(function (q) { return q.map(n).join(','); }).join(' L'); }
+      return p('M' + line(up) + ' L' + line(dn.slice().reverse()) + 'Z', G(a[0], a[1], b[0], b[1], [[T[0], 0], [T[1], 0.3], [T[2], 0.72], [T[3], 1]])) + p('M' + line(mid) + ' L' + line(dn.slice().reverse()) + 'Z', INK, 'opacity="' + (tint === 'white' ? 0.12 : 0.34) + '"') +
+        l(barb, tint === 'white' ? '#9fb0c4' : '#bfeef0', 0.7, 'opacity="' + (tint === 'white' ? 0.7 : 0.3) + '"') + l('M' + line(mid.slice(0, N - 1)), tint === 'white' ? '#8fa0b5' : '#d8f4f0', w > 14 ? 1.7 : 1, 'opacity="0.75"') + (rim === false ? '' : l('M' + line(up.slice(3)), RIM, w > 14 ? 1.5 : 0.9, 'opacity="0.75"'));
+    }
+    function gold(d, w) { return l(d, '#8a5c17', w) + l(d, '#e6ab3c', w * 0.72) + l(d, '#ffe9ae', w * 0.24); } // a gold band with a light line
+    function gem(x, y, q) { return c(x, y, q, '#8a5c17') + c(x, y, q * 0.86, C.gold) + c(x, y, q * 0.56, '#8f1f1a') + c(x - q * 0.08, y - q * 0.1, q * 0.44, '#d8402c') + c(x - q * 0.2, y - q * 0.24, q * 0.14, '#ffd9c8'); }
+    function button(x, y) { return c(x, y, 4.4, '#8a5c17') + c(x - 0.3, y - 0.4, 3.6, C.gold) + c(x - 1.2, y - 1.4, 1.2, '#fff0c4'); }
+    var cloth = G(148, 0, 268, 0, [[INK, 0], ['#151d33', 0.2], [INK, 0.5], ['#143a55', 0.82], ['#5a4fae', 1]]), glove = G(54, 0, 104, 0, [['#2c3a5c', 0], [INK, 0.34], [INK, 0.7], ['#24324f', 1]]), linen = G(0, 200, 0, 264, [['#ffffff', 0], [W, 0.45], ['#b9c6d8', 1]]);
+
+    if (opt.sit) s += feather([226, 362], [330, 372], [406, 456], 21, 'violet') + feather([224, 372], [310, 394], [376, 506], 22, 'teal') + feather([218, 384], [282, 420], [322, 540], 20, 'dark');
+    else {
+      // ---------- the coat-tails: seven long feathers in the wind ----------
+      s += g(feather([238, 340], [352, 402], [486, 352], 21, 'violet') + feather([238, 346], [356, 430], [508, 416], 24, 'teal') + feather([236, 352], [344, 462], [502, 492], 25, 'dark') + feather([232, 358], [318, 488], [470, 562], 25, 'teal') + feather([228, 364], [290, 512], [420, 622], 24, 'violet') + feather([222, 368], [262, 530], [358, 668], 23, 'dark'), '', 'class="sway"');
+      // ---------- legs ----------
+      var FAR = 'M206,380 C214,450 226,520 231,572 L286,566 C288,500 280,430 264,376Z', NEAR = 'M158,378 C152,440 152,512 155,572 L211,568 C216,510 236,450 246,380Z';
+      s += p(FAR, G(214, 0, 290, 0, [['#0d1322', 0], ['#1f2b49', 0.6], ['#2b3c62', 1]])) + l('M250,400 C262,450 268,510 268,560 M232,420 C242,470 248,520 250,560', '#0a0f1c', 1.6, 'opacity="0.6"') + l('M266,384 C282,440 287,505 285,560', RIM, 1.6, 'opacity="0.55"');
+      s += p(NEAR, G(152, 0, 246, 0, [['#33446c', 0], ['#141c31', 0.22], [INK, 0.6], ['#1a2440', 1]])) + l('M206,392 C200,440 188,500 186,560 M226,398 C214,440 204,470 200,500 M168,396 C166,440 166,480 168,520', '#33446c', 1.5, 'opacity="0.55"') + l('M160,392 C155,450 155,510 158,566', '#9fb6dc', 1.3, 'opacity="0.6"');
+      [[420], [448], [476], [504]].forEach(function (q) { s += c(170 - (q[0] - 420) * 0.03, q[0], 2.2, C.gold); }); // small buttons down the side
+      // ---------- tall boots ----------
+      function boot(dx, dark) {
+        var a = G(150 + dx, 0, 214 + dx, 0, dark ? [['#0e1424', 0], ['#26345a', 0.4], ['#0e1424', 0.7], ['#33446c', 1]] : [['#2c3a5c', 0], ['#0b0f1b', 0.2], ['#33446c', 0.42], [INK, 0.62], ['#1a2440', 1]]);
+        return g(p('M155,572 C149,606 158,644 163,678 L161,702 C150,714 124,718 117,731 L116,740 L170,740 C178,737 185,730 189,721 L192,740 L201,740 L199,700 C199,668 214,614 211,568Z', a) + p('M116,735 L170,735 C178,733 184,727 188,719 L189,721 C185,731 178,737 170,740 L116,740Z', '#05070d') +
+          l('M164,682 C174,688 188,688 198,682 M163,692 C174,698 188,697 198,691', '#4a5e8c', 1.4, 'opacity="0.7"') + l('M124,728 C136,720 152,716 164,712', '#7f97c4', 1.5, 'opacity="0.6"') +
+          p('M151,560 C170,568 196,567 215,556 L213,588 C196,596 172,597 152,590Z', dark ? '#1f2b49' : '#17203a') + p('M151,560 C170,568 196,567 215,556 L214.500,564 C196,574 171,575 151.500,568Z', '#1f8a88') + gold('M152,590 C172,597 196,596 213,588', 3.6) + gold('M151,560 C170,568 196,567 215,556', 2.6) + (dark ? l('M206,598 C206,630 198,664 198,700', RIM, 1.5, 'opacity="0.5"') : ''), 'translate(' + dx + ',0)');
+      }
+      s += boot(76, true) + boot(0, false);
+      // ---------- the arm on her hip ----------
+      s += p('M306,258 C318,274 330,292 334,304 C337,318 327,327 316,332 L268,361 C256,366 244,356 249,344 L294,309 C290,297 285,288 279,281Z', G(250, 0, 336, 0, [['#111a30', 0], [INK, 0.4], ['#24324f', 1]])) + l('M308,264 C320,280 331,296 332,306 C333,316 325,323 314,328 L272,353', RIM, 1.8, 'opacity="0.6"') + l('M296,309 C302,306 310,308 314,314 M290,296 C298,294 306,296 312,302', '#3d5080', 1.5, 'opacity="0.8"');
+      s += l('M262,342 L248,356 M268,346 L254,362 M274,350 L262,366', '#141c31', 8.5) + l('M262,341 L249,354 M268,346 L256,360', '#4a5e8c', 1.3, 'opacity="0.7"');
+      s += p('M246,212 C274,208 298,228 311,258 C309,274 294,286 279,283 C262,270 250,258 240,244Z', linen) + l('M262,222 C274,236 284,252 292,272 M276,222 C288,236 296,248 302,264 M252,232 C262,248 270,258 280,270', '#93a5bf', 1.5, 'opacity="0.7"') + l('M262,213 C284,218 300,236 310,257', RIM, 1.8, 'opacity="0.8"') + gold('M280,284 C294,284 306,274 311,259', 4.6);
+    }
+
+    // ---------- coat, shirt and waistcoat ----------
+    s += p('M147,222 C150,206 176,198 204,200 C232,198 256,206 263,222 C268,256 256,292 243,322 C256,346 266,374 270,404 C250,414 232,411 224,405 C217,384 210,376 205,376 C198,378 190,400 172,411 C160,411 150,402 149,394 C154,366 165,344 171,324 C157,294 145,256 147,222Z', cloth);
+    s += l('M246,330 C257,352 265,378 268,400 M238,334 C247,356 252,380 254,402 M166,340 C160,360 156,380 157,396', '#4a5e8c', 1.4, 'opacity="0.6"') + l('M262,226 C266,256 255,292 243,322 C256,346 266,374 269,402', RIM, 1.8, 'opacity="0.6"');
+    s += p('M176,210 L204,306 L232,208 C216,200 192,200 176,210Z', G(176, 0, 232, 0, [['#ffffff', 0], [W, 0.5], ['#aebdd2', 1]])) + l('M190,226 C194,250 198,270 203,290 M218,226 C214,250 210,268 206,288', '#a9b8cd', 1.3, 'opacity="0.8"');
+    var VEST = 'M172,324 C182,312 194,304 204,299 C216,304 231,313 241,324 C241,342 239,354 235,363 L206,388 L174,361 C170,348 170,336 172,324Z', vest = '', i, j;
+    for (i = 0; i < 6; i++) for (j = 0; j < 8; j++) vest += 'M' + (176 + i * 12 + (j % 2) * 6) + ',' + (306 + j * 11) + ' l3.500,5 l-3.500,5 l-3.500,-5Z ';
+    defs += '<clipPath id="' + key + '-v"><path d="' + VEST + '"/></clipPath>';
+    s += p(VEST, G(172, 300, 240, 380, [['#ffffff', 0], [W, 0.4], ['#a3b4cb', 1]])) + g(l(vest, '#c2a566', 0.8, 'opacity="0.55"') + p('M205,299 L241,320 L236,364 L206,388Z', '#5f7596', 'opacity="0.2"'), '', 'clip-path="url(#' + key + '-v)"') + gold(VEST, 1.8);
+    s += button(204, 318) + button(204, 335) + button(204, 352) + button(205, 368) + l('M206,336 C214,352 226,354 236,342', '#8a5c17', 2.6) + l('M206,336 C214,352 226,354 236,342', '#ffd77e', 1.3, 'stroke-dasharray="2.200 1.600"');
+    // lapels of satin with a gold edge
+    s += p('M176,208 L204,306 L184,316 C168,290 156,262 151,240 L166,233 L152,222 C158,212 168,208 176,208Z', G(150, 210, 204, 300, [['#3d5080', 0], ['#141c31', 0.45], [INK, 1]])) + gold('M176,208 L204,306 M166,233 L151,240', 1.5) + p('M232,206 L204,306 L226,316 C243,290 254,262 259,238 L243,231 L257,220 C250,210 242,206 232,206Z', G(258, 210, 206, 300, [['#3a4f86', 0], ['#1c2947', 0.5], ['#0d1322', 1]])) + gold('M232,206 L204,306 M243,231 L259,238', 1.5);
+    if (opt.sit) {
+      // ---------- on a seat: legs crossed, one arm at rest, the other on her knee or with something in the hand ----------
+      // A limb from a to b with round ends, ra and rb thick; the light falls across it
+      var limb = function (a, b, ra, rb, stops, x) {
+        var L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, nx = uy, ny = -ux, m = Math.max(ra, rb);
+        return p('M' + n(a[0] + nx * ra) + ',' + n(a[1] + ny * ra) + ' L' + n(b[0] + nx * rb) + ',' + n(b[1] + ny * rb) + ' A' + rb + ',' + rb + ' 0 0 1 ' + n(b[0] - nx * rb) + ',' + n(b[1] - ny * rb) + ' L' + n(a[0] - nx * ra) + ',' + n(a[1] - ny * ra) + ' A' + ra + ',' + ra + ' 0 0 1 ' + n(a[0] + nx * ra) + ',' + n(a[1] + ny * ra) + 'Z', G(a[0] + nx * m, a[1] + ny * m, a[0] - nx * m, a[1] - ny * m, stops), x);
+      }, FARC = [['#26345a', 0], ['#1a2440', 0.4], ['#0e1424', 1]], NEARC = [['#3d5080', 0], ['#1a2440', 0.22], [INK, 0.62], ['#1a2440', 1]], GLOVE = [['#3d5080', 0], ['#141c31', 0.35], [INK, 0.7], ['#24324f', 1]], SLEEVE = [['#ffffff', 0], [W, 0.45], ['#a9b8cf', 1]], hand = opt.hold ? [112, 262] : [62, 338], elbow = opt.hold ? [136, 338] : [122, 326];
+      // the far leg, its boot on the floor
+      s += limb([214, 392], [66, 404], 34, 25, FARC) + limb([66, 404], [70, 540], 24, 17, FARC) + p('M46,492 L94,492 C92,530 88,560 88,584 L90,602 L80,602 L77,588 C62,597 42,602 18,602 C15,590 36,581 50,570 C54,550 50,520 46,492Z', G(44, 0, 94, 0, [['#33446c', 0], ['#141c31', 0.3], ['#26345a', 0.6], ['#0d1322', 1]])) + p('M18,598 C42,598 62,593 77,585 L77,588 C62,597 42,602 18,602Z', '#05070d') + p('M45,484 C60,490 80,490 95,484 L94,500 C80,506 60,506 46,500Z', '#1f8a88') + gold('M45,484 C60,490 80,490 95,484', 2.6) + gold('M46,500 C60,506 80,506 94,500', 3.4) + l('M52,566 C62,572 76,572 86,566', '#4a5e8c', 1.4, 'opacity="0.7"');
+      // the near leg, crossed over it
+      s += limb([206, 378], [48, 366], 36, 26, NEARC) + limb([48, 366], [12, 494], 25, 16, NEARC) + l('M200,352 C150,346 96,342 52,346 C38,348 28,358 24,374', '#9fb6dc', 1.5, 'opacity="0.6"') + l('M190,372 C150,364 110,362 72,366 M196,392 C160,386 130,382 100,382 M66,376 C60,384 50,388 42,386', '#4a5e8c', 1.5, 'opacity="0.55"');
+      s += p('M-4,440 L46,454 C36,490 22,520 12,550 C2,574 -18,592 -40,604 C-51,597 -42,578 -27,561 C-14,530 -8,480 -4,440Z', G(-20, 500, 30, 514, [['#4a5e8c', 0], ['#111829', 0.28], ['#33446c', 0.52], [INK, 0.78], ['#1a2440', 1]])) + p('M12,550 C2,574 -18,592 -40,604 L-43,600 C-20,588 -2,572 8,548Z', '#05070d') + p('M-4,432 C10,442 32,449 49,447 L45,465 C28,466 8,460 -6,450Z', '#1f8a88') + gold('M-4,432 C10,442 32,449 49,447', 2.6) + gold('M-6,450 C8,460 28,466 45,465', 3.6) + l('M-14,536 C-6,546 6,550 16,548 M-34,584 C-24,574 -16,566 -12,556', '#7f97c4', 1.4, 'opacity="0.65"');
+      // the arm that rests
+      s += limb([246, 232], [286, 312], 20, 16, SLEEVE) + l('M256,236 C268,256 280,280 288,300 M244,246 C254,266 264,284 274,300', '#93a5bf', 1.4, 'opacity="0.7"') + limb([282, 304], [289, 324], 17, 16, GLOVE) + limb([289, 324], [194, 364], 15, 10, GLOVE) + p('M206,350 C194,350 178,352 168,360 C162,366 164,374 172,376 C186,380 202,378 212,370Z', G(0, 350, 0, 380, GLOVE)) + l('M170,364 C178,362 186,362 192,364 M170,370 C178,369 186,369 192,371', '#6f86b4', 1.2, 'opacity="0.75"') + gold('M272,310 C280,316 292,314 299,302', 4.4) + gold('M214,340 L223,362', 4.4) + l('M296,336 C274,348 250,358 228,366', RIM, 1.4, 'opacity="0.4"');
+      if (opt.hold) s += g(opt.hold, 'translate(' + (hand[0] - 14) + ',' + (hand[1] - 22) + ')');
+      // the arm in front
+      var mid = [(162 + elbow[0] * 2) / 3, (232 + elbow[1] * 2) / 3];
+      s += limb([162, 232], mid, 21, 17, SLEEVE) + l('M' + n(158) + ',238 L' + n(mid[0] + 1) + ',' + n(mid[1] - 8) + ' M170,244 L' + n(mid[0] + 9) + ',' + n(mid[1] - 4), '#93a5bf', 1.4, 'opacity="0.7"') + limb(mid, elbow, 17, 16, GLOVE) + limb(elbow, hand, 15.5, 10.5, GLOVE);
+      var hx = hand[0], hy = hand[1];
+      if (opt.hold) s += p('M' + (hx - 9) + ',' + (hy + 10) + ' c-7,-8 -7,-20 0,-26 c8,-5 20,-2 23,7 c1,8 -2,15 -7,20Z', G(hx - 14, 0, hx + 16, 0, GLOVE)) + l('M' + (hx - 2) + ',' + (hy - 12) + ' l-25,-7 M' + (hx - 2) + ',' + (hy - 4) + ' l-24,-3 M' + (hx - 1) + ',' + (hy + 4) + ' l-20,1', '#05070d', 10) + l('M' + (hx - 2) + ',' + (hy - 12) + ' l-25,-7 M' + (hx - 2) + ',' + (hy - 4) + ' l-24,-3 M' + (hx - 1) + ',' + (hy + 4) + ' l-20,1', '#1c2745', 8) + l('M' + (hx - 5) + ',' + (hy - 15) + ' l-20,-6 M' + (hx - 5) + ',' + (hy - 6.5) + ' l-19,-2.500', '#7f97c4', 1.2, 'opacity="0.8"') + gold('M' + (hx - 9) + ',' + (hy + 17) + ' l23,7', 4.6);
+      else s += l('M' + (hx - 2) + ',' + (hy - 3) + ' l-20,8 M' + (hx) + ',' + (hy + 3) + ' l-19,11 M' + (hx + 3) + ',' + (hy + 8) + ' l-15,12', '#05070d', 10) + p('M' + (hx + 12) + ',' + (hy - 12) + ' c-10,-3 -22,2 -26,10 c0,8 10,16 22,14Z', G(0, hy - 14, 0, hy + 14, GLOVE)) + l('M' + (hx - 2) + ',' + (hy - 3) + ' l-20,8 M' + (hx) + ',' + (hy + 3) + ' l-19,11 M' + (hx + 3) + ',' + (hy + 8) + ' l-15,12', '#1c2745', 8) + l('M' + (hx - 4) + ',' + (hy - 6) + ' l-16,6 M' + (hx - 3) + ',' + (hy + 1) + ' l-14,8', '#7f97c4', 1.2, 'opacity="0.8"') + gold('M' + (hx + 17) + ',' + (hy - 14) + ' l-2,24', 4.6);
+      s += gold('M' + n(mid[0] - 16) + ',' + n(mid[1] - 8) + ' Q' + n(mid[0] - 1) + ',' + n(mid[1] + 5) + ' ' + n(mid[0] + 16) + ',' + n(mid[1] + 5), 4.4);
+    }
+    else {
+      // ---------- the raised arm ----------
+      s += p('M160,214 C136,204 106,194 86,197 C70,202 64,220 74,236 C98,256 134,268 164,261 C170,246 170,228 160,214Z', linen) + l('M150,222 C130,220 108,214 92,214 M154,236 C134,238 112,232 92,226 M156,250 C140,252 120,248 100,240', '#93a5bf', 1.5, 'opacity="0.7"') + l('M156,212 C134,203 106,195 88,198', '#ffffff', 2, 'opacity="0.9"');
+      s += p('M66,120 L96,120 C95,146 92,166 92,182 C94,204 90,226 78,240 C60,238 49,222 54,198 C60,172 64,146 66,120Z', glove) + l('M70,128 C67,154 61,180 58,204 C57,216 62,226 70,232', '#7f97c4', 1.6, 'opacity="0.7"') + l('M60,206 C68,202 80,202 90,206 M58,214 C68,211 80,212 89,216 M66,156 C74,153 84,153 92,156', '#3d5080', 1.5, 'opacity="0.8"');
+      s += gold('M91,196 C96,210 91,228 79,241', 4.4) + gold('M63,160 C72,156 84,157 93,161', 5) + gold('M64,149 C73,146 84,146 94,149', 2.6);
+      s += p('M67,122 C60,106 60,90 69,80 C80,72 96,75 103,85 C110,96 106,110 97,122Z', glove); // the palm, behind the spike
+      if (opt.spike !== false) s += g(p('M-8,-96 L8,-96 L8,28 L0,56 L-8,28Z', G(-8, 0, 8, 0, [['#f8fcff', 0], ['#cfdbe6', 0.45], ['#7d90a6', 0.55], ['#b8c7d6', 1]])) + l('M-4.500,-92 V26', '#ffffff', 1.4, 'opacity="0.9"') + l('M4,-90 V24', '#5f748c', 1, 'opacity="0.6"') + l('M-6,-86 H6 M-6,-81 H6', '#7d90a6', 1.2) + p('M-20,-113 L18,-113 L22,-96 L-18,-96Z', G(-20, 0, 22, 0, [['#ffffff', 0], ['#dfe8f0', 0.5], ['#8094aa', 0.56], ['#aebdcc', 1]])) + p('M-20,-113 L-14,-119 L14,-119 L18,-113Z', '#f4f8fb'), 'translate(84,92) rotate(-14)') + g(p('M0,-30 L4,-4 L30,0 L4,4 L0,30 L-4,4 L-30,0 L-4,-4Z', '#fff') + c(0, 0, 7, '#fff', 'opacity="0.5"'), 'translate(54,-6)', 'class="glint"');
+      // four fingers and a thumb
+      s += l('M71,84 C80,79 94,81 102,86 M69,94 C79,89 95,91 104,96 M69,104 C79,99 95,101 103,106 M71,113.500 C80,109 92,110 99,114', '#05070d', 11.5) + l('M71,84 C80,79 94,81 102,86 M69,94 C79,89 95,91 104,96 M69,104 C79,99 95,101 103,106 M71,113.500 C80,109 92,110 99,114', '#18213a', 9.4) + l('M72,81.500 C80,77.500 90,78 98,81 M70,91.500 C79,87 90,88 100,91.500 M70,101.500 C79,97 90,98 99,101.500', '#6f86b4', 1.4, 'opacity="0.8"') + l('M98,116 C92,110 84,104 78,97', '#05070d', 10.500) + l('M98,116 C92,110 84,104 78,97', '#202c4c', 8.6) + l('M94,111 C89,106 84,102 80,97', '#7f97c4', 1.3, 'opacity="0.8"');
+    }
+    // ---------- small feathers on her shoulders ----------
+    s += feather([258, 210], [280, 214], [304, 246], 9, 'violet') + feather([254, 208], [272, 220], [286, 256], 9, 'teal') + feather([248, 208], [262, 226], [264, 260], 9, 'dark');
+    if (!opt.sit) s += feather([156, 212], [132, 208], [104, 224], 9, 'dark', false) + feather([158, 214], [138, 222], [118, 244], 9, 'teal', false) + feather([162, 216], [150, 234], [140, 258], 9, 'violet', false);
+
+    // ---------- collar, neck, cravat ----------
+    s += p('M212,206 L238,122 C266,140 282,172 275,206 C262,223 238,224 226,216Z', INK) + p('M220,206 L240,134 C258,150 268,176 264,201 C250,212 232,212 220,206Z', G(222, 0, 266, 0, [['#0d3d44', 0], ['#1f8a88', 0.6], ['#56c4bd', 1]])) + l('M240,142 C246,162 246,184 240,206 M250,152 C256,170 256,188 251,204', '#0f4c52', 1.6, 'opacity="0.7"') + gold('M212,206 L238,122 C266,140 282,172 275,206', 1.9);
+    s += p('M183,148 C186,168 184,190 180,206 C192,220 214,220 226,206 C218,190 216,164 220,136Z', G(182, 0, 224, 0, [['#f3c09c', 0], ['#e3a783', 0.45], ['#b9785a', 1]])) + p('M184,158 C196,166 210,160 219,146 L219,170 C208,178 194,176 185,170Z', '#9c5d45', 'opacity="0.45"') + l('M206,176 C202,188 198,198 197,208', '#b9785a', 1.6, 'opacity="0.6"');
+    s += p('M182,206 L156,180 C158,198 164,214 172,226 L198,236Z', G(156, 180, 196, 234, [['#4a5e8c', 0], ['#141c31', 0.6], [INK, 1]])) + gold('M182,206 L156,180 C158,198 164,214 172,226', 1.7);
+    var silk = G(186, 0, 226, 0, [['#46b5b0', 0], ['#1f8a88', 0.5], ['#0f4c52', 1]]);
+    s += p('M186,208 C196,200 214,200 224,207 C227,216 222,226 214,230 L218,254 C214,264 208,270 204,274 C198,268 192,260 190,252 L195,230 C187,226 183,216 186,208Z', silk) + l('M196,230 C197,244 200,258 204,270 M212,230 C212,244 209,256 206,266 M190,212 C198,218 212,218 221,211', '#0c3f45', 1.5, 'opacity="0.75"') + l('M193,234 C193,244 195,252 198,258', '#9fe6df', 1.4, 'opacity="0.8"') + gem(204, 225, 8.6);
+
+    // ---------- the head ----------
+    if (opt.nod) s += '<g transform="rotate(' + -opt.nod + ',206,172)">';
+    var FACE = 'M172,66 C165,78 162,88 161,97 C158,104 151,112 147,117.500 C145.500,121 149,123.800 155,124.500 C154.200,127 153,129 151.800,131.500 C151.200,133.600 153,135.400 155,136.200 C153.500,138 153.300,140.500 154.800,142.300 C156.500,143.800 157.500,145.500 157,148.500 C156.600,154 159,160.500 167,162.500 C180,165 196,161 207,152 C219,142 223,120 219,96 C213,70 190,54 172,66Z';
+    s += p(FACE, G(148, 90, 220, 150, [['#ffdcbd', 0], ['#f3bf9a', 0.4], ['#d2906e', 1]]));
+    defs += '<clipPath id="' + key + '-f"><path d="' + FACE + '"/></clipPath><radialGradient id="' + key + '-b"><stop offset="0" stop-color="#e0563f" stop-opacity="0.34"/><stop offset="1" stop-color="#e0563f" stop-opacity="0"/></radialGradient>';
+    s += g(e(181, 127, 20, 13, 'url(#' + key + '-b)') + p('M168,163 C186,158 200,146 206,122 L224,110 L222,160 L170,170Z', '#a8644a', 'opacity="0.38"') + p('M157,148 C160,152 166,153 171,151 C167,157 162,158 158,156Z', '#fff0dc', 'opacity="0.35"') + p('M150,115 C154,113 158,113 162,115 C158,120 153,121 149,119Z', '#fff3e2', 'opacity="0.55"'), '', 'clip-path="url(#' + key + '-f)"');
+    s += l('M154.500,122.800 C156.500,121 158.800,121.400 160,123', '#a8593f', 1.2, 'opacity="0.8"'); // the wing of her nose
+    s += p('M151.800,132 C154.500,129.600 157,130 158.600,131 C162,131.200 166,133.200 169.500,135.600 C164,136.800 159,136.900 155,136.200 C152.800,135.400 151.200,133.700 151.800,132Z', '#a3231f') + p('M155,136.200 C160,137 165,136.700 169.500,135.600 C167,140.800 160.500,143.800 155,142.300 C153.200,140.600 153.500,138 155,136.200Z', '#d23a2a') + l('M157,139.600 C159.500,140 162,139.400 164,138.200', '#ffb8a4', 1.3, 'opacity="0.85"') + l('M169.500,135.600 C171,135 172,134 172.500,133', '#a8593f', 1, 'opacity="0.7"'); // lips, with a small smile
+    // the mask: velvet with a gold edge and a beak over the nose
+    var MASK = 'M160,89 C173,82 200,82 218,88 L221,110 C208,118 189,119 176,112.500 C167,117 156,117.500 148,115.200 C154,107 160,99 160,89Z';
+    s += p(MASK, G(150, 84, 220, 118, [['#33446c', 0], ['#121a2e', 0.4], ['#0a0d17', 1]])) + l('M160,89 C173,82 200,82 218,88', '#8a5c17', 2.4) + l('M160,89 C173,82 200,82 218,88', '#ffd77e', 1.2) + l('M148,115.200 C156,117.500 167,117 176,112.500 C189,119 208,118 221,110', '#e6ab3c', 1.3) + l('M190,90 C200,88 208,90 214,95 C208,97 202,96 198,93 M192,111 C202,112 210,108 215,102', '#e6ab3c', 1, 'opacity="0.85"') + c(214, 95, 1.3, '#ffd77e') + c(215, 102, 1.3, '#ffd77e');
+    // the eye
+    s += p('M161,102 C165,94 178,92.500 187,100 C180,108.500 167,109 161,102Z', '#1f8a88', 'opacity="0.55"') + p('M163,102.300 C167,96.300 177,95.500 184,100.800 C178,106.600 168.500,107.300 163,102.300Z', '#fdfaf2') + c(170.600, 101.200, 4.7, '#6d4312') + c(170.600, 101.200, 3.9, '#d9952e') + c(170, 101.200, 2.3, '#0a0d17') + c(168.900, 99.600, 1.1, '#fff') + p('M163,102.300 C167,96.300 177,95.500 184,100.800 C177,98.600 168,98.800 163,102.300Z', '#0a0d17', 'opacity="0.45"') + l('M162,102.500 C166,95.600 177,94.300 187,100.400', '#04060b', 2) + l('M164,99.500 L159.500,96 M166.500,97.500 L163,93 M169.500,96.300 L167.500,91.500', '#04060b', 1.2) + l('M165,104.800 C169,107 177,106.600 182,103', '#2f8f93', 0.9);
+    // ---------- the hair: a bob with a white streak, strand by strand ----------
+    s += p('M162,88 C150,52 180,22 222,30 C264,38 280,80 271,118 C267,142 279,160 306,168 C276,186 228,180 213,150 C216,128 214,108 201,91 C190,80 174,79 162,88Z', G(160, 30, 290, 170, [['#141c31', 0], [INK, 0.35], ['#101830', 0.7], ['#24406a', 1]]));
+    s += l('M170,74 C180,66 196,70 208,86 C220,104 222,128 222,150 M168,66 C184,54 206,66 218,86 C228,108 228,134 234,158 M258,64 C270,90 264,118 266,138 C269,152 280,162 292,167 M250,52 C266,78 260,110 260,132 C262,152 272,164 284,170', '#4470a8', 1.5, 'opacity="0.6"') + l('M166,80 C176,72 192,74 204,88 M174,58 C188,50 204,56 214,68', '#8fb4e8', 1.2, 'opacity="0.55"');
+    s += p('M176,40 C214,28 252,58 251,106 C250,134 258,154 276,167 C252,164 236,142 236,112 C236,78 212,50 171,48Z', G(180, 40, 262, 160, [['#ffffff', 0], ['#f4f6f8', 0.5], ['#b9c8dc', 1]])) + l('M184,43 C218,42 243,74 243,110 C243,134 250,150 262,160 M194,40 C224,42 247,72 247,106', '#9fb0c8', 1.1, 'opacity="0.8"');
+    s += l('M224,30 C264,39 280,80 271,118 C267,142 279,160 305,168', RIM, 2.2, 'opacity="0.8"');
+    // headpiece, and an earring
+    s += feather([212, 40], [218, 6], [252, -34], 11, 'dark') + feather([213, 41], [232, 10], [286, -18], 12, 'teal') + feather([216, 43], [246, 22], [302, 14], 12, 'violet') + feather([214, 43], [230, 30], [262, 26], 7, 'white', false) + gem(212, 42, 9.6);
+    s += gold('M211,128 L211,137', 1.8) + p('M211,136 L217.500,150 L211,167 L204.500,150Z', '#8a5c17') + p('M211,138.500 L215.800,150 L211,163.500 L206.200,150Z', '#1f8a88') + p('M211,138.500 L206.200,150 L211,163.500Z', '#7fe0d4') + c(211, 134.500, 2, '#ffd77e');
+    if (opt.nod) s += '</g>';
+    return '<defs>' + defs + '</defs>' + s;
   };
 })();
 </script>
@@ -4535,6 +4638,17 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
   function yAt(x, base, a, b, c2, f) { return base + a * Math.sin(T * x / 1600 + b) + c2 * Math.sin(T * x * f / 1600 + b * 2); }
   function house(x, y, k, col, roof) { return g(r(-15, -20, 30, 21, col) + p('M-19,-19 L0,-37 L19,-19Z', roof) + r(-9, -14, 7, 8, '#ffd98a') + r(3, -14, 7, 8, '#ffd98a'), 'translate(' + x + ',' + y.toFixed(1) + ') scale(' + k + ')'); }
 
+  // The northern lights: curtains of thin rays, two of them, that sway against each other
+  function aurora(seed, y, high, col, k) {
+    var R = h.rng(seed), id = 'au' + (++uid), d = '', x, a = seed;
+    // one curtain with a wavy hem, and soft folds of light in it (each fold fades to both sides)
+    function low(x) { return y + 60 * Math.sin(x / 260 + a) + 22 * Math.sin(x / 90 + a * 2); } function up(x) { return high * (0.72 + 0.28 * Math.sin(x / 210 + a) * Math.sin(x / 97)); }
+    var hem = '', top = '', folds = ''; for (x = -80; x <= 1680; x += 20) { hem += (hem ? ' L' : 'M') + x + ',' + low(x).toFixed(0); top = ' L' + (x + 14) + ',' + (low(x) - up(x)).toFixed(0) + top; } d = hem + top + 'Z';
+    for (x = -60; x < 1660; x += 34 + R() * 46) { var w = 26 + R() * 50, hi = up(x) * (0.8 + R() * 0.5), q = (0.25 + R() * 0.5).toFixed(2); [1, 0.62, 0.3].forEach(function (z) { folds += '<path opacity="' + (q * 0.45).toFixed(2) + '" d="M' + (x - w * z / 2).toFixed(0) + ',' + low(x - w * z / 2).toFixed(0) + ' L' + (x + w * z / 2).toFixed(0) + ',' + low(x + w * z / 2).toFixed(0) + ' L' + (x + w * z / 2 + 14).toFixed(0) + ',' + (low(x) - hi).toFixed(0) + ' L' + (x - w * z / 2 + 14).toFixed(0) + ',' + (low(x) - hi).toFixed(0) + 'Z"/>'; }); }
+    return '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + (y + 70) + '" x2="0" y2="' + (y - high) + '"><stop offset="0" stop-color="' + col[0] + '" stop-opacity="0"/><stop offset="0.16" stop-color="' + col[0] + '" stop-opacity="' + k + '"/><stop offset="0.55" stop-color="' + col[1] + '" stop-opacity="' + k * 0.45 + '"/><stop offset="1" stop-color="' + col[1] + '" stop-opacity="0"/></linearGradient></defs>' + p(d, 'url(#' + id + ')', 'opacity="0.7"') + '<g fill="url(#' + id + ')">' + folds + '</g>';
+  }
+  function spark(x, y, q) { return '<path d="M' + x + ',' + (y - q) + ' Q' + x + ',' + y + ' ' + (x + q) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y + q) + ' Q' + x + ',' + y + ' ' + (x - q) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y - q) + 'Z" fill="#fff6dc"/>'; }
+
   A.night = function (name) {
     var o = LOOK[name] || LOOK.train, t = name === 'title', W = [], i, s;
     // the sky stands still
@@ -4542,6 +4656,9 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
     if (t) s += h.glow(1110, 330, 560, '#f3dcae', 0.8) + c(1110, 330, 235, C.cream) + e(1040, 270, 44, 38, '#e9d7ae') + e(1178, 380, 60, 48, '#e9d7ae') + e(1140, 232, 26, 22, '#e9d7ae') + e(1010, 400, 24, 20, '#e9d7ae') + e(1226, 246, 30, 24, '#e9d7ae');
     else s += g(h.glow(136, 268, 330, '#f3dcae', 0.62) + p('M166,188 A84,84 0 1 0 216,310 A78,78 0 0 1 166,188Z', C.cream), name === 'ride' ? 'translate(690,236)' : '');
     W.push({ art: s, sec: 0 });
+    // a few big stars that twinkle: whole layers get lighter and darker, so nothing is drawn again
+    [[[690, 90, 11], [1520, 330, 8], [330, 60, 8]], [[820, 250, 8], [1420, 120, 12], [560, 300, 7], [1290, 60, 7]]].forEach(function (q, n) { W.push({ sec: 0, cls: 'sparks' + (n ? ' b' : ''), art: q.map(function (z) { return spark(z[0], z[1], z[2]); }).join('') }); });
+    if (name !== 'ride') { W.push({ sec: 0, cls: 'aurora', art: aurora(2, t ? 330 : 380, t ? 300 : 360, ['#7fe0c0', '#5fb6d8'], t ? 0.3 : 0.46) }); W.push({ sec: 0, cls: 'aurora b', art: aurora(5, t ? 250 : 300, t ? 250 : 300, ['#8fe6b8', '#a58fd8'], t ? 0.22 : 0.36) }); }
     // clouds, mountains
     W.push({ sec: t ? 420 : 300, art: s_.cloud(330, t ? 500 : 400, 1.4, t ? '#c98c8c' : '#5f6696') + s_.cloud(1240, t ? 430 : 330, 1.1, t ? '#a77a8b' : '#525a8a') + s_.cloud(820, t ? 560 : 470, 0.8, t ? '#d79a90' : '#6b6c98') });
     W.push({ sec: t ? 260 : 170, art: s_.peak(130, 780, 600, 290, o.far[0], o.far[1], C.snow, o.snow) + s_.peak(1000, 780, 560, 270, o.far[0], o.far[1], C.snow, o.snow) + s_.peak(530, 790, 720, 370, o.far[2], o.far[3], C.snow, o.snow) + s_.peak(1330, 790, 700, 350, o.far[2], o.far[3], C.snow, o.snow) + h.veil(0, 560, 1600, 200, o.mist, [[0, 0], [0.5, 1]]) });
@@ -4562,7 +4679,7 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
     else {
       s = r(-10, 846, 1620, 60, '#0c1c27') + r(-10, 846, 1620, 7, C.silver, 'opacity="0.7"');
       W.push({ sec: 0, art: s }); s = ''; for (i = 0; i < 26; i++) s += r((i * 61.54).toFixed(1), 856, 34, 11, '#33291f'); W.push({ sec: 26, art: s });
-      s = '<g class="ride"><g class="rock">' + s_.steam(330, 470, 1.3, '#f6ead0') + P.loco(300, 846, 1.35) + P.carriage(740, 640, 460, '#7c2538', '#4d1722') + P.carriage(1216, 640, 460, '#7c2538', '#4d1722') + [790, 860, 1080, 1150, 1266, 1336, 1550].map(function (x) { return P.wheel(x, 826, 22); }).join('') + r(716, 800, 40, 12, C.ink) + '</g></g>';
+      s = '<g class="ride"><g class="rock"><defs><linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#ffe9b0" stop-opacity="0.6"/><stop offset="0.35" stop-color="#ffe2a0" stop-opacity="0.22"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient></defs>' + p('M222,617 L-560,520 L-560,850 L222,641Z', 'url(#beam)') + h.glow(216, 629, 90, '#ffe9b0', 0.9) + s_.steam(330, 470, 1.3, '#f6ead0') + P.loco(300, 846, 1.35) + P.carriage(740, 640, 460, '#7c2538', '#4d1722') + P.carriage(1216, 640, 460, '#7c2538', '#4d1722') + [790, 860, 1080, 1150, 1266, 1336, 1550].map(function (x) { return P.wheel(x, 826, 22); }).join('') + r(716, 800, 40, 12, C.ink) + '</g></g>';
     }
     W.push({ sec: 0, art: s, train: 1 });
     return pack(W);
@@ -4966,7 +5083,27 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
       h.p('M250,540 L290,440 L610,440 L650,540Z', '#8d98a6') + h.p('M450,440 L610,440 L650,540 L450,540Z', '#69748a') + h.p('M290,440 L320,416 L580,416 L610,440Z', '#c3ccd6') +
       '<g fill="none" stroke="#f3e2b8" stroke-width="4" opacity="0.6">' + h.r(330, 170, 240, 246, 'none', 'rx="6"') + h.l('M356,196 L356,300', '#f3e2b8', 4) + '</g>';
   };
-  A.pic = function (name, cls, label) { return S[name] ? A.svg(S[name]() + edges(1600, 900), 1600, 900, cls, label) : K[name] ? A.svg(K[name]() + edges(900, 600), 900, 600, cls, label) : ''; };
+  // The light of each picture: where it comes from, its colour, its strength, how many beams (0 = only a glow), and a second, weaker light if there is one.
+  // It lies over the finished picture and never moves, so it is drawn once.
+  var SUN = {
+    craig1885: [860, 60, '#ffe9bd', 0.4, 9], hk1882: [1236, 345, '#ffdf9a', 0.5, 11], bun1876: [1118, 402, '#ffdf9a', 0.55, 11], was1884: [1420, 120, '#fff0c8', 0.42, 7, 620, 90, '#ffd58c', 0.3], sco1814: [836, 230, '#ffe9e0', 0.42, 9],
+    ott1943: [1080, 470, '#ffcf7a', 0.36, 0, 560, 330, '#ffdf9a', 0.3], ist1728: [560, 175, '#dfe4ff', 0.42, 9, 1400, 520, '#ffc45e', 0.42], haa1637: [690, 90, '#fff0cc', 0.42, 9], ape1945: [830, 60, '#fff3d0', 0.42, 10], ott1953: [240, 40, '#fff6d8', 0.46, 10],
+    daw1904: [1290, 500, '#ffc76a', 0.42, 0], lon1892: [600, 100, '#ffe3b4', 0.4, 8, 1130, 440, '#ffcf7a', 0.4], mon1875: [845, 215, '#ffd98f', 0.44, 11], ant1920: [800, 40, '#f4fbff', 0.42, 10], ott1905: [990, 130, '#ffe2a0', 0.42, 9, 150, 200, '#ffe2a0', 0.28],
+    lam1968: [1110, 290, '#fff2c4', 0.46, 9], dub997: [880, 312, '#ffe2a0', 0.52, 12], rey1971: [180, 20, '#fffbe6', 0.46, 10], gro2021: [740, 520, '#ffd08a', 0.42, 0, 1290, 250, '#9fe0ff', 0.22], lam1021: [452, 384, '#ffd79a', 0.52, 11]
+  };
+  function sunlight(name) {
+    var q = SUN[name]; if (!q) return '';
+    var id = 'sun' + (++n), R = h.rng(name.length * 97 + q[0]), s = '', d = '', i, down = q[1] < 260;
+    var warm = h.glow(q[0], q[1], 1150, q[2], Math.min(1, q[3] * 1.9)) + (q[5] ? h.glow(q[5], q[6], 620, q[7], Math.min(1, q[8] * 1.9)) : '');
+    s += h.glow(q[0], q[1], 300, q[2], q[3] * 0.6) + (q[5] ? h.glow(q[5], q[6], 220, q[7], q[8] * 0.5) : '');
+    if (q[4]) { // beams: long narrow wedges that fade out. High light falls down, low light goes round
+      for (i = 0; i < q[4]; i++) { var a = down ? 0.22 + (Math.PI - 0.44) * (i + 0.2 + R() * 0.6) / q[4] : Math.PI * 2 * (i + R() * 0.7) / q[4], w = 0.022 + R() * 0.05; d += 'M' + q[0] + ',' + q[1] + ' L' + (q[0] + 1150 * Math.cos(a - w)).toFixed(0) + ',' + (q[1] + 1150 * Math.sin(a - w)).toFixed(0) + ' L' + (q[0] + 1150 * Math.cos(a + w)).toFixed(0) + ',' + (q[1] + 1150 * Math.sin(a + w)).toFixed(0) + 'Z '; }
+      s += '<defs><radialGradient id="' + id + '" gradientUnits="userSpaceOnUse" cx="' + q[0] + '" cy="' + q[1] + '" r="820"><stop offset="0.04" stop-color="' + q[2] + '" stop-opacity="0"/><stop offset="0.16" stop-color="' + q[2] + '" stop-opacity="' + (q[3] * 0.4).toFixed(2) + '"/><stop offset="1" stop-color="' + q[2] + '" stop-opacity="0"/></radialGradient></defs>' + h.p(d, 'url(#' + id + ')');
+    }
+    for (i = 0; i < 26; i++) s += h.c((q[0] + (R() - 0.5) * 1100).toFixed(0), (q[1] + (R() - 0.35) * 620).toFixed(0), (1 + R() * 2.2).toFixed(1), '#fff8e0', 'opacity="' + (0.15 + R() * 0.35).toFixed(2) + '"'); // dust in the light
+    return '<g pointer-events="none"><g style="mix-blend-mode:soft-light">' + h.r(0, 0, 1600, 900, '#0d1838', 'opacity="0.34"') + warm + '</g>' + s + '</g>'; // soft light: warm where the light falls, deeper colours where it does not
+  }
+  A.pic = function (name, cls, label) { return S[name] ? A.svg(S[name]() + sunlight(name) + edges(1600, 900), 1600, 900, cls, label) : K[name] ? A.svg(K[name]() + edges(900, 600), 900, 600, cls, label) : ''; };
 
   // Falling snow is a layer on top of the picture, moved by the graphics chip, so the picture itself is drawn only once.
   A.snowy = { daw1904: 1, ott1943: 1, hballoon: 1 };
@@ -5009,7 +5146,7 @@ window.MG.mapData = {"w":1200,"h":575,"top":82.0,"cut":60.0,"land":"M400,420 398
 // Writing rules: short sentences, literal words for instructions, jokes only in what the invented people say.
 // Real people are described; we never make up their words. quiet: true = no Magpie joke on that card.
 window.MG.addCase({
-  id: 'silver-spike', tune: 'rails', number: 1, title: 'The Silver Spike', year: 1885,
+  id: 'silver-spike', tune: 'rails', poster: ['craig1885', 300], number: 1, title: 'The Silver Spike', year: 1885,
   blurb: 'A silver railway spike is missing. The trail leads from British Columbia to China, Ireland, the United States and Scotland.',
   riddle: 'A railway is made of HANDS, HOURS and A NAME.',
 
@@ -5271,7 +5408,7 @@ window.MG.addCase({
 // Case 2: the Tulip Case. Words, places and clues; no code. Every fact is listed in SOURCES.md.
 // Writing rules: see cases/silver-spike.js. The one bulb is invented; the gift of 1945 is real, and the game says so.
 window.MG.addCase({
-  id: 'tulip', tune: 'waltz', number: 2, title: 'The Tulip Case', year: 1943, closeUp: 'low',
+  id: 'tulip', tune: 'waltz', poster: ['ist1728', 330], number: 2, title: 'The Tulip Case', year: 1943, closeUp: 'low',
   blurb: 'A tulip bulb is missing from Ottawa. The trail leads to a sultan\'s city, a crash in Holland, and a town full of Canadian soldiers.',
   riddle: 'A tulip is A TRAVELLER, A TREASURE and A THANK-YOU.',
 
@@ -5542,7 +5679,7 @@ window.MG.addCase({
 // Case 3: the Hockey Case. Words, places and clues; no code. Every fact is listed in SOURCES.md.
 // Writing rules: see cases/silver-spike.js. The bowl is real and safe in Toronto; only this theft is invented.
 window.MG.addCase({
-  id: 'hockey', tune: 'ice', number: 3, title: 'The Hockey Case', year: 1905, closeUp: 'low',
+  id: 'hockey', tune: 'ice', poster: ['mon1875', 300], number: 3, title: 'The Hockey Case', year: 1905, closeUp: 'low',
   blurb: 'The Stanley Cup is missing. A team from the Yukon is travelling 6,400 kilometres to win it. Find it before they arrive.',
   riddle: 'The Cup is A GIFT, A GAME and A DREAM.',
 
@@ -5820,7 +5957,7 @@ window.MG.addCase({
 // Writing rules: see cases/silver-spike.js. The pin is real and Parks Canada shows it; only this theft is invented.
 // Hard history here: the people who were in Newfoundland first, the fights in the saga, the market of Dublin. Plain words, quiet: true, no jokes.
 window.MG.addCase({
-  id: 'norse', tune: 'saga', number: 4, title: 'The Norse Case', year: 1021, closeUp: 'inset',
+  id: 'norse', tune: 'saga', poster: ['lam1021', 0], number: 4, title: 'The Norse Case', year: 1021, closeUp: 'inset',
   blurb: 'A pin of a coat is missing. It is as long as a finger and a thousand years old, and it proves who came to Newfoundland.',
   riddle: 'It is held by A COAT, A BOOK and A TREE.',
 
@@ -6146,6 +6283,69 @@ window.MG.last = {
 };
 </script>
 <script>
+// What the map looks like: ice, forests, deserts, mountains, waves and a few ships. All of it is painted between the coastlines of js/map-data.js.
+// Where things are is real (mountain chains, deserts, big forests); how many trees stand there is not.
+(function () {
+  'use strict';
+  var MG = window.MG, D = MG.mapData, W; function P(a) { return W(a[0], a[1]); }
+  function f(n) { return n.toFixed(1); }
+  function rng(s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+  // [longitude, latitude, width, height (map units), colour, how strong]
+  var LAND = [
+    [-42, 74, 150, 190, 'ice', 1], [-85, 76, 240, 130, 'ice', 0.95], [-65, 71, 110, 90, 'ice', 0.6], [58, 76, 80, 70, 'ice', 0.8], [95, 76, 190, 60, 'ice', 0.65], [20, 79, 60, 60, 'ice', 0.8], [-150, 69, 130, 40, 'ice', 0.6], [150, 73, 180, 50, 'ice', 0.55],
+    [-118, 57, 150, 95, 'wood', 0.75], [-85, 51, 190, 75, 'wood', 0.75], [-68, 50, 100, 70, 'wood', 0.7], [-82, 38, 110, 90, 'leaf', 0.6], [-123, 47, 50, 100, 'wood', 0.7], [-150, 63, 110, 50, 'wood', 0.5],
+    [28, 61, 130, 90, 'wood', 0.7], [62, 60, 150, 90, 'wood', 0.7], [100, 60, 210, 110, 'wood', 0.75], [130, 58, 150, 110, 'wood', 0.65], [12, 48, 120, 70, 'leaf', 0.6],
+    [-60, -5, 150, 120, 'jungle', 0.95], [-88, 15, 60, 50, 'jungle', 0.7], [-48, -18, 70, 100, 'leaf', 0.5], [22, 0, 120, 80, 'jungle', 0.9], [-5, 7, 100, 34, 'jungle', 0.7], [104, 16, 90, 100, 'jungle', 0.8], [112, 0, 120, 60, 'jungle', 0.9], [142, -5, 90, 40, 'jungle', 0.85], [112, 27, 110, 70, 'leaf', 0.6], [78, 17, 60, 90, 'leaf', 0.45], [138, 37, 40, 60, 'leaf', 0.6], [173, -41, 40, 60, 'leaf', 0.6], [148, -34, 40, 90, 'leaf', 0.55], [34, -12, 90, 80, 'leaf', 0.4],
+    [5, 23, 210, 68, 'sand', 1], [27, 23, 110, 68, 'sand', 1], [46, 23, 100, 80, 'sand', 1], [57, 32, 70, 50, 'sand', 0.7], [103, 42, 130, 40, 'sand', 0.9], [83, 39, 80, 26, 'sand', 0.9], [131, -25, 120, 70, 'sand', 0.95], [-112, 34, 70, 60, 'sand', 0.75], [20, -24, 50, 60, 'sand', 0.8], [-69, -24, 24, 60, 'sand', 0.7], [-69, -44, 40, 80, 'sand', 0.45], [62, 43, 90, 40, 'sand', 0.6]
+  ], COL = { ice: '#ffffff', wood: '#8fae83', leaf: '#b4c487', jungle: '#7faa6e', sand: '#e9b86a' };
+  // chains: points, how many peaks, how high
+  var HILL = [
+    [[[-152, 63], [-142, 61], [-134, 58.500], [-127, 53], [-122, 50]], 13, 10], [[[-129, 60], [-121, 54], [-116, 51], [-113, 47], [-109, 42], [-106, 38], [-105, 34]], 15, 11], [[[-107, 28], [-102, 21]], 4, 8], [[[-83, 36], [-78, 40], [-71, 44.500]], 5, 6],
+    [[[-75, 5], [-78, -2], [-77, -9], [-70, -16], [-68, -23], [-70, -32], [-72, -41], [-73, -49]], 19, 11], [[[7, 61], [14, 66], [19, 69]], 5, 8], [[[7, 45.500], [11, 46.800], [14, 47]], 4, 8], [[[-1, 42.600], [2, 42.500]], 2, 6], [[[24, 45.500], [25, 47.500]], 2, 6], [[[42, 43], [47, 42]], 3, 8], [[[59, 53], [60, 59], [62, 65]], 6, 7], [[[-6, 32], [2, 35]], 4, 7],
+    [[[69, 35], [76, 35], [82, 30], [89, 28], [96, 29]], 12, 13], [[[74, 41], [82, 43], [88, 48], [94, 50]], 8, 10], [[[99, 32], [102, 28]], 3, 9], [[[110, 56], [122, 57], [132, 60], [140, 65]], 8, 7], [[[38, 13], [37, 5], [35, -3]], 5, 8], [[[29, -30], [30, -26]], 2, 7], [[[152, -29], [148, -36]], 4, 6], [[[138, 36.500]], 1, 9], [[[169, -44.500], [172, -42.500]], 2, 8], [[[138, -4.500], [145, -6]], 3, 7]
+  ];
+  var WOODS = [[-125, 58, 26, 5], [-104, 56, 34, 6], [-86, 50, 40, 8], [-72, 51, 34, 7], [-93, 60, 30, 3], [30, 62, 40, 7], [50, 60, 40, 7], [75, 61, 44, 7], [98, 62, 50, 9], [118, 63, 44, 6], [132, 54, 20, 4]], PALMS = [[-62, -4, 52, 13], [-54, -8, 40, 8], [20, 0, 40, 10], [27, -4, 26, 4], [103, 15, 16, 4], [113, 0, 18, 5], [-83, 34, 22, 5], [10, 51, 20, 3], [112, 28, 30, 5]];
+  function on(set) { // is this point on land? asks the browser once, on a small hidden canvas
+    var c = document.createElement('canvas'), x; c.width = D.w; c.height = D.h; x = c.getContext('2d', { willReadFrequently: true }); x.fill(new Path2D(D.land)); x.globalCompositeOperation = 'destination-out'; x.fill(new Path2D(D.lakes)); var q = x.getImageData(0, 0, D.w, D.h).data;
+    return function (a, b) { a = Math.round(a); b = Math.round(b); return a >= 0 && b >= 0 && a < D.w && b < D.h && q[(b * D.w + a) * 4 + 3] > 200; };
+  }
+  function peak(x, y, h, snow) { var w = h * 0.86; return '<path d="M' + f(x - w) + ',' + f(y) + ' L' + f(x) + ',' + f(y - h) + ' L' + f(x + w) + ',' + f(y) + 'Z" fill="#b99c70"/><path d="M' + f(x) + ',' + f(y - h) + ' L' + f(x + w) + ',' + f(y) + ' L' + f(x + w * 0.12) + ',' + f(y) + ' L' + f(x - w * 0.1) + ',' + f(y - h * 0.5) + 'Z" fill="#86694a"/>' + (snow ? '<path d="M' + f(x - w * 0.36) + ',' + f(y - h * 0.58) + ' L' + f(x) + ',' + f(y - h) + ' L' + f(x + w * 0.36) + ',' + f(y - h * 0.58) + ' L' + f(x + w * 0.1) + ',' + f(y - h * 0.68) + ' L' + f(x - w * 0.08) + ',' + f(y - h * 0.52) + 'Z" fill="#fffdf5"/>' : ''); }
+  function ship(x, y, k, flip) { return '<g transform="translate(' + x + ',' + y + ') scale(' + (flip ? -k : k) + ',' + k + ')"><path d="M-22,8 Q0,12 24,8" fill="none" stroke="#bfe6e0" stroke-width="2" opacity="0.7"/>'; }
+  function steamer(x, y, k, flip) { return ship(x, y, k, flip) + '<path d="M-20,0 L22,0 L17,8 L-16,8Z" fill="#17304a"/><path d="M-18,3.500 H19" stroke="#e6ab3c" stroke-width="1.200"/><path d="M-11,-5 H12 V0 H-11Z" fill="#fdf3dc"/><path d="M-3,-15 H4 V-5 H-3Z" fill="#b83a27"/><path d="M-3,-15 H4 V-12.500 H-3Z" fill="#17304a"/><path d="M0,-18 Q-8,-24 -17,-21 Q-27,-25 -33,-19 Q-24,-17 -17,-17 Q-8,-14 0,-18Z" fill="#fdf3dc" opacity="0.85"/></g>'; }
+  function sail(x, y, k, flip) { return ship(x, y, k, flip) + '<path d="M-17,1 L18,1 Q15,8 8,8 L-11,8Z" fill="#6b3f29"/><path d="M-6,1 V-24 M7,1 V-20" stroke="#4a2b1c" stroke-width="1.600"/><path d="M-15,-3 Q-3,-10 -6,-22 Q-20,-16 -15,-3Z" fill="#fdf3dc"/><path d="M-5,-3 Q6,-9 -5,-22Z" fill="#e4d3aa"/><path d="M8,-3 Q18,-8 8,-19Z" fill="#fdf3dc"/></g>'; }
+  function whale(x, y, k) { return '<g transform="translate(' + x + ',' + y + ') scale(' + k + ')"><path d="M-20,4 Q-16,-9 0,-9 Q12,-8 18,0 Q22,-2 24,-9 Q27,-5 32,-7 Q30,2 20,5Z" fill="#17404c"/><path d="M-8,-10 Q-9,-18 -15,-19 M-8,-10 Q-7,-18 -1,-19" fill="none" stroke="#d6f0ea" stroke-width="1.800" stroke-linecap="round"/><path d="M-26,6 Q0,10 28,6" fill="none" stroke="#bfe6e0" stroke-width="2" opacity="0.7"/></g>'; }
+  function ice(x, y, k) { return '<g transform="translate(' + x + ',' + y + ') scale(' + k + ')"><path d="M-14,4 L-8,-9 L-2,-5 L4,-15 L14,4Z" fill="#f4fbfb"/><path d="M4,-15 L14,4 L3,4 L1,-5Z" fill="#a9d3d6"/><path d="M-18,5 Q0,9 18,5" fill="none" stroke="#bfe6e0" stroke-width="2" opacity="0.7"/></g>'; }
+
+  var kept = null;
+  MG.mapLook = function (world) { // { land: painted inside the coast, up: stands on the land, sea: under the land }
+    if (kept) return kept; W = world;
+    var land = '', up = [], sea = '', R = rng(41), isLand = on(), defs = '', i, k;
+    for (k in COL) defs += '<radialGradient id="ml-' + k + '"><stop offset="0" stop-color="' + COL[k] + '"/><stop offset="0.55" stop-color="' + COL[k] + '" stop-opacity="0.75"/><stop offset="1" stop-color="' + COL[k] + '" stop-opacity="0"/></radialGradient>';
+    LAND.forEach(function (q) { var p = P(q); land += '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="' + q[2] * 0.62 + '" ry="' + q[3] * 0.62 + '" fill="url(#ml-' + q[4] + ')" opacity="' + q[5] + '"/>'; });
+    function stand(y, s) { up.push([y, s]); }
+    HILL.forEach(function (h) { // peaks along a chain, higher and lower
+      var pts = h[0].map(P), n = h[1], j; for (j = 0; j < n; j++) { var t = n > 1 ? j / (n - 1) * (pts.length - 1) : 0, a = pts[Math.floor(t)], b = pts[Math.min(pts.length - 1, Math.floor(t) + 1)], u = t % 1, x = a[0] + (b[0] - a[0]) * u + (R() - 0.5) * 7, y = a[1] + (b[1] - a[1]) * u + (R() - 0.5) * 4, z = h[2] * (0.75 + R() * 0.5); if (isLand(x - z * 0.7, y) && isLand(x + z * 0.7, y)) stand(y, peak(x, y, z, z > 6.5)); }
+    });
+    function trees(list, draw) { list.forEach(function (q) { var p = P(q), n = 0, tries = 0; while (n < q[3] && tries++ < 60) { var x = p[0] + (R() - 0.5) * q[2] * 1.9, y = p[1] + (R() - 0.5) * q[2] * 0.75; if (isLand(x - 4, y) && isLand(x + 4, y)) { stand(y, draw(x, y, 0.85 + R() * 0.4)); n++; } } }); }
+    trees(WOODS, function (x, y, k) { return '<path d="M' + f(x - 3.4 * k) + ',' + f(y) + ' L' + f(x) + ',' + f(y - 9.500 * k) + ' L' + f(x + 3.4 * k) + ',' + f(y) + 'Z" fill="#4f7a5c"/><path d="M' + f(x) + ',' + f(y - 9.500 * k) + ' L' + f(x + 3.4 * k) + ',' + f(y) + ' H' + f(x) + 'Z" fill="#38604b"/>'; });
+    trees(PALMS, function (x, y, k) { return '<path d="M' + f(x) + ',' + f(y) + ' V' + f(y - 5 * k) + '" stroke="#6d5133" stroke-width="1.300"/><circle cx="' + f(x) + '" cy="' + f(y - 6.500 * k) + '" r="' + f(3.5 * k) + '" fill="#5f8f56"/><path d="M' + f(x) + ',' + f(y - 10 * k) + ' a' + f(3.5 * k) + ',' + f(3.5 * k) + ' 0 0 1 0,' + f(7 * k) + 'Z" fill="#467545"/>'; });
+    up.sort(function (a, b) { return a[0] - b[0]; });
+    for (i = 0; i < 150; i++) { // little waves, only in open water
+      var x = 14 + R() * (D.w - 28), y = 24 + R() * (D.h - 40), w = 5 + R() * 4; if (isLand(x, y) || isLand(x - 16, y) || isLand(x + 16, y) || isLand(x, y - 12) || isLand(x, y + 12)) continue;
+      sea += '<path d="M' + f(x - w) + ',' + f(y) + ' q' + f(w / 2) + ',-3.500 ' + f(w) + ',0 t' + f(w) + ',0" opacity="' + f(0.25 + R() * 0.3) + '"/>';
+    }
+    kept = { defs: defs, land: land, up: up.map(function (q) { return q[1]; }).join(''), sea: '<g fill="none" stroke="#9fd8d2" stroke-width="1.400" stroke-linecap="round">' + sea + '</g>',
+      ships: [[-178, 5, steamer, 0.9], [-128, -38, sail, 0.95, true], [86, -15, sail, 0.9], [-20, -16, steamer, 0.8, true], [-14, -36, whale, 0.85], [-158, -46, whale, 0.8], [-51, 57, ice, 0.7]].map(function (q) { var p = P(q); return isLand(p[0], p[1]) ? '' : q[2](Math.round(p[0]), Math.round(p[1]), q[3], q[4]); }).join('') };
+    return kept;
+  };
+  MG.mapFold = function () { // the map was folded in a coat pocket
+    var s = '<defs><linearGradient id="fold"><stop offset="0" stop-color="#04222a" stop-opacity="0"/><stop offset="0.47" stop-color="#04222a" stop-opacity="0.1"/><stop offset="0.5" stop-color="#04222a" stop-opacity="0.12"/><stop offset="0.505" stop-color="#ffffff" stop-opacity="0.08"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0.03"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>', i;
+    for (i = 1; i < 4; i++) s += '<rect x="' + (D.w * i / 4 - 45) + '" width="90" height="' + D.h + '" fill="url(#fold)"/>';
+    return s + '<rect width="90" height="' + D.w + '" transform="translate(0,' + (D.h / 2 + 45) + ') rotate(-90)" fill="url(#fold)" opacity="0.8"/>';
+  };
+})();
+</script>
+<script>
 // The map: real coastlines, Canada in the middle, and a close-up of a crowded corner of Europe (each case says which one).
 (function () {
   'use strict';
@@ -6167,15 +6367,16 @@ window.MG.last = {
     world: world,
     // closeUp: draw the enlarged corner. been: the places visited so far, in order, joined by a dotted line.
     svg: function (closeUp, been) {
-      var s = '<defs><radialGradient id="sea" cx="0.42" cy="0.42" r="0.75"><stop offset="0" stop-color="#3a8a92"/><stop offset="0.6" stop-color="#2b6f78"/><stop offset="1" stop-color="#215f69"/></radialGradient><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4e2"/><stop offset="0.55" stop-color="#f0deb6"/><stop offset="1" stop-color="#e6cf9e"/></linearGradient></defs><rect width="' + D.w + '" height="' + D.h + '" fill="url(#sea)"/>', i, k = IW / I.w, ih = I.h * k, a = world(I.west, I.north), b = world(I.east, I.south);
+      var L = MG.mapLook(world), s = '<defs>' + L.defs + '<path id="coast" d="' + D.land + '"/><clipPath id="ashore"><use href="#coast"/></clipPath><radialGradient id="sea" cx="0.42" cy="0.42" r="0.75"><stop offset="0" stop-color="#3a8a92"/><stop offset="0.6" stop-color="#2b6f78"/><stop offset="1" stop-color="#215f69"/></radialGradient><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4e2"/><stop offset="0.55" stop-color="#f0deb6"/><stop offset="1" stop-color="#e6cf9e"/></linearGradient></defs><rect width="' + D.w + '" height="' + D.h + '" fill="url(#sea)"/>', i, k = IW / I.w, ih = I.h * k, a = world(I.west, I.north), b = world(I.east, I.south);
       for (i = 0; i < 12; i++) s += '<path d="M' + i * 100 + ',0V' + D.h + '" stroke="#3a828a" stroke-width="1"/>';
       [66.56, 23.44, 0, -23.44].forEach(function (l) { var y = world(0, l)[1].toFixed(1); s += '<path d="M0,' + y + 'H' + D.w + '" stroke="#3a828a" stroke-width="' + (l ? 1 : 2) + '"' + (l ? ' stroke-dasharray="6 6"' : '') + '/>'; });
-      s += '<g fill="none" stroke-linejoin="round" stroke="#8fd0cc"><path d="' + D.land + '" stroke-width="13" opacity="0.13"/><path d="' + D.land + '" stroke-width="6" opacity="0.2"/></g>'; // shallow water along the coast
-      s += '<path d="' + D.land + '" fill="#123f47" opacity="0.75" transform="translate(2.500,4)"/><path d="' + D.land + '" fill="url(#land)" stroke="#b8965a" stroke-width="0.7"/><path d="' + D.lakes + '" fill="#3a8a92"/>';
+      s += '<g fill="none" stroke-linejoin="round" stroke="#8fd0cc"><use href="#coast" stroke-width="20" opacity="0.1"/><use href="#coast" stroke-width="12" opacity="0.14"/><use href="#coast" stroke-width="5" opacity="0.25"/></g>' + L.sea; // shallow water along the coast
+      s += '<use href="#coast" fill="#123f47" opacity="0.75" transform="translate(2.500,4)"/><use href="#coast" fill="url(#land)"/><g clip-path="url(#ashore)">' + L.land + '</g><use href="#coast" fill="none" stroke="#8a6a3c" stroke-width="0.9"/><path d="' + D.lakes + '" fill="#3a8a92" stroke="#8a6a3c" stroke-width="0.6"/>' + L.up + L.ships;
       s += rose(66, 500, 40);
       s += '<g font-family="Bahnschrift, Segoe UI, sans-serif" fill="#bfe0dc" font-size="16" letter-spacing="5" text-anchor="middle"><text x="455" y="292">PACIFIC OCEAN</text><text x="884" y="262">ATLANTIC</text><text x="884" y="281">OCEAN</text></g>';
+      s += MG.mapFold();
       if (closeUp) s += '<rect x="' + a[0] + '" y="' + a[1] + '" width="' + (b[0] - a[0]) + '" height="' + (b[1] - a[1]) + '" fill="none" stroke="' + C.red + '" stroke-width="2.500"/><path d="M' + a[0] + ',' + b[1] + ' L' + (IX + IW) + ',' + IY + '" stroke="' + C.red + '" stroke-width="2" stroke-dasharray="7 6"/>';
-      if (closeUp) s += '<g transform="translate(' + IX + ',' + IY + ') scale(' + k + ')"><rect x="-5" y="-5" width="' + (I.w + 10) + '" height="' + (I.h + 10) + '" fill="' + C.red + '"/><rect width="' + I.w + '" height="' + I.h + '" fill="#357f88"/><path d="' + I.land + '" fill="' + C.cream + '"/>' + (I.lakes ? '<path d="' + I.lakes + '" fill="#357f88"/>' : '') + '</g>';
+      if (closeUp) s += '<g transform="translate(' + IX + ',' + IY + ') scale(' + k + ')"><rect x="-5" y="-5" width="' + (I.w + 10) + '" height="' + (I.h + 10) + '" fill="' + C.red + '"/><rect width="' + I.w + '" height="' + I.h + '" fill="url(#sea)"/><path d="' + I.land + '" fill="none" stroke="#8fd0cc" stroke-width="7" stroke-linejoin="round" opacity="0.3"/><path d="' + I.land + '" fill="#e6e4b9" stroke="#8a6a3c" stroke-width="0.8"/>' + (I.lakes ? '<path d="' + I.lakes + '" fill="#357f88"/>' : '') + '</g>';
       if (been && been.length) { // the journey so far; places inside the close-up are joined at their true place on the big map
         var q = been.map(function (p) { return world(p.lon, p.lat); }), d = 'M' + q[0].map(Math.round);
         for (i = 1; i < q.length; i++) { var dx = q[i][0] - q[i - 1][0]; d += ' Q' + Math.round(q[i - 1][0] + dx / 2) + ',' + Math.round((q[i][1] + q[i - 1][1]) / 2 - Math.min(70, Math.abs(dx) * 0.22)) + ' ' + q[i].map(Math.round); }
@@ -6635,13 +6836,14 @@ window.MG.last = {
   // The night landscape in layers that glide past, exactly as big as the picture would be
   function night(name) {
     var s = el('div', 'stage'), d = el('div', 'cover night n-' + name, s); d.setAttribute('aria-hidden', 'true');
-    A.night(name).forEach(function (q) { var x = el('div', 'layer' + (q.sec ? ' glide' : '') + (q.train ? ' the-train' : '')); if (q.sec) x.style.animationDuration = q.sec + 's'; x.innerHTML = q.wide; s.appendChild(x); });
+    A.night(name).forEach(function (q) { var x = el('div', 'layer' + (q.sec ? ' glide' : '') + (q.train ? ' the-train' : '') + (q.cls ? ' ' + q.cls : '')); if (q.sec) x.style.animationDuration = q.sec + 's'; x.innerHTML = q.wide; s.appendChild(x); });
     return d;
   }
   function mark() { var m = el('span', 'mark'); m.setAttribute('aria-hidden', 'true'); m.innerHTML = A.svg(A.plume(26, 88, -14, A.C.gold, 0.95) + A.plume(32, 90, 20, '#4fb0b4', 0.9), 70, 92, ''); return m; } // two feathers, the sign of the game
   function face(who, label) { var d = el('div', 'face'); d.innerHTML = A.portrait(who, '', label); return d; }
+  var ICON = { Notebook: 'book', Settings: 'gear', 'Start page': 'home', 'Read aloud': 'ear', 'Give me a hint': 'bulb', 'My museum': 'frame', 'Choose a case': 'case', 'How to play': 'help', 'Check for updates': 'turn', 'Install the game': 'down', 'Full screen': 'full', 'Leave full screen': 'full' };
   function btn(text, cls, fn, snd) {
-    var b = el('button', 'btn ' + (cls || ''), text); b.type = 'button';
+    var b = el('button', 'btn ' + (cls || ''), text), i = ICON[text]; b.type = 'button'; if (i) b.dataset.i = i; // a small drawn sign in front of the words (style.css, "signs")
     b.addEventListener('click', function () { MG.sound.play(snd || 'tap'); fn(b); }); return b;
   }
   function fill(t) { return t.replace('{agent}', data.agent || 'detective'); }
@@ -6732,10 +6934,11 @@ window.MG.last = {
     var d = dialog('wide', 'Choose a case'), list = el('div', 'case-list'); list.dataset.arrows = '1';
     MG.cases.forEach(function (c) {
       var state = going(c) ? 'You are at stop ' + (data.cases[c.id].stop + 1) + ' of ' + c.stops.length : data.museum[c.id] ? 'Solved' : 'New', b = btn('', 'case-btn' + (c === kase && data.now !== 'final' ? ' on' : ''), function () { choose(c.id); save(); d.close(true); show('title'); }, 'page');
-      b.dataset.case = c.id; b.appendChild(pic(c.museum.art)); b.appendChild(el('span', 'case-words', [el('b', '', 'Case ' + c.number + ': ' + c.title), el('span', 'case-blurb', c.blurb), el('span', 'case-state', state)])); list.appendChild(b);
+      b.dataset.case = c.id; b.classList.add('poster'); var art = pic(c.poster[0], 'p-art'), won = data.museum[c.id]; art.innerHTML = art.innerHTML.replace('0 0 1600 900', c.poster[1] + ' 0 1000 900'); // a travel poster: a part of one of its pictures, and the treasure
+      b.appendChild(art); b.appendChild(pic(c.museum.art, 'p-coin')); b.appendChild(el('span', 'case-words', [el('b', '', [el('small', '', 'Case ' + c.number + ': '), c.title]), el('span', 'case-blurb', c.blurb), el('span', 'case-state' + (won && !going(c) ? ' won' : ''), state)])); list.appendChild(b);
     });
     var F = MG.last.front, open = MG.last.isOpen(data), q = open ? lastFront() : F.locked, z = open ? btn('', 'case-btn last' + (data.now === 'final' ? ' on' : ''), function () { data.now = 'final'; save(); d.close(true); show('title'); }, 'page') : el('div', 'case-btn last locked');
-    z.appendChild(feathers()); z.appendChild(el('span', 'case-words', [el('b', '', q.title), el('span', 'case-blurb', q.text)])); if (open) z.dataset.case = 'final'; list.appendChild(z);
+    z.appendChild(feathers()); z.appendChild(el('span', 'case-words', [el('b', '', q.title), el('span', 'case-blurb', q.text)])); if (open) z.dataset.case = 'final'; list.insertBefore(z, open ? list.firstChild : null); // the last case comes first as soon as it is open
     d.box.appendChild(list); d.box.appendChild(el('p', 'small-note', 'You can change cases at any time. Each case keeps its own place.'));
     d.box.appendChild(el('div', 'row foot', [btn('Close', 'main', function () { d.close(); })]));
   }
@@ -7069,7 +7272,8 @@ window.MG.last = {
     });
     root.appendChild(grid);
   }
-  function thiefLine() { var k = known(), ks = Object.keys(kase.traits); return el('dl', 'thief', [].concat.apply([], ks.map(function (t) { return [el('div', k[t] ? '' : 'unknown', [el('dt', '', kase.traits[t]), el('dd', '', k[t] || 'not known yet')])]; }))); }
+  var TRAIT = { drink: 'drink', music: 'music', scarf: 'scarf', hand: 'hand', fear: 'fear', sweet: 'eat', hum: 'music', ride: 'ride', sneeze: 'sneeze', smell: 'smell', skate: 'skate', lose: 'lose', snack: 'eat', hands: 'glove', seat: 'seat', busy: 'busy' };
+  function thiefLine() { var k = known(), ks = Object.keys(kase.traits); return el('dl', 'thief', [].concat.apply([], ks.map(function (t) { var box = el('div', k[t] ? '' : 'unknown', [el('dt', '', kase.traits[t]), el('dd', '', k[t] || 'not known yet')]); if (TRAIT[t]) box.dataset.i = TRAIT[t]; return [box]; }))); }
   SCREEN.suspects = function (root) {
     root.appendChild(topBar('Name the suspect'));
     var body = el('div', 'page', [heading('Who is the thief?', 'place-h'), el('p', '', 'This is what you know about the thief. Find the one helper who fits all four.'), thiefLine()]);
@@ -7254,6 +7458,9 @@ window.MG.last = {
     var cv = document.createElement('canvas'), cx = cv.getContext('2d'), im = cx.createImageData(160, 160), n; cv.width = cv.height = 160;
     for (n = 0; n < im.data.length; n += 4) { im.data[n] = 96; im.data[n + 1] = 66; im.data[n + 2] = 20; im.data[n + 3] = Math.random() * 15; }
     cx.putImageData(im, 0, 0); document.documentElement.style.setProperty('--grain', 'url(' + cv.toDataURL() + ')');
+    cv.width = cv.height = 220; im = cx.createImageData(220, 220); // and the grain of the ink on the pictures: light and dark specks, hardly there
+    for (n = 0; n < im.data.length; n += 4) { var v = Math.random() - 0.5; im.data[n] = v > 0 ? 255 : 10; im.data[n + 1] = v > 0 ? 246 : 14; im.data[n + 2] = v > 0 ? 224 : 34; im.data[n + 3] = Math.abs(v) * Math.abs(v) * 100; }
+    cx.putImageData(im, 0, 0); document.documentElement.style.setProperty('--print', 'url(' + cv.toDataURL() + ')');
   } catch (e) { /* plain paper is fine too */ }
   function where() { // for the problem card: where the player is
     var s = document.body.dataset.screen, d = [].map.call(document.querySelectorAll('.dialog:not(.report) > h2'), function (h) { return h.textContent; });
